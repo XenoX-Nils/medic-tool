@@ -206,6 +206,22 @@ describe('Wissenstest', { timeout: 30000 }, () => {
     expect(screen.getByRole('heading', { name: 'Frage 1 von 3' })).toBeInTheDocument()
   })
 
+  it('Fehler-Übung wird nicht gewertet und nicht gespeichert', async () => {
+    const user = userEvent.setup()
+    const store = await setup('are')
+    await user.click(await screen.findByRole('button', { name: 'Test starten' }))
+    await runAll(user, 'are', i => i >= 3)
+    await screen.findByRole('heading', { name: 'Ergebnis' })
+    await user.click(screen.getByRole('button', { name: 'Nur Fehler üben' }))
+    expect(screen.queryByRole('note')).not.toBeInTheDocument()
+    await runAll(user, 'are')
+    expect(await screen.findByRole('heading', { name: 'Übung abgeschlossen' })).toBeInTheDocument()
+    expect(screen.queryByText(/Bestanden/)).not.toBeInTheDocument()
+    const tests = (await loadProgress(store, 'are')).tests
+    expect(tests).toHaveLength(1)
+    expect(tests[0].prozent).toBe(80)
+  })
+
   it('„Neuer Test“ führt zur Auswahl, „Zur Übersicht“ zur Startseite', async () => {
     const user = userEvent.setup()
     await setup('are')

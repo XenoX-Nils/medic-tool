@@ -8,7 +8,7 @@ import { recordTest } from '../../engine/progress'
 import { DEFAULT_COUNT, MAX_COUNT, MIN_COUNT, PASS_THRESHOLD, clampCount, drawQuiz, gradeQuiz, isCorrect } from '../../engine/quiz'
 import './quiz.css'
 
-interface Run { quiz: Question[]; thema: Category | null; requested: number }
+interface Run { quiz: Question[]; thema: Category | null; requested: number; practice: boolean }
 type Phase = { kind: 'setup' } | { kind: 'run'; run: Run } | { kind: 'result'; run: Run; answers: Record<string, string[]> }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
@@ -16,10 +16,10 @@ const isMulti = (q: Question) => q.richtig.length > 1
 
 export function QuizPage() {
   const [phase, setPhase] = useState<Phase>({ kind: 'setup' })
-  const start = (pool: Question[], thema: Category | null, requested: number) => {
+  const start = (pool: Question[], thema: Category | null, requested: number, practice = false) => {
     const quiz = drawQuiz(pool, { thema: thema ?? undefined, count: requested })
     if (quiz.length === 0) return
-    setPhase({ kind: 'run', run: { quiz, thema, requested } })
+    setPhase({ kind: 'run', run: { quiz, thema, requested, practice } })
   }
   if (phase.kind === 'setup') return <Setup onStart={start} />
   if (phase.kind === 'run') {
@@ -30,7 +30,7 @@ export function QuizPage() {
   const { run, answers } = phase
   return <Result run={run} answers={answers}
     onNew={() => setPhase({ kind: 'setup' })}
-    onRetryWrong={pool => start(pool, run.thema, MAX_COUNT)} />
+    onRetryWrong={pool => start(pool, run.thema, MAX_COUNT, true)} />
 }
 
 function Setup({ onStart }: { onStart: (pool: Question[], thema: Category | null, count: number) => void }) {
@@ -121,6 +121,7 @@ function Question_({ run, onAbort, onDone }: { run: Run; onAbort: () => void; on
   return (
     <div className="page quiz">
       <div className="row-between quiz-top">
+        {run.practice && <span className="label">Übung: nur Fehler, wird nicht gewertet</span>}
         <h1 ref={headRef} tabIndex={-1} className="quiz-count">Frage {index + 1} von {quiz.length}</h1>
         <button type="button" className="btn" onClick={() => setConfirm(true)}>Test beenden</button>
       </div>
@@ -130,7 +131,7 @@ function Question_({ run, onAbort, onDone }: { run: Run; onAbort: () => void; on
           return <li key={x.id} className={`s-${state}`} aria-label={`Frage ${i + 1}: ${{ richtig: 'richtig', falsch: 'falsch', aktuell: 'aktuell', offen: 'offen' }[state]}`} />
         })}
       </ol>
-      {run.quiz.length < run.requested && (
+      {!run.practice && run.quiz.length < run.requested && (
         <p className="muted small" role="note">Es gibt nur {quiz.length} {quiz.length === 1 ? 'Frage' : 'Fragen'} zu dieser Auswahl, du bekommst alle davon.</p>
       )}
       {confirm && (
@@ -195,7 +196,7 @@ function Result({ run, answers, onNew, onRetryWrong }: { run: Run; answers: Reco
 
   useEffect(() => {
     headRef.current?.focus()
-    if (done.current) return
+    if (done.current || run.practice) return
     done.current = true
     recordTest(store, script, { datum: new Date().toISOString(), thema: run.thema, prozent: grade.prozent, bestanden: grade.bestanden })
       .then(() => setSaved(true), () => setFailed(true))
@@ -209,18 +210,20 @@ function Result({ run, answers, onNew, onRetryWrong }: { run: Run; answers: Reco
 
   return (
     <div className="page quiz">
-      <h1 ref={headRef} tabIndex={-1}>Ergebnis</h1>
+      <h1 ref={headRef} tabIndex={-1}>{run.practice ? 'Übung abgeschlossen' : 'Ergebnis'}</h1>
       <div className="panel stack">
         <div className="row-gap quiz-score">
           <span className="mono big">{grade.prozent} %</span>
-          <span className={`quiz-badge ${grade.bestanden ? 'ok' : 'crit'}`}>{grade.bestanden ? '✓ Bestanden' : '✗ Nicht bestanden'}</span>
+          {!run.practice && <span className={`quiz-badge ${grade.bestanden ? 'ok' : 'crit'}`}>{grade.bestanden ? '✓ Bestanden' : '✗ Nicht bestanden'}</span>}
         </div>
         <p>{grade.richtig} von {grade.gesamt} richtig</p>
         <div className="quiz-meter" role="img" aria-label={`${grade.prozent} Prozent, Bestehensgrenze ${Math.round(PASS_THRESHOLD * 100)} Prozent`}>
           <span className={`quiz-meter-fill ${grade.bestanden ? 'ok' : 'bad'}`} style={{ width: `${grade.prozent}%` }} />
           <span className="quiz-meter-mark" style={{ left: `${PASS_THRESHOLD * 100}%` }} />
         </div>
-        <span className="muted small">Bestanden ab {Math.round(PASS_THRESHOLD * 100)} % (Markierung)</span>
+        {run.practice
+          ? <span className="muted small">Übung: wird nicht im Verlauf gespeichert.</span>
+          : <span className="muted small">Bestanden ab {Math.round(PASS_THRESHOLD * 100)} % (Markierung)</span>}
         {failed && <p className="crit small" role="alert">Das Ergebnis konnte nicht gespeichert werden.</p>}
         {saved && <p className="muted small" role="status">Ergebnis gespeichert.</p>}
       </div>
