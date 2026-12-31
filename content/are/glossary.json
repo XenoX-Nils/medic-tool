@@ -213,9 +213,7 @@
   {
     "id": "are-g-stabilisierung",
     "begriff": "Stabilisierung",
-    "aliase": [
-      "stabilisieren"
-    ],
+    "aliase": [],
     "script": "are",
     "erklaerung": "In ARE gilt ein Patient als stabil, wenn alle Wunden verbunden sind, der Puls über 40 und der Blutdruck über 50/60 liegt und der Blutverlust in Klasse 1 oder 2 ist.",
     "sources": [

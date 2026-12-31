@@ -25,3 +25,21 @@ describe('Vitalwert Blutzucker (optional)', () => {
     expect(VitalDeltaSchema.parse({ blutzucker: -5 })).toEqual({ blutzucker: -5 })
   })
 })
+
+describe('Vitalwert SpO₂ (optional, ARE kennt keinen)', () => {
+  const ohneSpo2 = (): Scenario => {
+    const { spo2: _spo2, ...rest } = makeBundle().scenarios[0].startVitals
+    return { ...makeBundle().scenarios[0], startVitals: rest } as Scenario
+  }
+
+  it('Szenario ohne spo2 ist gültig', () => {
+    const sc = ohneSpo2()
+    expect(validateBundle(makeBundle({ scenario: sc }))).toEqual([])
+    expect(ScenarioSchema.parse(sc).startVitals.spo2).toBeUndefined()
+  })
+
+  it('spo2 muss eine Zahl sein, wenn gesetzt', () => {
+    const sc = { ...makeBundle().scenarios[0], startVitals: { ...makeBundle().scenarios[0].startVitals, spo2: 'hoch' } } as unknown as Scenario
+    expect(validateBundle(makeBundle({ scenario: sc }))).toContainEqual(expect.stringMatching(/Schemafehler/))
+  })
+})

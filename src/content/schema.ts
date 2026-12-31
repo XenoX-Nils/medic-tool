@@ -72,7 +72,8 @@ export const VitalsSchema = z.object({
   puls: z.number(),
   sys: z.number(),
   dia: z.number(),
-  spo2: z.number(),
+  /** Sauerstoffsättigung in % (optional; ARE beschreibt keinen SpO₂-Wert) */
+  spo2: z.number().optional(),
   bewusstsein: z.enum(['wach', 'ansprechbar', 'schmerz', 'bewusstlos']),
   /** Blutzucker in mg/dL (optional, z. B. Sky: 20–600) */
   blutzucker: z.number().optional(),

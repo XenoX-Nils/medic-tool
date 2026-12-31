@@ -1,7 +1,7 @@
 [
   { "thema": "Script-Version", "grund": "Weder Doku noch Release-Thread nennen eine Versionsnummer oder ein Changelog. scriptVersion \"v2\" stammt nur aus dem Titel des Release-Threads; Store und Projektseite waren nicht erreichbar." },
-  { "thema": "SpO₂ und Blutzucker", "grund": "Die ARE-Doku beschreibt keine Sauerstoffsättigung und keinen Blutzucker. Die Szenarien führen für SpO₂ einen festen Platzhalterwert (98), der sich nie ändert; Blutzucker wird weggelassen." },
-  { "thema": "Morphin: Dosierung, Überdosis-Schwelle, Item-Name, Anwendung", "grund": "Die Doku nennt nur Wirkung, Pulseffekt, Wirkdauer und dass Epinephrin oft gegen Überdosen eingesetzt wird. Spritze und Medic-Menü stehen nur im Release-Thread." },
+  { "thema": "SpO₂ und Blutzucker", "grund": "Sauerstoffsättigung und Blutzucker sind in den ausgewerteten Doku-Seiten nicht beschrieben. Die ARE-Szenarien lassen beide Werte weg (beide sind im Schema optional)." },
+  { "thema": "Morphin: Dosierung, Überdosis-Schwelle, Item-Name, Anwendung", "grund": "Die Doku nennt nur Wirkung, Pulseffekt, Wirkdauer und dass Epinephrin oft gegen Überdosen eingesetzt wird. Ab welcher Menge eine Überdosis eintritt und woran man sie erkennt, steht nicht in der Doku. Spritze und Medic-Menü stehen nur im Release-Thread." },
   { "thema": "Epinephrin: Dosierung, Überdosis, Item-Name, Anwendung", "grund": "Nur Wirkung, Pulseffekt, Wirkdauer und Einsatz als Gegenmittel sind dokumentiert." },
   { "thema": "Fentanyl: Pulseffekt, Dosierung, Überdosis, Item-Name, Anwendung", "grund": "Die Doku nennt nur Schmerzmittel, Wirkdauer und Zeit bis zur vollen Wirkung." },
   { "thema": "Propofol: Vitaleffekte, Dosierung, Überdosis, Item-Name", "grund": "Dokumentiert ist nur die Narkose bis zum Ende der Infusion; konkrete Werte stehen in nicht lesbaren Screenshots." },

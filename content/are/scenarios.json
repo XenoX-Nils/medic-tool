@@ -3,12 +3,11 @@
     "id": "are-s-schuss",
     "script": "are",
     "titel": "Schuss ins Bein",
-    "lage": "Nach einer Schießerei liegt ein Spieler auf der Straße. Eine Kugel hat ihn am linken Oberschenkel getroffen, die Wunde blutet. Er ist wach und hat Schmerzen. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "lage": "Nach einer Schießerei liegt ein Spieler auf der Straße. Eine Kugel hat ihn am linken Oberschenkel getroffen, die Wunde blutet. Er ist wach und hat Schmerzen. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), welche Körperteile und Wundorte es genau gibt, nennt die Doku nicht.",
     "startVitals": {
       "puls": 118,
       "sys": 104,
       "dia": 66,
-      "spo2": 98,
       "bewusstsein": "wach"
     },
     "schritte": [
@@ -30,7 +29,8 @@
             "feedback": "Propofol ist eine Narkose-Infusion. Gegen die Blutung tut sie nichts.",
             "delta": {
               "sys": -6,
-              "dia": -4
+              "dia": -4,
+              "bewusstsein": "bewusstlos"
             }
           },
           {
@@ -178,12 +178,11 @@
     "id": "are-s-herzstillstand",
     "script": "are",
     "titel": "Kein Puls nach Motorradunfall",
-    "lage": "Ein Motorradfahrer ist gegen eine Leitplanke geprallt. Er liegt bewusstlos auf der Fahrbahn, am rechten Unterschenkel und am Oberkörper hat er blutende Wunden. Der Monitor zeigt keinen Puls und 0/0 mmHg. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "lage": "Ein Motorradfahrer ist gegen eine Leitplanke geprallt. Er liegt bewusstlos auf der Fahrbahn, am rechten Unterschenkel und am Oberkörper hat er blutende Wunden. Der Monitor zeigt keinen Puls und 0/0 mmHg. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), welche Körperteile und Wundorte es genau gibt, nennt die Doku nicht.",
     "startVitals": {
       "puls": 0,
       "sys": 0,
       "dia": 0,
-      "spo2": 98,
       "bewusstsein": "bewusstlos"
     },
     "schritte": [
@@ -216,10 +215,6 @@
         "kind": "examine",
         "frage": "Untersuche den Patienten. Was findest du?",
         "befunde": [
-          {
-            "part": "torso",
-            "entryRef": "are-verl-herzstillstand"
-          },
           {
             "part": "bein-rechts",
             "entryRef": "are-verl-laceration"
@@ -371,12 +366,11 @@
     "id": "are-s-massenanfall",
     "script": "are",
     "titel": "Massenkarambolage auf dem Highway",
-    "lage": "Auf dem Highway sind mehrere Autos ineinandergefahren. Du bist als erster Medic vor Ort und hast mehrere Verletzte. Dein Patient in diesem Szenario ist ansprechbar und blutet stark am linken Arm. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "lage": "Auf dem Highway sind mehrere Autos ineinandergefahren. Du bist als erster Medic vor Ort und hast mehrere Verletzte. Dein Patient in diesem Szenario ist ansprechbar und blutet stark am linken Arm. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), welche Körperteile und Wundorte es genau gibt, nennt die Doku nicht.",
     "startVitals": {
       "puls": 112,
       "sys": 100,
       "dia": 64,
-      "spo2": 98,
       "bewusstsein": "ansprechbar"
     },
     "schritte": [
@@ -422,7 +416,7 @@
             "id": "a",
             "text": "Minor (grün)",
             "richtig": true,
-            "feedback": "Richtig. Er braucht kaum Hilfe und kann sich selbst helfen."
+            "feedback": "Richtig. Er braucht kaum Versorgung und kann sich bei Bewusstsein oft selbst helfen."
           },
           {
             "id": "b",
@@ -476,7 +470,7 @@
             "id": "a",
             "text": "Medics haben bei der Versorgung immer Vorrang",
             "richtig": true,
-            "feedback": "Richtig. Ist er wieder einsatzfähig, kann er selbst helfen."
+            "feedback": "Richtig. Laut Doku haben Medics immer Vorrang."
           },
           {
             "id": "b",
@@ -574,12 +568,11 @@
     "id": "are-s-sturz",
     "script": "are",
     "titel": "Sturz vom Rohbau",
-    "lage": "Ein Bauarbeiter ist vom Dach eines Rohbaus gestürzt. Er ist wach, das rechte Bein und der rechte Arm sind verletzt, er hat starke Schmerzen. Ein Passant will ihm sofort Schmerzmittel aus seiner eigenen Tasche geben. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "lage": "Ein Bauarbeiter ist vom Dach eines Rohbaus gestürzt. Er ist wach, das rechte Bein und der rechte Arm sind verletzt, er hat starke Schmerzen. Ein Passant will ihm sofort Schmerzmittel aus seiner eigenen Tasche geben. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), welche Körperteile und Wundorte es genau gibt, nennt die Doku nicht.",
     "startVitals": {
       "puls": 124,
       "sys": 132,
       "dia": 84,
-      "spo2": 98,
       "bewusstsein": "wach"
     },
     "schritte": [
@@ -731,7 +724,7 @@
             "id": "b",
             "entryRef": "are-med-epinephrin",
             "richtig": false,
-            "feedback": "Epinephrin ist kein Schmerzmittel, es steigert den Puls.",
+            "feedback": "Epinephrin steigert laut Doku den Puls. Als Mittel gegen Schmerzen beschreibt die Doku es nicht.",
             "soImScript": "Epinephrin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
             "delta": {
               "puls": 12
@@ -742,7 +735,7 @@
             "entryRef": "are-med-propofol",
             "richtig": false,
             "kritisch": true,
-            "feedback": "Propofol ist eine Narkose, kein Schmerzmittel für einen wachen Patienten.",
+            "feedback": "Propofol versetzt den Patienten in Narkose. Als Schmerzmittel beschreibt die Doku es nicht.",
             "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist.",
             "delta": {
               "bewusstsein": "bewusstlos"
@@ -764,13 +757,12 @@
     "id": "are-s-ueberdosis",
     "script": "are",
     "titel": "Zu viel Morphin",
-    "lage": "Ein Bekannter des Patienten hat dessen verbundene Stichwunde am linken Arm „selbst behandelt“ und ihm ohne Rücksprache mehrmals Morphin gegeben. Der Puls ist deutlich gefallen, der Patient reagiert nur noch auf Schmerzreize. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "lage": "Ein Bekannter des Patienten hat dessen verbundene Stichwunde am linken Arm „selbst behandelt“ und ihm ohne Rücksprache mehrmals Morphin gegeben. Seitdem ist der Puls gefallen. Der Patient ist ansprechbar. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), welche Körperteile und Wundorte es genau gibt, nennt die Doku nicht.",
     "startVitals": {
-      "puls": 58,
+      "puls": 60,
       "sys": 100,
       "dia": 62,
-      "spo2": 98,
-      "bewusstsein": "schmerz"
+      "bewusstsein": "ansprechbar"
     },
     "schritte": [
       {
@@ -781,7 +773,7 @@
             "id": "a",
             "text": "Zu viel Morphin – Morphin senkt den Puls",
             "richtig": true,
-            "feedback": "Richtig. Morphin senkt den Puls um bis zu 35 bpm; mehrere Gaben machen eine Überdosis wahrscheinlich."
+            "feedback": "Richtig. Morphin senkt laut Doku den Puls um bis zu 35 bpm, und der Patient hat mehrere Gaben bekommen."
           },
           {
             "id": "b",
@@ -789,7 +781,7 @@
             "richtig": false,
             "feedback": "Epinephrin steigert den Puls. Ein gefallener Puls passt nicht dazu.",
             "delta": {
-              "puls": -2
+              "puls": -1
             }
           },
           {
@@ -798,7 +790,7 @@
             "richtig": false,
             "feedback": "Dafür müsste der Blutdruck systolisch über 180 oder diastolisch über 120 liegen. Der Monitor zeigt etwas ganz anderes.",
             "delta": {
-              "puls": -2
+              "puls": -1
             }
           }
         ]
@@ -829,7 +821,7 @@
             "richtig": false,
             "feedback": "Laut Doku gibt niemand Medikamente ohne Rücksprache mit einem Medic.",
             "delta": {
-              "puls": -2
+              "puls": -1
             }
           }
         ]
@@ -854,7 +846,7 @@
             "feedback": "Fentanyl ist ein weiteres Schmerzmittel. Gegen die Morphin-Überdosis hilft es nicht.",
             "soImScript": "Fentanyl wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
             "delta": {
-              "puls": -4
+              "puls": -3
             }
           },
           {
@@ -865,7 +857,7 @@
             "feedback": "Propofol ist eine Narkose-Infusion und kein Gegenmittel.",
             "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist.",
             "delta": {
-              "puls": -3,
+              "puls": -2,
               "bewusstsein": "bewusstlos"
             }
           }
@@ -887,7 +879,7 @@
             "richtig": false,
             "feedback": "Das sind die Werte von Morphin und Fentanyl. Epinephrin wirkt nach etwa 10 Sekunden und etwa 2 Minuten lang.",
             "delta": {
-              "puls": -2
+              "puls": -1
             }
           },
           {
@@ -896,7 +888,7 @@
             "richtig": false,
             "feedback": "Epinephrin wirkt nur etwa 2 Minuten.",
             "delta": {
-              "puls": -2
+              "puls": -1
             }
           }
         ]
@@ -913,12 +905,11 @@
     "id": "are-s-messer",
     "script": "are",
     "titel": "Messerstich vor dem Club",
-    "lage": "Vor einem Club wurde ein Mann mit einem Messer in den Oberkörper gestochen. Er ist wach und blutet. Gleich soll er ins Krankenhaus gebracht werden, und der Verband soll bis dahin halten. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "lage": "Vor einem Club wurde ein Mann mit einem Messer in den Oberkörper gestochen. Er ist wach und blutet. Gleich soll er ins Krankenhaus gebracht werden, und der Verband soll bis dahin halten. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), welche Körperteile und Wundorte es genau gibt, nennt die Doku nicht.",
     "startVitals": {
       "puls": 110,
       "sys": 108,
       "dia": 70,
-      "spo2": 98,
       "bewusstsein": "wach"
     },
     "schritte": [
@@ -966,55 +957,55 @@
       },
       {
         "kind": "treat",
-        "frage": "Der Verband soll sich auf keinen Fall wieder öffnen. Welchen nimmst du?",
+        "frage": "Die Stichwunde am Oberkörper blutet. Was tust du?",
         "part": "torso",
         "optionen": [
           {
             "id": "a",
-            "entryRef": "are-item-quikclot",
+            "entryRef": "are-beh-verbinden",
             "richtig": true,
-            "feedback": "Richtig für diesen Zweck: QuikClot öffnet sich laut Doku sehr selten wieder. Er wirkt dafür deutlich schwächer als andere Verbände.",
+            "feedback": "Richtig. Die Wunde wird verbunden. Welcher Verband am besten zu welcher Wundart passt, legt die Doku nicht fest.",
             "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus)."
           },
           {
             "id": "b",
-            "entryRef": "are-item-elastic-bandage",
+            "entryRef": "are-beh-tourniquet",
             "richtig": false,
-            "feedback": "Der Elastic Bandage öffnet sich deutlich leichter und früher wieder als die anderen Verbände.",
-            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus).",
+            "feedback": "Tourniquets gehören an Gliedmaßen. Eine Wunde am Oberkörper wird verbunden.",
+            "soImScript": "Tourniquet als Aktion an der verletzten Gliedmaße anlegen. Den Item-Namen nennt die Doku nicht; ob du ein Item brauchst, regelt der Server (m_itemsNeeded).",
             "delta": {
-              "sys": -3,
-              "dia": -2
+              "sys": -6,
+              "dia": -4
             }
           },
           {
             "id": "c",
-            "entryRef": "are-item-packing-bandage",
+            "entryRef": "are-med-fentanyl",
             "richtig": false,
-            "feedback": "Der Packing Bandage öffnet sich sogar öfter wieder als der Field Dressing, nur später.",
-            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus).",
+            "feedback": "Fentanyl ist ein Schmerzmittel. Die Wunde blutet weiter.",
+            "soImScript": "Fentanyl wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
             "delta": {
-              "sys": -3,
-              "dia": -2
+              "sys": -6,
+              "dia": -4
             }
           }
         ]
       },
       {
         "kind": "decision",
-        "frage": "Ein Kollege fragt, warum du nicht einfach einen Elastic Bandage genommen hast. Was stimmt?",
+        "frage": "Der Verband soll bis ins Krankenhaus halten. Ein Kollege schlägt einen Elastic Bandage vor. Was stimmt über diesen Verband?",
         "optionen": [
           {
             "id": "a",
             "text": "Er versorgt jede Wunde mit einem einzigen Verband, öffnet sich aber deutlich leichter und früher wieder",
             "richtig": true,
-            "feedback": "Richtig. Für einen Verband, der halten soll, ist das der falsche Kompromiss."
+            "feedback": "Richtig. Für einen Verband, der halten soll, ist das ein Nachteil."
           },
           {
             "id": "b",
-            "text": "Er wirkt schwächer, öffnet sich aber nie wieder",
+            "text": "Er ist deutlich weniger wirksam, öffnet sich aber nie wieder",
             "richtig": false,
-            "feedback": "Das Gegenteil: Der Elastic Bandage öffnet sich besonders leicht wieder. Schwach, aber sehr selten wieder offen ist QuikClot."
+            "feedback": "Das Gegenteil: Der Elastic Bandage öffnet sich besonders leicht wieder. Deutlich weniger wirksam, aber sehr selten wieder offen ist QuikClot."
           },
           {
             "id": "c",
@@ -1064,7 +1055,7 @@
     ],
     "entryRefs": [
       "are-verl-puncture",
-      "are-item-quikclot",
+      "are-beh-verbinden",
       "are-item-elastic-bandage",
       "are-item-surgical-kit",
       "are-verl-naehbedarf"

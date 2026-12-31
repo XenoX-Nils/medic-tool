@@ -436,7 +436,7 @@
       "b",
       "c"
     ],
-    "erklaerung": "Die Doku behandelt Puls, Blutdruck und Blutvolumen (über die Blutverlust-Klassen). SpO₂ und Blutzucker kommen in ARE nicht vor.",
+    "erklaerung": "Die Doku behandelt Puls, Blutdruck und Blutvolumen (über die Blutverlust-Klassen). SpO₂ und Blutzucker sind in den ausgewerteten Doku-Seiten nicht beschrieben.",
     "entryRefs": [
       "are-vital-uebersicht"
     ]
@@ -903,7 +903,7 @@
     "richtig": [
       "a"
     ],
-    "erklaerung": "causeFracture ist laut Doku noch nicht implementiert. Eine Bruchversorgung beschreibt ARE nicht.",
+    "erklaerung": "causeFracture ist laut Doku noch nicht implementiert. Eine Bruchversorgung ist in den ausgewerteten Doku-Seiten nicht beschrieben.",
     "entryRefs": [
       "are-verl-fraktur"
     ]
@@ -1021,7 +1021,7 @@
       },
       {
         "id": "d",
-        "text": "Für niedrige Sauerstoffsättigung"
+        "text": "Nur bei Regen im Spiel"
       }
     ],
     "richtig": [
@@ -1131,15 +1131,15 @@
     "id": "are-q-37",
     "script": "are",
     "thema": "behandlung",
-    "frage": "Wann prüfst du während einer Wiederbelebung den Puls?",
+    "frage": "Wann prüfst du während einer Wiederbelebung den Puls, und warum nicht früher?",
     "optionen": [
       {
         "id": "a",
-        "text": "Nach jeweils zwei CPR-Runden"
+        "text": "Nach jeweils zwei CPR-Runden; während der Kompressionen wäre das Ergebnis falsch positiv"
       },
       {
         "id": "b",
-        "text": "Während der Kompressionen"
+        "text": "Während der Kompressionen, damit nichts verpasst wird"
       },
       {
         "id": "c",
@@ -1153,44 +1153,13 @@
     "richtig": [
       "a"
     ],
-    "erklaerung": "Laut Guide wird der Puls nach jeweils zwei CPR-Runden geprüft.",
+    "erklaerung": "Laut Guide wird der Puls nach jeweils zwei CPR-Runden geprüft. Eine Pulsprüfung während der CPR ergibt ein falsch positives Ergebnis.",
     "entryRefs": [
       "are-beh-cpr"
     ]
   },
   {
     "id": "are-q-38",
-    "script": "are",
-    "thema": "behandlung",
-    "frage": "Warum sollst du den Puls nicht während der CPR prüfen?",
-    "optionen": [
-      {
-        "id": "a",
-        "text": "Die Messung liefert dann ein falsch positives Ergebnis"
-      },
-      {
-        "id": "b",
-        "text": "Die CPR bricht dann ab"
-      },
-      {
-        "id": "c",
-        "text": "Der Patient verliert dabei Blut"
-      },
-      {
-        "id": "d",
-        "text": "Die Prüfung ist während der CPR gesperrt"
-      }
-    ],
-    "richtig": [
-      "a"
-    ],
-    "erklaerung": "Laut Guide ergibt eine Pulsprüfung während der CPR ein falsch positives Ergebnis.",
-    "entryRefs": [
-      "are-beh-cpr"
-    ]
-  },
-  {
-    "id": "are-q-39",
     "script": "are",
     "thema": "item",
     "frage": "Wie beschreibt die Doku den Field Dressing?",
@@ -1221,7 +1190,7 @@
     ]
   },
   {
-    "id": "are-q-40",
+    "id": "are-q-39",
     "script": "are",
     "thema": "item",
     "frage": "Welcher Verband versorgt jede Wunde mit einem einzigen Verband – und was ist der Haken?",
@@ -1252,7 +1221,7 @@
     ]
   },
   {
-    "id": "are-q-41",
+    "id": "are-q-40",
     "script": "are",
     "thema": "item",
     "frage": "Welcher Verband öffnet sich laut Doku am seltensten wieder, und was ist der Nachteil?",
@@ -1277,13 +1246,13 @@
     "richtig": [
       "a"
     ],
-    "erklaerung": "QuikClot hat eine sehr geringe Wiederöffnungschance und braucht lange bis zur Wiederöffnung, wirkt aber deutlich schwächer.",
+    "erklaerung": "QuikClot hat eine sehr geringe Wiederöffnungschance und braucht lange bis zur Wiederöffnung, ist aber deutlich weniger wirksam.",
     "entryRefs": [
       "are-item-quikclot"
     ]
   },
   {
-    "id": "are-q-42",
+    "id": "are-q-41",
     "script": "are",
     "thema": "item",
     "frage": "Wie verhält sich der Packing Bandage im Vergleich zum Field Dressing?",
@@ -1315,7 +1284,7 @@
     ]
   },
   {
-    "id": "are-q-43",
+    "id": "are-q-42",
     "script": "are",
     "thema": "behandlung",
     "frage": "Was regelt das Feld effectiveness in der Konfiguration eines Verbands?",
@@ -1346,7 +1315,7 @@
     ]
   },
   {
-    "id": "are-q-44",
+    "id": "are-q-43",
     "script": "are",
     "thema": "behandlung",
     "frage": "Bei welchen Wunden greift die Wiederöffnungschance (reopeningChance) eines Verbands?",
@@ -1378,7 +1347,7 @@
     ]
   },
   {
-    "id": "are-q-45",
+    "id": "are-q-44",
     "script": "are",
     "thema": "item",
     "frage": "Was macht das Surgical Kit?",
@@ -1409,7 +1378,7 @@
     ]
   },
   {
-    "id": "are-q-46",
+    "id": "are-q-45",
     "script": "are",
     "thema": "item",
     "frage": "Was bewirkt das Emergency Revive Kit (ERK)?",
@@ -1440,7 +1409,7 @@
     ]
   },
   {
-    "id": "are-q-47",
+    "id": "are-q-46",
     "script": "are",
     "thema": "behandlung",
     "frage": "Worauf weist die Doku bei der Blutinfusion hin?",
@@ -1471,7 +1440,7 @@
     ]
   },
   {
-    "id": "are-q-48",
+    "id": "are-q-47",
     "script": "are",
     "thema": "behandlung",
     "frage": "Eine Infusion läuft mit 3 ml pro Sekunde. Wie lange braucht sie für 100 ml?",
@@ -1502,7 +1471,7 @@
     ]
   },
   {
-    "id": "are-q-49",
+    "id": "are-q-48",
     "script": "are",
     "thema": "behandlung",
     "frage": "Was ist bei einem Massenanfall von Verletzten laut Doku der erste Schritt?",
@@ -1533,7 +1502,7 @@
     ]
   },
   {
-    "id": "are-q-50",
+    "id": "are-q-49",
     "script": "are",
     "thema": "behandlung",
     "frage": "Welche Farbe hat die Triage-Kategorie Immediate?",
@@ -1564,7 +1533,7 @@
     ]
   },
   {
-    "id": "are-q-51",
+    "id": "are-q-50",
     "script": "are",
     "thema": "behandlung",
     "frage": "Was kennzeichnet die Triage-Kategorie Minor (grün)?",
@@ -1595,7 +1564,7 @@
     ]
   },
   {
-    "id": "are-q-52",
+    "id": "are-q-51",
     "script": "are",
     "thema": "behandlung",
     "frage": "Wann wird ein Patient laut Doku als Expectant (schwarz) eingestuft?",
@@ -1626,7 +1595,7 @@
     ]
   },
   {
-    "id": "are-q-53",
+    "id": "are-q-52",
     "script": "are",
     "thema": "behandlung",
     "frage": "Wer hat bei der Triage laut Doku immer Vorrang?",
@@ -1651,13 +1620,13 @@
     "richtig": [
       "a"
     ],
-    "erklaerung": "Laut Doku haben Medics immer Vorrang – sie können danach selbst helfen.",
+    "erklaerung": "Laut Doku haben verletzte Medics bei der Triage immer Vorrang.",
     "entryRefs": [
       "are-beh-triage"
     ]
   },
   {
-    "id": "are-q-54",
+    "id": "are-q-53",
     "script": "are",
     "thema": "behandlung",
     "frage": "Bis zu welcher Entfernung sind die 3D-Triage-Marker standardmäßig sichtbar?",
@@ -1688,7 +1657,7 @@
     ]
   },
   {
-    "id": "are-q-55",
+    "id": "are-q-54",
     "script": "are",
     "thema": "medikament",
     "frage": "Wie wirkt Morphin in ARE auf den Puls?",
@@ -1719,7 +1688,7 @@
     ]
   },
   {
-    "id": "are-q-56",
+    "id": "are-q-55",
     "script": "are",
     "thema": "medikament",
     "frage": "Wann erreicht Morphin seine volle Wirkung, und wie lange wirkt es?",
@@ -1750,7 +1719,7 @@
     ]
   },
   {
-    "id": "are-q-57",
+    "id": "are-q-56",
     "script": "are",
     "thema": "medikament",
     "frage": "Wann soll Morphin laut Doku gegeben werden?",
@@ -1781,7 +1750,7 @@
     ]
   },
   {
-    "id": "are-q-58",
+    "id": "are-q-57",
     "script": "are",
     "thema": "medikament",
     "frage": "Wie wirkt Epinephrin auf den Puls?",
@@ -1812,7 +1781,7 @@
     ]
   },
   {
-    "id": "are-q-59",
+    "id": "are-q-58",
     "script": "are",
     "thema": "medikament",
     "frage": "Welche weitere Wirkung hat Epinephrin laut Doku?",
@@ -1827,7 +1796,7 @@
       },
       {
         "id": "c",
-        "text": "Es lindert starke Schmerzen"
+        "text": "Es senkt den Puls um bis zu 35 bpm"
       },
       {
         "id": "d",
@@ -1837,13 +1806,13 @@
     "richtig": [
       "a"
     ],
-    "erklaerung": "Epinephrin macht ein spontanes Aufwachen wahrscheinlicher. Ein Schmerzmittel ist es nicht.",
+    "erklaerung": "Epinephrin macht ein spontanes Aufwachen wahrscheinlicher. Den Puls senkt es nicht, es steigert ihn.",
     "entryRefs": [
       "are-med-epinephrin"
     ]
   },
   {
-    "id": "are-q-60",
+    "id": "are-q-59",
     "script": "are",
     "thema": "medikament",
     "frage": "Wogegen wird Epinephrin laut Doku oft eingesetzt?",
@@ -1875,36 +1844,7 @@
     ]
   },
   {
-    "id": "are-q-61",
-    "script": "are",
-    "thema": "medikament",
-    "frage": "Welches der Medikamente auf der ARE-Medikamenten-Seite ist kein Schmerzmittel?",
-    "optionen": [
-      {
-        "id": "a",
-        "text": "Epinephrin"
-      },
-      {
-        "id": "b",
-        "text": "Morphin"
-      },
-      {
-        "id": "c",
-        "text": "Fentanyl"
-      }
-    ],
-    "richtig": [
-      "a"
-    ],
-    "erklaerung": "Morphin und Fentanyl sind Schmerzmittel. Epinephrin ist Adrenalin und steigert den Puls.",
-    "entryRefs": [
-      "are-med-epinephrin",
-      "are-med-morphin",
-      "are-med-fentanyl"
-    ]
-  },
-  {
-    "id": "are-q-62",
+    "id": "are-q-60",
     "script": "are",
     "thema": "medikament",
     "frage": "Was sagt die Doku über die Wirkung von Fentanyl auf den Puls?",
@@ -1935,7 +1875,7 @@
     ]
   },
   {
-    "id": "are-q-63",
+    "id": "are-q-61",
     "script": "are",
     "thema": "medikament",
     "frage": "Wie lange hält die Narkose mit Propofol an?",
@@ -1966,7 +1906,7 @@
     ]
   },
   {
-    "id": "are-q-64",
+    "id": "are-q-62",
     "script": "are",
     "thema": "medikament",
     "frage": "Welche Grundregel stellt die Doku für Medikamente auf?",
@@ -1997,100 +1937,7 @@
     ]
   },
   {
-    "id": "are-q-65",
-    "script": "are",
-    "thema": "medikament",
-    "frage": "Ein Medikament ist mit hrIncreaseLow, hrIncreaseNormal und hrIncreaseHigh konfiguriert. Welcher Wert greift bei einem Puls von 100?",
-    "optionen": [
-      {
-        "id": "a",
-        "text": "hrIncreaseNormal (55 bis 110)"
-      },
-      {
-        "id": "b",
-        "text": "hrIncreaseLow (unter 55)"
-      },
-      {
-        "id": "c",
-        "text": "hrIncreaseHigh (über 110)"
-      },
-      {
-        "id": "d",
-        "text": "Keiner, die Werte gelten nur bei Bewusstlosigkeit"
-      }
-    ],
-    "richtig": [
-      "a"
-    ],
-    "erklaerung": "100 bpm liegt im Bereich 55 bis 110, also greift hrIncreaseNormal.",
-    "entryRefs": [
-      "are-med-modell"
-    ]
-  },
-  {
-    "id": "are-q-66",
-    "script": "are",
-    "thema": "medikament",
-    "frage": "Was legt maxDose in der Konfiguration eines Medikaments fest?",
-    "optionen": [
-      {
-        "id": "a",
-        "text": "Ab wie vielen gleichen Medikamenten im Körper onOverDose ausgelöst wird"
-      },
-      {
-        "id": "b",
-        "text": "Wie lange das Medikament im Körper bleibt"
-      },
-      {
-        "id": "c",
-        "text": "Wie stark der Puls steigt"
-      },
-      {
-        "id": "d",
-        "text": "Wie viele Medics das Medikament geben dürfen"
-      }
-    ],
-    "richtig": [
-      "a"
-    ],
-    "erklaerung": "maxDose ist die Zahl gleicher Medikamente im Körper, ab der die Überdosis-Funktion onOverDose ausgelöst wird.",
-    "entryRefs": [
-      "are-med-modell"
-    ]
-  },
-  {
-    "id": "are-q-67",
-    "script": "are",
-    "thema": "medikament",
-    "frage": "Wie verläuft der Wirkungsfaktor eines Medikaments über die Zeit?",
-    "optionen": [
-      {
-        "id": "a",
-        "text": "Er steigt quadratisch bis 1 zum Zeitpunkt der vollen Wirkung und fällt dann linear bis zum Ende der Verweildauer"
-      },
-      {
-        "id": "b",
-        "text": "Er ist sofort 1 und bleibt konstant"
-      },
-      {
-        "id": "c",
-        "text": "Er steigt linear und fällt danach quadratisch"
-      },
-      {
-        "id": "d",
-        "text": "Er fällt von Anfang an linear"
-      }
-    ],
-    "richtig": [
-      "a"
-    ],
-    "erklaerung": "Laut Doku steigt der Faktor quadratisch bis zum Maximum (timeTillMaxEffect) und fällt danach linear bis timeInSystem.",
-    "entryRefs": [
-      "are-med-modell"
-    ]
-  },
-  {
-    "id": "are-q-68",
+    "id": "are-q-63",
     "script": "are",
     "thema": "item",
     "frage": "Braucht man in ARE standardmäßig Items für Aktionen?",
@@ -2121,7 +1968,7 @@
     ]
   },
   {
-    "id": "are-q-69",
+    "id": "are-q-64",
     "script": "are",
     "thema": "item",
     "frage": "Welcher Job ist standardmäßig von der Item-Pflicht ausgenommen?",
@@ -2152,7 +1999,7 @@
     ]
   },
   {
-    "id": "are-q-70",
+    "id": "are-q-65",
     "script": "are",
     "thema": "item",
     "frage": "Was bewirkt die Option m_onlyShowActionsIfPlayerHasRequiredItems?",
@@ -2183,7 +2030,7 @@
     ]
   },
   {
-    "id": "are-q-71",
+    "id": "are-q-66",
     "script": "are",
     "thema": "befehl",
     "frage": "Was gilt laut Doku für den revive-Befehl in ARE?",
@@ -2214,7 +2061,7 @@
     ]
   },
   {
-    "id": "are-q-72",
+    "id": "are-q-67",
     "script": "are",
     "thema": "befehl",
     "frage": "Kann ein bewusstloser Spieler in ARE standardmäßig manuell respawnen?",
@@ -2245,7 +2092,7 @@
     ]
   },
   {
-    "id": "are-q-73",
+    "id": "are-q-68",
     "script": "are",
     "thema": "befehl",
     "frage": "Welche Abhängigkeiten hat ARE laut Installationsseite?",
@@ -2276,7 +2123,7 @@
     ]
   },
   {
-    "id": "are-q-74",
+    "id": "are-q-69",
     "script": "are",
     "thema": "befehl",
     "frage": "Was sagt die Doku zur Tastenbelegung von ARE?",
@@ -2307,32 +2154,32 @@
     ]
   },
   {
-    "id": "are-q-75",
+    "id": "are-q-70",
     "script": "are",
     "thema": "befehl",
-    "frage": "Wofür ist die Server-Option m_limitMenuToJobs da?",
+    "frage": "Ein Spieler ohne Medic-Job sieht das ARE-Menü nicht. Woran kann das liegen?",
     "optionen": [
       {
         "id": "a",
-        "text": "Um das Menü auf bestimmte Jobs zu beschränken"
+        "text": "Der Server hat das Menü auf bestimmte Jobs beschränkt"
       },
       {
         "id": "b",
-        "text": "Um den revive-Befehl freizuschalten"
+        "text": "Er muss erst eine CPR durchführen"
       },
       {
         "id": "c",
-        "text": "Um die Item-Pflicht einzuschalten"
+        "text": "Er muss erst den revive-Befehl benutzen"
       },
       {
         "id": "d",
-        "text": "Um das Triage-System abzuschalten"
+        "text": "Das Menü erscheint nur nachts"
       }
     ],
     "richtig": [
       "a"
     ],
-    "erklaerung": "m_limitMenuToJobs begrenzt das Menü auf bestimmte Jobs. revive hat m_reviveCommand, die Item-Pflicht m_itemsNeeded, die Triage m_triageSystem.",
+    "erklaerung": "Ein Server kann das Menü über eine Option (m_limitMenuToJobs) auf bestimmte Jobs beschränken. CPR und revive schalten das Menü nicht frei.",
     "entryRefs": [
       "are-cmd-menue-jobs"
     ]

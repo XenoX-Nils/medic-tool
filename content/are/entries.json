@@ -4,8 +4,8 @@
     "script": "are",
     "category": "vitalwert",
     "titel": "Vitalwerte im Überblick",
-    "kurz": "Die Doku beschreibt Puls, Blutdruck, Blutvolumen und Schmerz – SpO₂ und Blutzucker kommen nicht vor.",
-    "text": "Die ARE-Dokumentation behandelt den Puls und den Blutdruck auf einer eigenen Seite mit Farb- und Druckkategorien. Das Blutvolumen ist über die fünf Blutverlust-Klassen beschrieben. Jede Verletzung hat außerdem einen Schmerzwert, der den Puls ansteigen lässt. Eine Sauerstoffsättigung (SpO₂) oder einen Blutzucker nennt die Doku nicht. Im Lern-Monitor dieser App steht für SpO₂ deshalb nur ein fester Platzhalterwert.",
+    "kurz": "Die Doku beschreibt Puls, Blutdruck, Blutvolumen und Schmerz; SpO₂ und Blutzucker sind in den ausgewerteten Doku-Seiten nicht beschrieben.",
+    "text": "Die ARE-Dokumentation behandelt den Puls und den Blutdruck auf einer eigenen Seite mit Farb- und Druckkategorien. Das Blutvolumen ist über die fünf Blutverlust-Klassen beschrieben. Jede Verletzung hat außerdem einen Schmerzwert, der den Puls ansteigen lässt. Eine Sauerstoffsättigung (SpO₂) und ein Blutzucker sind in den ausgewerteten Doku-Seiten nicht beschrieben. Die ARE-Szenarien dieser App führen deshalb keinen SpO₂-Wert.",
     "sources": [
       "are-hr",
       "are-bl",
@@ -465,7 +465,7 @@
     "category": "medikament",
     "titel": "Epinephrin (Adrenalin)",
     "kurz": "Steigert den Puls um bis zu 50 bpm, erhöht die Chance auf spontanes Aufwachen.",
-    "text": "Epinephrin ist ein Adrenalin-Präparat. Es steigert den Puls innerhalb von etwa 10 Sekunden um bis zu 50 bpm und wirkt etwa 2 Minuten. Außerdem erhöht es die Chance, dass ein Patient von selbst aufwacht. Laut Doku wird es oft als Gegenmittel bei einer Morphin-Überdosis eingesetzt. Es ist kein Schmerzmittel.",
+    "text": "Epinephrin ist ein Adrenalin-Präparat. Es steigert den Puls innerhalb von etwa 10 Sekunden um bis zu 50 bpm und wirkt etwa 2 Minuten. Außerdem erhöht es die Chance, dass ein Patient von selbst aufwacht. Laut Doku wird es oft als Gegenmittel bei einer Morphin-Überdosis eingesetzt.",
     "medikament": {
       "wirkung": "Adrenalin; erhöht die Chance, dass der Patient spontan aufwacht.",
       "vitalEffekte": "Steigert den Puls innerhalb von etwa 10 Sekunden um bis zu 50 bpm; Wirkdauer etwa 2 Minuten.",
@@ -509,7 +509,7 @@
     "category": "medikament",
     "titel": "Propofol (Infusion)",
     "kurz": "Narkose-Infusion; die Narkose hält, bis die Infusion durchgelaufen ist.",
-    "text": "Propofol wird als Infusion gegeben und versetzt den Patienten in Narkose. Die Narkose hält an, bis die Infusion durchgelaufen ist. Gegen Blutverlust oder Schmerzen bei einem wachen Patienten ist es nicht gedacht.",
+    "text": "Propofol wird als Infusion gegeben und versetzt den Patienten in Narkose. Die Narkose hält an, bis die Infusion durchgelaufen ist.",
     "medikament": {
       "wirkung": "Narkose, bis die Infusion durchgelaufen ist.",
       "vitalEffekte": "noch nicht abgedeckt",
@@ -544,7 +544,7 @@
     "category": "item",
     "titel": "Field Dressing",
     "kurz": "Durchschnittlicher, vielseitiger Verband ohne Spezialisierung.",
-    "text": "Der Field Dressing ist laut Doku ein durchschnittlicher, vielseitiger Verband, der auf nichts spezialisiert ist. Er dient als Vergleichsmaßstab für die anderen Verbände.",
+    "text": "Der Field Dressing ist laut Doku ein durchschnittlicher, vielseitiger Verband, der auf nichts spezialisiert ist.",
     "sources": [
       "are-wb"
     ],
@@ -582,7 +582,7 @@
     "script": "are",
     "category": "item",
     "titel": "QuikClot",
-    "kurz": "Unterstützt die Gerinnung, wirkt deutlich schwächer, öffnet sich aber sehr selten wieder.",
+    "kurz": "Unterstützt die Gerinnung, ist deutlich weniger wirksam, öffnet sich aber sehr selten wieder.",
     "text": "QuikClot unterstützt die natürliche Blutgerinnung. Er ist deutlich weniger wirksam als andere Verbände, hat aber eine sehr geringe Wiederöffnungschance, und bis zu einer Wiederöffnung dauert es lange.",
     "sources": [
       "are-wb"
