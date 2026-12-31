@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useContent } from '../app/settings'
 import { segmentGlossary } from '../engine/glossary'
 import type { GlossaryTerm } from '../content/schema'
@@ -9,11 +9,18 @@ function Term({ term, children }: { term: GlossaryTerm; children: string }) {
   const [pinned, setPinned] = useState(false)
   const id = useId()
   const open = hover || pinned
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => {
+    const other = (e: Event) => { if ((e as CustomEvent<string>).detail !== id) { setHover(false); setPinned(false) } }
+    window.addEventListener('gl-open', other)
+    return () => { window.removeEventListener('gl-open', other); clearTimeout(timer.current) }
+  }, [id])
+  useEffect(() => { if (open) window.dispatchEvent(new CustomEvent('gl-open', { detail: id })) }, [open, id])
   return (
     <span
       className="gl-wrap"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      onMouseEnter={() => { clearTimeout(timer.current); setHover(true) }}
+      onMouseLeave={() => { timer.current = setTimeout(() => setHover(false), 200) }}
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPinned(false) }}
       onKeyDown={e => { if (e.key === 'Escape') { setPinned(false); setHover(false) } }}
     >

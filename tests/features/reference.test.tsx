@@ -130,3 +130,14 @@ describe('Glossar-Seite', () => {
     for (const g of sky.glossary.slice(0, 5)) expect(screen.getAllByText(g.begriff).length).toBeGreaterThan(0)
   })
 })
+
+describe('Medikament-Lücken (ARE)', () => {
+  it('Item-Name „noch nicht abgedeckt“ erscheint im Lücken-Stil', async () => {
+    const med = are.entries.find(x => x.category === 'medikament' && x.medikament?.itemName === 'noch nicht abgedeckt')!
+    await setup(`/medikamente/${med.id}`, 'are')
+    const art = await screen.findByRole('article')
+    const lbl = within(art).getByText('Item-Name')
+    expect(lbl.closest('.fld')).toHaveClass('gapf')
+    expect(lbl.closest('.fld')!.querySelector('p')).not.toHaveClass('mono')
+  })
+})

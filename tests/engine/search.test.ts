@@ -42,3 +42,24 @@ describe('searchEntries', () => {
     expect(searchEntries(entries, terms, '  ')).toHaveLength(4)
   })
 })
+
+import { loadBundle } from '../../src/content/load'
+describe('Suche mit echten Inhalten', () => {
+  const are = loadBundle('are')
+  const q = (s: string) => searchEntries(are.entries, are.glossary, s).map(x => x.id)
+  it('ARE „Röntgen“ liefert keine Treffer', () => { expect(q('Röntgen')).toEqual([]) })
+  it('ARE „Blutdruck“ zieht keine Alias-Rauschtreffer', () => {
+    const hits = searchEntries(are.entries, are.glossary, 'Blutdruck')
+    for (const x of hits) {
+      if (/blutdruck/i.test(`${x.titel} ${x.kurz} ${x.text}`)) continue
+      expect(x.id).not.toMatch(/crush|triage|fentanyl|morphin/)
+    }
+  })
+  it('Varianten: Abbinder, tourniquet, Reanimation, Schmerzmittel', () => {
+    expect(q('Abbinder')).toContain('are-beh-tourniquet')
+    expect(q('tourniquet')).toContain('are-beh-tourniquet')
+    expect(q('Reanimation').length).toBeGreaterThan(0)
+    expect(q('CPR').length).toBeGreaterThan(0)
+    expect(q('Schmerzmittel').length).toBeGreaterThan(0)
+  })
+})

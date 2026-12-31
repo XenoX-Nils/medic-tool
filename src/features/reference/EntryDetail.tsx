@@ -18,12 +18,12 @@ const MED_FIELDS = [
   ['anwendung', 'Anwendung', false],
 ] as const
 
-function MedField({ label, value, wide }: { label: string; value: string; wide?: boolean }) {
+function MedField({ label, value, wide, mono }: { label: string; value: string; wide?: boolean; mono?: boolean }) {
   const gap = value.trim().toLowerCase() === GAP_TEXT
   return (
     <div className={`fld${gap ? ' gapf' : ''}${wide ? ' wide' : ''}`}>
       <span className="label">{label}</span>
-      <p>{gap ? value : <GlossaryText text={value} />}</p>
+      <p className={mono && !gap ? 'mono item-name' : undefined}>{gap || mono ? value : <GlossaryText text={value} />}</p>
     </div>
   )
 }
@@ -52,7 +52,7 @@ export function EntryDetail({ entry }: { entry: Entry }) {
           <div className="grid2 fields">
             <MedField label="Wirkung" value={m.wirkung} wide />
             {MED_FIELDS.slice(1).map(([k, l]) => <MedField key={k} label={l} value={m[k]} />)}
-            <div className="fld"><span className="label">Item-Name</span><p className="mono item-name">{m.itemName}</p></div>
+            <MedField label="Item-Name" value={m.itemName} mono />
           </div>
           {hasGap && (
             <p className="note small">„{GAP_TEXT}“ heißt: Die öffentliche Doku nennt diesen Wert nicht. Wir raten nichts.</p>
