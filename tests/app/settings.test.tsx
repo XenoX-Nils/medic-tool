@@ -127,3 +127,16 @@ describe('App-Rahmen', () => {
     expect(s.alwaysOnTop).toBe(true)
   })
 })
+
+describe('Script-Wechsel im Training', () => {
+  it('verwirft ein laufendes Szenario und landet auf der Startseite', async () => {
+    const user = userEvent.setup()
+    const { utils } = setup({ script: 'are', path: '/training/are-s-schuss' })
+    await utils
+    expect(await screen.findByText(/^Schritt 1[/]/)).toBeInTheDocument()
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
+    await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
+    expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
+    expect(screen.queryByText(/^Schritt 1[/]/)).not.toBeInTheDocument()
+  })
+})

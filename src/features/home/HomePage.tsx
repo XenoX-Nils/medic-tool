@@ -55,7 +55,7 @@ export function HomePage() {
           <>
             <h2>{next.titel}</h2>
             <p className="small">{next.lage}</p>
-            <div><Link className="btn pri" to="/training">Training öffnen</Link></div>
+            <div><Link className="btn pri" to={`/training/${next.id}`}>Fall starten</Link></div>
           </>
         ) : (
           <p>{total ? 'Alle Szenarien abgeschlossen.' : 'Für dieses Script gibt es noch keine Szenarien.'}</p>

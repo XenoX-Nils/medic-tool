@@ -10,7 +10,7 @@ import { SettingsPage } from '../features/settings/SettingsPage'
 import { ReferenceEntry, ReferenceIndex, ReferencePage } from '../features/reference/ReferencePage'
 import { MedicationPage } from '../features/reference/MedicationPage'
 import { GlossaryPage } from '../features/reference/GlossaryPage'
-import { TrainingPage } from '../features/placeholders/Placeholders'
+import { TrainingList, TrainingScenario } from '../features/training/TrainingPage'
 import { QuizPage } from '../features/quiz/QuizPage'
 
 const Icon = ({ d }: { d: string }) => (
@@ -78,7 +78,10 @@ export function AppRoutes() {
     <Routes>
       <Route element={<Shell />}>
         <Route index element={<HomePage />} />
-        <Route path="training" element={<TrainingPage />} />
+        <Route path="training">
+          <Route index element={<TrainingList />} />
+          <Route path=":id" element={<TrainingScenario />} />
+        </Route>
         <Route path="nachschlagen" element={<ReferencePage />}>
           <Route index element={<ReferenceIndex />} />
           <Route path=":id" element={<ReferenceEntry />} />
