@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { CategorySchema, ScriptIdSchema, type ScriptId } from '../content/schema'
+import { CategorySchema, ScriptIdSchema, type Category, type ScriptId } from '../content/schema'
 import type { KeyValueStore } from './storage'
 
 export const SettingsSchema = z.object({
@@ -12,11 +12,16 @@ export const SettingsSchema = z.object({
 export type Settings = z.infer<typeof SettingsSchema>
 export const DEFAULT_SETTINGS: Settings = { script: null, hotkey: 'CommandOrControl+Alt+M', alwaysOnTop: false, autoUpdate: true }
 
+/** Ergebnis je Thema innerhalb eines Tests (nur in Ergebnissen ab 1.0.0; ältere Einträge haben das Feld nicht). */
+export const TopicResultSchema = z.object({ thema: CategorySchema, richtig: z.number().int().nonnegative(), gesamt: z.number().int().positive() })
+export type TopicResult = z.infer<typeof TopicResultSchema>
+
 export const TestResultSchema = z.object({
   datum: z.string(),
   thema: CategorySchema.nullable(),
   prozent: z.number(),
   bestanden: z.boolean(),
+  themen: z.array(TopicResultSchema).optional(),
 })
 export type TestResult = z.infer<typeof TestResultSchema>
 
@@ -65,4 +70,29 @@ export async function recordTest(s: KeyValueStore, script: ScriptId, result: Tes
 
 export async function resetProgress(s: KeyValueStore, script?: ScriptId): Promise<void> {
   for (const sc of script ? [script] : SCRIPTS) await s.set(progressKey(sc), emptyProgress())
+}
+
+export interface TopicProgress {
+  thema: Category
+  /** Zuletzt gemessener Stand (Prozent), null = noch nie getestet. */
+  prozent: number | null
+  /** Nur bekannt, wenn das letzte Ergebnis je Thema gespeichert wurde. */
+  richtig?: number
+  gesamt?: number
+}
+
+/**
+ * Stand je Thema aus dem jeweils letzten Test, der das Thema enthielt. Ältere Ergebnisse ohne Themenaufschlüsselung
+ * zählen nur, wenn sie ein einzelnes Thema hatten (dann gilt ihr Gesamtprozent für dieses Thema).
+ */
+export function topicProgress(tests: TestResult[], themen: readonly Category[]): TopicProgress[] {
+  return themen.map(thema => {
+    for (let i = tests.length - 1; i >= 0; i--) {
+      const t = tests[i]
+      const hit = t.themen?.find(x => x.thema === thema)
+      if (hit) return { thema, prozent: Math.round((hit.richtig / hit.gesamt) * 100), richtig: hit.richtig, gesamt: hit.gesamt }
+      if (!t.themen && t.thema === thema) return { thema, prozent: t.prozent }
+    }
+    return { thema, prozent: null }
+  })
 }

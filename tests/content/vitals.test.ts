@@ -43,3 +43,13 @@ describe('Vitalwert SpO₂ (optional, ARE kennt keinen)', () => {
     expect(validateBundle(makeBundle({ scenario: sc }))).toContainEqual(expect.stringMatching(/Schemafehler/))
   })
 })
+
+import { loadBundle } from '../../src/content/load'
+import { glucoseStatus } from '../../src/components/VitalsMonitor'
+describe('Sky-Monitor zeigt Blutzucker', () => {
+  it('sky-s-durst hat einen normalen Blutzucker, damit Unterzuckerung ausgeschlossen werden kann', () => {
+    const s = loadBundle('sky').scenarios.find(x => x.id === 'sky-s-durst')!
+    expect(s.startVitals.blutzucker).toBeDefined()
+    expect(glucoseStatus(s.startVitals.blutzucker!)).toBe('ok')
+  })
+})

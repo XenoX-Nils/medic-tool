@@ -27,24 +27,85 @@ function termNames(q: string, terms: GlossaryTerm[]): string[] {
   return [...out]
 }
 
-export function searchEntries(entries: Entry[], terms: GlossaryTerm[], query: string, category?: Category): Entry[] {
-  const pool = category ? entries.filter(e => e.category === category) : entries
-  const q = normalize(query).trim()
-  if (!q) return pool
-  const docs: Doc[] = pool.map(entry => ({ entry, titel: normalize(entry.titel), kurz: normalize(entry.kurz), text: normalize(entry.text) }))
-  const fuse = new Fuse(docs, {
-    keys: [{ name: 'titel', weight: 3 }, { name: 'kurz', weight: 2 }, { name: 'text', weight: 1 }],
-    threshold: 0.2, minMatchCharLength: Math.min(3, q.length), ignoreLocation: true, includeScore: true,
-  })
+interface Index { docs: Doc[]; fuses: Map<number, Fuse<Doc>> }
+const indexes = new WeakMap<Entry[], Index>()
+
+/** Index pro Einträge-Array einmal bauen (nicht bei jedem Tastendruck). */
+function indexFor(entries: Entry[]): Index {
+  let ix = indexes.get(entries)
+  if (!ix) {
+    ix = { docs: entries.map(entry => ({ entry, titel: normalize(entry.titel), kurz: normalize(entry.kurz), text: normalize(entry.text) })), fuses: new Map() }
+    indexes.set(entries, ix)
+  }
+  return ix
+}
+
+function fuseFor(ix: Index, minLen: number): Fuse<Doc> {
+  let f = ix.fuses.get(minLen)
+  if (!f) {
+    f = new Fuse(ix.docs, {
+      keys: [{ name: 'titel', weight: 3 }, { name: 'kurz', weight: 2 }, { name: 'text', weight: 1 }],
+      threshold: 0.2, minMatchCharLength: minLen, ignoreLocation: true, includeScore: true,
+    })
+    ix.fuses.set(minLen, f)
+  }
+  return f
+}
+
+/** Treffer (Eintrag → Score, kleiner ist besser) für genau einen normalisierten Suchbegriff. */
+function searchOne(ix: Index, terms: GlossaryTerm[], q: string, allowed: Set<Entry> | null): Map<Entry, number> {
   const best = new Map<Entry, number>()
-  for (const r of fuse.search(q)) best.set(r.item.entry, r.score ?? 1)
+  for (const r of fuseFor(ix, Math.min(3, q.length)).search(q)) {
+    if (!allowed || allowed.has(r.item.entry)) best.set(r.item.entry, r.score ?? 1)
+  }
   // Glossar-Namen/Aliase nur als ganze Wörter (kein Fuzzy), damit kurze Aliase wie „CT“ nicht in Wörtern treffen.
   const names = termNames(q, terms)
   if (names.length) {
     const re = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${names.map(esc).join('|')})(?![\\p{L}\\p{N}_])`, 'u')
-    for (const d of docs) {
+    for (const d of ix.docs) {
+      if (allowed && !allowed.has(d.entry)) continue
       if (!best.has(d.entry) && (re.test(d.titel) || re.test(d.kurz) || re.test(d.text))) best.set(d.entry, 0.5)
     }
   }
-  return [...best.entries()].sort((a, b) => a[1] - b[1]).map(([e]) => e)
+  return best
+}
+
+/**
+ * Einzelwort: wie bisher. Mehrere Wörter: jedes Wort einzeln suchen; Einträge, die alle Wörter treffen (UND), zuerst;
+ * gibt es keinen, die Vereinigung (ODER), sortiert nach Zahl getroffener Wörter, dann nach Score.
+ */
+export function searchEntries(entries: Entry[], terms: GlossaryTerm[], query: string, category?: Category): Entry[] {
+  const pool = category ? entries.filter(e => e.category === category) : entries
+  const q = normalize(query).trim()
+  if (!q) return pool
+  const ix = indexFor(entries)
+  const allowed = category ? new Set(pool) : null
+  const words = [...new Set(q.split(/\s+/).filter(w => w.length >= 2))]
+  if (words.length <= 1) {
+    return [...searchOne(ix, terms, words[0] ?? q, allowed).entries()].sort((a, b) => a[1] - b[1]).map(([e]) => e)
+  }
+  const per = words.map(w => {
+    const m = searchOne(ix, terms, w, allowed)
+    if (m.size) return m
+    // Zusammensetzungen („Druckverband“): ohne Treffer das längste Endstück (Grundwort, mind. 6 Zeichen) versuchen.
+    for (let i = 1; w.length - i >= 6; i++) {
+      const tail = searchOne(ix, terms, w.slice(i), allowed)
+      if (tail.size) return tail
+    }
+    return m
+  })
+  // Längere Wörter sind spezifischer als kurze („Druckverband“ vs. „anlegen“) und zählen mehr.
+  const weight = words.map(w => w.length)
+  const agg = new Map<Entry, { n: number; w: number; score: number }>()
+  per.forEach((m, i) => {
+    for (const [e, sc] of m) {
+      const a = agg.get(e) ?? { n: 0, w: 0, score: 0 }
+      a.n++; a.w += weight[i]; a.score += sc
+      agg.set(e, a)
+    }
+  })
+  const all = [...agg.entries()]
+  const and = all.filter(([, a]) => a.n === words.length)
+  if (and.length) return and.sort((a, b) => a[1].score - b[1].score).map(([e]) => e)
+  return all.sort((a, b) => b[1].n - a[1].n || b[1].w - a[1].w || a[1].score / a[1].n - b[1].score / b[1].n).map(([e]) => e)
 }

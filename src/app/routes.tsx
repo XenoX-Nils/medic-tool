@@ -1,5 +1,6 @@
 import logoMark from '../assets/logo-mark.png'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { BusyContext } from './busy'
 import { NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { useContent, useSettings } from './settings'
 import { bundleVersion, formatHotkey } from './scriptMeta'
@@ -27,6 +28,21 @@ const NAV = [
   { to: '/einstellungen', label: 'Einstellungen', d: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z' },
 ]
 
+/** Kopfzeile: aktueller Bereich, bei Training und Nachschlagen mit Unterebene. */
+function crumbFor(pathname: string, bundle: { scenarios: { id: string; titel: string }[]; entries: { id: string; titel: string }[] }): string {
+  const [seg, id] = pathname.split('/').filter(Boolean)
+  switch (seg) {
+    case undefined: return 'Übersicht'
+    case 'training': { const t = id && bundle.scenarios.find(s => s.id === id)?.titel; return t ? `Training · ${t}` : 'Training' }
+    case 'nachschlagen': { const t = id && bundle.entries.find(e => e.id === id)?.titel; return t ? `Nachschlagen · ${t}` : 'Nachschlagen' }
+    case 'medikamente': return 'Nachschlagen · Medikamente'
+    case 'glossar': return 'Nachschlagen · Glossar'
+    case 'test': return 'Test'
+    case 'einstellungen': return 'Einstellungen'
+    default: return 'Übersicht'
+  }
+}
+
 function Shell() {
   const { settings, update, setScript } = useSettings()
   const bundle = useContent()
@@ -36,6 +52,11 @@ function Shell() {
   const setCompact = useCompact()
   const [hkStatus] = useHotkeyStatus()
   const prev = useRef(script)
+  const busy = useRef(false)
+  const [confirmSwitch, setConfirmSwitch] = useState(false)
+  const confirmRef = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { if (confirmSwitch) confirmRef.current?.focus() }, [confirmSwitch])
+  const other = script === 'are' ? 'sky' : 'are'
   // Script-Wechsel: laufende Zustände verwerfen (Outlet wird per key neu gemountet) und zur Startseite.
   useEffect(() => {
     if (prev.current !== script) { prev.current = script; navigate('/', { replace: true }) }
@@ -56,7 +77,7 @@ function Shell() {
         <div style={{ flex: 1 }} />
         <div className="scriptbox">
           <div className="row-between"><ScriptTag script={script} /><span className="mono muted tiny">{bundleVersion(bundle)}</span></div>
-          <button className="link-btn small" onClick={() => setScript(script === 'are' ? 'sky' : 'are')}>Script wechseln</button>
+          <button className="link-btn small" onClick={() => (busy.current ? setConfirmSwitch(true) : setScript(other))}>Script wechseln</button>
         </div>
         {hkStatus === 'belegt' || hkStatus === 'ungueltig'
           ? <div className="mono muted tiny hk hk-off"><s>{formatHotkey(settings.hotkey)}</s> nicht aktiv</div>
@@ -64,7 +85,7 @@ function Shell() {
       </nav>
       <main className="main">
         <header className="top">
-          <span className="crumb">Medic Tool</span>
+          <span className="crumb" aria-live="polite">{crumbFor(pathname, bundle)}</span>
           <div className="row-gap">
             <button className={`ibtn${settings.alwaysOnTop ? ' on' : ''}`} aria-label="Immer im Vordergrund" aria-pressed={settings.alwaysOnTop}
               onClick={() => update({ alwaysOnTop: !settings.alwaysOnTop })}>
@@ -75,7 +96,17 @@ function Shell() {
             </button>
           </div>
         </header>
-        <div className="content"><Outlet key={script} /></div>
+        {confirmSwitch && (
+          <div className="panel danger stack switch-confirm" role="alertdialog" aria-labelledby="switch-h">
+            <h2 id="switch-h" ref={confirmRef} tabIndex={-1}>Script wechseln?</h2>
+            <p>Laufender Test/Fall wird verworfen. Script trotzdem wechseln?</p>
+            <div className="row-gap">
+              <button type="button" className="btn danger-btn" onClick={() => { setConfirmSwitch(false); setScript(other) }}>Ja, Script wechseln</button>
+              <button type="button" className="btn" onClick={() => setConfirmSwitch(false)}>Abbrechen</button>
+            </div>
+          </div>
+        )}
+        <BusyContext.Provider value={busy}><div className="content"><Outlet key={script} /></div></BusyContext.Provider>
       </main>
     </div>
   )

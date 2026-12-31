@@ -303,7 +303,8 @@
       "sys": 104,
       "dia": 66,
       "spo2": 95,
-      "bewusstsein": "bewusstlos"
+      "bewusstsein": "bewusstlos",
+      "blutzucker": 95
     },
     "schritte": [
       {
@@ -329,7 +330,7 @@
             "id": "c",
             "text": "Unterzuckerung durch Hunger",
             "richtig": false,
-            "feedback": "Hunger senkt den Blutzucker. Hier ist der Puls das Problem, und der Patient hatte nichts zu trinken.",
+            "feedback": "Der Blutzucker ist normal (95 mg/dL). Hier ist der Puls das Problem, und der Patient hatte nichts zu trinken.",
             "delta": {
               "puls": -3
             }

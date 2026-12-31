@@ -2,7 +2,7 @@
 
 # Medic Tool
 
-Ein Lernwerkzeug für Spielerinnen und Spieler, die die FiveM-Medic-Scripts **ARE** (Advanced Roleplay Emergency) und **Sky** (Sky-Systems Ambulance Job) lernen wollen.
+Ein Lernwerkzeug für Spielerinnen und Spieler, die die FiveM-Medic-Scripts **ARE** (Advanced Roleplay Environment) und **Sky** (Sky-Systems Ambulance Job) lernen wollen.
 
 - Kein Login.
 - Keine Verbindung zu FiveM.
@@ -28,7 +28,7 @@ Ein Lernwerkzeug für Spielerinnen und Spieler, die die FiveM-Medic-Scripts **AR
 
 - **Hotkey:** `Strg+Alt+M` zeigt oder versteckt das Fenster, auch während FiveM läuft. Die Kombination lässt sich in den Einstellungen ändern.
 - FiveM muss im **Fenstermodus** oder im **randlosen Vollbildmodus** laufen. Im exklusiven Vollbild kann ein Fenster nicht darüber erscheinen und der Hotkey nicht wirken.
-- **Server-Abweichungen:** Alle Inhalte stammen aus der öffentlichen Dokumentation der Scripts. Kann auf deinem Server abweichen: Frag im Zweifel deine Leitung.
+- **Server-Abweichungen:** Die Inhalte stammen aus der öffentlichen Dokumentation der Scripts und, wo diese nicht reicht, aus Forum-, Shop- und Videoquellen. Jeder Eintrag nennt seine Quellen. Kann auf deinem Server abweichen: Frag im Zweifel deine Leitung.
 
 ## Auto-Update
 

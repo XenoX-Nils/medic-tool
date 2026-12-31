@@ -3,6 +3,7 @@ import logoMark from '../../assets/logo-mark.png'
 import { useContent, useSettings } from '../../app/settings'
 import { ScriptTag } from '../../components/ScriptTag'
 import { GlossaryText } from '../../components/GlossaryText'
+import { ServerHint } from '../../components/ServerHint'
 import { SourceList } from '../../components/SourceList'
 import { searchEntries } from '../../engine/search'
 import { useCompact } from '../../desktop/useCompact'
@@ -75,6 +76,7 @@ export function CompactView() {
             ) : (
               <p className="c-text"><GlossaryText text={entry.text} /></p>
             )}
+            <ServerHint />
           </article>
         ) : (
           <p className="muted small" role="status">{query.trim() ? 'Keine Treffer.' : 'Tippe einen Begriff, zum Beispiel ein Medikament oder einen Vitalwert.'}</p>

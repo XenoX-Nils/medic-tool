@@ -185,7 +185,7 @@ describe('Training', { timeout: 20000 }, () => {
   })
 
   it('echtes Sky-Szenario mit Blutzucker zeigt SpO₂ und Blutzucker', async () => {
-    const sc = sky.scenarios.find(s => s.startVitals.blutzucker !== undefined)!
+    const sc = sky.scenarios.find(s => s.id === 'sky-s-hunger')!
     await mount(<ScenarioPlayer scenario={sc} />)
     await screen.findByText(/Schritt 1\//)
     expect(within(tile('Blutzucker')).getByText(String(sc.startVitals.blutzucker))).toBeInTheDocument()

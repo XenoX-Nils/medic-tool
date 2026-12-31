@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useContent, useSettings } from '../../app/settings'
 import { SCRIPT_META } from '../../app/scriptMeta'
-import { loadProgress, type ScriptProgress } from '../../engine/progress'
+import { loadProgress, topicProgress, type ScriptProgress } from '../../engine/progress'
+import { CategorySchema } from '../../content/schema'
+import { CATEGORY_LABEL } from '../reference/EntryDetail'
+import { TestHistory } from '../quiz/TestHistory'
 
 export function HomePage() {
   const { store, settings } = useSettings()
@@ -15,6 +18,8 @@ export function HomePage() {
   const done = progress ? bundle.scenarios.filter(s => progress.szenarien[s.id]).length : 0
   const next = progress ? bundle.scenarios.find(s => !progress.szenarien[s.id]) : undefined
   const last = progress?.tests[progress.tests.length - 1]
+  const themen = CategorySchema.options.filter(c => bundle.questions.some(q => q.thema === c))
+  const perThema = topicProgress(progress?.tests ?? [], themen)
   const pct = total ? Math.round((done / total) * 100) : 0
 
   return (
@@ -65,6 +70,24 @@ export function HomePage() {
           <Link className="btn" to="/test">Test starten</Link>
         </div>
       </div>
+      <div className="panel stack">
+        <span className="label">Fragen nach Thema</span>
+        <div className="topics">
+          {perThema.map(t => (
+            <div key={t.thema} className="stack-sm">
+              <div className="row-between small">
+                <span>{CATEGORY_LABEL[t.thema]}</span>
+                <span className="mono muted">{t.prozent === null ? 'noch offen' : t.richtig !== undefined ? `${t.richtig}/${t.gesamt}` : `${t.prozent} %`}</span>
+              </div>
+              <div className="bar" role="progressbar" aria-label={`${CATEGORY_LABEL[t.thema]} im letzten Test`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={t.prozent ?? 0}>
+                <span style={{ width: `${t.prozent ?? 0}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="small muted">Stand aus dem jeweils letzten Test mit diesem Thema.</p>
+      </div>
+      <div className="panel"><TestHistory tests={progress?.tests ?? []} limit={5} /></div>
     </div>
   )
 }

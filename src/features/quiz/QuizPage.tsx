@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { useBusy } from '../../app/busy'
 import { useContent, useSettings } from '../../app/settings'
 import { GlossaryText } from '../../components/GlossaryText'
 import { CATEGORY_LABEL } from '../reference/EntryDetail'
 import { CategorySchema, type Category, type Question } from '../../content/schema'
-import { recordTest } from '../../engine/progress'
+import { loadProgress, recordTest, type TestResult } from '../../engine/progress'
+import { TestHistory } from './TestHistory'
 import { DEFAULT_COUNT, MAX_COUNT, MIN_COUNT, PASS_THRESHOLD, clampCount, drawQuiz, gradeQuiz, isCorrect } from '../../engine/quiz'
 import './quiz.css'
 
@@ -16,6 +18,7 @@ const isMulti = (q: Question) => q.richtig.length > 1
 
 export function QuizPage() {
   const [phase, setPhase] = useState<Phase>({ kind: 'setup' })
+  useBusy(phase.kind === 'run')
   const start = (pool: Question[], thema: Category | null, requested: number, practice = false) => {
     const quiz = drawQuiz(pool, { thema: thema ?? undefined, count: requested })
     if (quiz.length === 0) return
@@ -35,6 +38,9 @@ export function QuizPage() {
 
 function Setup({ onStart }: { onStart: (pool: Question[], thema: Category | null, count: number) => void }) {
   const { questions } = useContent()
+  const { store, settings } = useSettings()
+  const [tests, setTests] = useState<TestResult[]>([])
+  useEffect(() => { let off = false; loadProgress(store, settings.script!).then(p => { if (!off) setTests(p.tests) }); return () => { off = true } }, [store, settings.script])
   const themen = useMemo(() => CategorySchema.options.filter(c => questions.some(q => q.thema === c)), [questions])
   const [thema, setThema] = useState<Category | ''>('')
   const [count, setCount] = useState(DEFAULT_COUNT)
@@ -65,6 +71,7 @@ function Setup({ onStart }: { onStart: (pool: Question[], thema: Category | null
         </p>
         <div><button type="submit" className="btn pri" disabled={available === 0}>Test starten</button></div>
       </form>
+      <div className="panel"><TestHistory tests={tests} /></div>
     </div>
   )
 }
@@ -198,9 +205,13 @@ function Result({ run, answers, onNew, onRetryWrong }: { run: Run; answers: Reco
     headRef.current?.focus()
     if (done.current || run.practice) return
     done.current = true
-    recordTest(store, script, { datum: new Date().toISOString(), thema: run.thema, prozent: grade.prozent, bestanden: grade.bestanden })
+    const themen = CategorySchema.options.map(c => {
+      const qs = run.quiz.filter(q => q.thema === c)
+      return { thema: c, gesamt: qs.length, richtig: qs.filter(q => isCorrect(q, answers[q.id])).length }
+    }).filter(t => t.gesamt > 0)
+    recordTest(store, script, { datum: new Date().toISOString(), thema: run.thema, prozent: grade.prozent, bestanden: grade.bestanden, themen })
       .then(() => setSaved(true), () => setFailed(true))
-  }, [store, script, run, grade])
+  }, [store, script, run, grade, answers])
 
   const perThema = CategorySchema.options.map(c => {
     const qs = run.quiz.filter(q => q.thema === c)

@@ -77,3 +77,36 @@ describe('Settings.autoUpdate', () => {
     expect((await loadSettings(st)).autoUpdate).toBe(false)
   })
 })
+
+import { topicProgress } from '../../src/engine/progress'
+describe('Testverlauf und Fortschritt je Thema', () => {
+  const base = { datum: '2026-12-31T10:00:00.000Z', thema: null, prozent: 70, bestanden: false }
+  it('alte Ergebnisse ohne themen laden weiterhin', async () => {
+    await st.set('progress.are', { szenarien: {}, tests: [base] })
+    const p = await loadProgress(st, 'are')
+    expect(p.tests).toHaveLength(1)
+    expect(p.tests[0].themen).toBeUndefined()
+  })
+  it('recordTest speichert Themenergebnisse und der Verlauf bleibt chronologisch', async () => {
+    await recordTest(st, 'sky', { ...base, themen: [{ thema: 'item', richtig: 3, gesamt: 4 }] })
+    await recordTest(st, 'sky', { ...base, prozent: 90, bestanden: true })
+    const p = await loadProgress(st, 'sky')
+    expect(p.tests.map(t => t.prozent)).toEqual([70, 90])
+    expect(p.tests[0].themen).toEqual([{ thema: 'item', richtig: 3, gesamt: 4 }])
+  })
+  it('topicProgress: letzter Test je Thema, Altdaten nur bei Einzelthema, sonst null', () => {
+    const tests = [
+      { ...base, themen: [{ thema: 'item' as const, richtig: 1, gesamt: 4 }, { thema: 'befehl' as const, richtig: 2, gesamt: 2 }] },
+      { ...base, thema: 'verletzung' as const, prozent: 60 },
+      { ...base, themen: [{ thema: 'item' as const, richtig: 3, gesamt: 4 }] },
+      { ...base, thema: null, prozent: 99 },
+    ]
+    const r = topicProgress(tests, ['item', 'befehl', 'verletzung', 'vitalwert'])
+    expect(r).toEqual([
+      { thema: 'item', prozent: 75, richtig: 3, gesamt: 4 },
+      { thema: 'befehl', prozent: 100, richtig: 2, gesamt: 2 },
+      { thema: 'verletzung', prozent: 60 },
+      { thema: 'vitalwert', prozent: null },
+    ])
+  })
+})

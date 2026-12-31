@@ -63,3 +63,52 @@ describe('Suche mit echten Inhalten', () => {
     expect(q('Schmerzmittel').length).toBeGreaterThan(0)
   })
 })
+
+describe('Mehrwort-Suche mit echten Inhalten', () => {
+  for (const script of ['are', 'sky'] as const) {
+    const b = loadBundle(script)
+    const hits = (s: string) => searchEntries(b.entries, b.glossary, s)
+    const text = (x: Entry) => `${x.titel} ${x.kurz} ${x.text}`.toLowerCase()
+    it(`${script}: „Blutung stoppen“ findet Blutungs-Einträge, Top-Treffer nennt Blutung`, () => {
+      const r = hits('Blutung stoppen')
+      expect(r.length).toBeGreaterThan(0)
+      expect(text(r[0])).toMatch(/blutung|blutet|tourniquet|verband/)
+    })
+    it(`${script}: „Druckverband anlegen“ hat einen relevanten Top-Treffer`, () => {
+      const r = hits('Druckverband anlegen')
+      expect(r.length).toBeGreaterThan(0)
+      expect(text(r[0])).toMatch(/druckverband|verband/)
+    })
+    it(`${script}: „Patient wiederbeleben“ hat einen relevanten Top-Treffer`, () => {
+      const r = hits('Patient wiederbeleben')
+      expect(r.length).toBeGreaterThan(0)
+      expect(text(r[0])).toMatch(/wiederbeleb|reanimation|cpr|herzdruck/)
+    })
+    it(`${script}: Wortreihenfolge ist egal`, () => {
+      expect(hits('stoppen Blutung').map(x => x.id)).toEqual(hits('Blutung stoppen').map(x => x.id))
+    })
+  }
+})
+
+describe('Mehrwort-Suche (synthetisch): UND zuerst, dann ODER nach Anzahl Treffer', () => {
+  const es = [
+    e('a', 'Blutung stoppen mit Verband', {}),
+    e('b', 'Blutung allgemein', {}),
+    e('c', 'Verband anlegen', {}),
+    e('d', 'Gar nichts', {}),
+  ]
+  it('UND-Treffer vor ODER-Treffern', () => {
+    const r = searchEntries(es, [], 'blutung verband').map(x => x.id)
+    expect(r[0]).toBe('a')
+    expect(r).toEqual(expect.arrayContaining(['a']))
+    expect(r).not.toContain('d')
+  })
+  it('liefert bei leerem UND die ODER-Menge', () => {
+    const r = searchEntries(es, [], 'blutung unbekanntwort').map(x => x.id)
+    expect(r).toEqual(expect.arrayContaining(['a', 'b']))
+  })
+  it('Kategorie-Filter gilt auch für Mehrwort', () => {
+    const r = searchEntries([...es, e('m', 'Blutung Medikament', { category: 'medikament' })], [], 'blutung verband', 'medikament').map(x => x.id)
+    expect(r).toEqual(['m'])
+  })
+})

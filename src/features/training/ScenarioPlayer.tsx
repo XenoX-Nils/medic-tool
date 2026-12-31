@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useBusy } from '../../app/busy'
 import { useContent, useSettings } from '../../app/settings'
 import { BodySchema, BODY_LABEL } from '../../components/BodySchema'
 import { GlossaryText } from '../../components/GlossaryText'
@@ -35,6 +36,7 @@ function Run({ scenario, onRestart }: { scenario: Scenario; onRestart(): void })
   const [view, setView] = useState<View>(() => ({ st: start(scenario), diff: {} }))
   const [wrongs, setWrongs] = useState<Wrong[]>([])
   const [showResult, setShowResult] = useState(false)
+  useBusy(!showResult)
   const seq = useRef(0)
   const recorded = useRef(false)
   const { st } = view

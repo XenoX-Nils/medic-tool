@@ -38,6 +38,8 @@ p{margin:0;line-height:1.55;color:var(--text-body)}
 .big{font-size:36px;font-weight:700}.big-sub{color:var(--text-muted);font-size:22px}
 .bar{height:8px;border-radius:4px;background:var(--bg-inset);overflow:hidden}
 .bar span{display:block;height:100%;background:var(--accent)}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}
+.switch-confirm{margin:var(--space-4) var(--space-7) 0}
 .btn{min-height:var(--touch);padding:0 18px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--bg-control);color:var(--text);font:inherit;font-weight:500;display:inline-flex;align-items:center;gap:var(--space-2);cursor:pointer;text-decoration:none}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .btn:disabled{opacity:.5;cursor:not-allowed}

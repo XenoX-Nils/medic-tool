@@ -75,6 +75,7 @@ describe('App-Rahmen', () => {
     expect(screen.getByRole('heading', { name: /^Frage 1 von/ })).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
     await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
+    await user.click(await screen.findByRole('button', { name: 'Ja, Script wechseln' }))
     expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: /^Frage 1 von/ })).not.toBeInTheDocument()
     expect(screen.getByText(/Sky-Systems Ambulance Job/)).toBeInTheDocument()
@@ -144,7 +145,70 @@ describe('Script-Wechsel im Training', () => {
     expect(await screen.findByText(/^Schritt 1[/]/)).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
     await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
+    await user.click(await screen.findByRole('button', { name: 'Ja, Script wechseln' }))
     expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
     expect(screen.queryByText(/^Schritt 1[/]/)).not.toBeInTheDocument()
+  })
+})
+
+describe('Script wechseln in der Seitenleiste', () => {
+  it('ohne laufenden Test/Fall wird direkt gewechselt', async () => {
+    const user = userEvent.setup()
+    const { store, utils } = setup({ script: 'are', path: '/test' })
+    await utils
+    const nav = await screen.findByRole('navigation', { name: 'Hauptnavigation' })
+    await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
+    expect((await loadSettings(store)).script).toBe('sky')
+  })
+  it('bei laufendem Test fragt ein Dialog nach; „Abbrechen“ behält Lauf und Script', async () => {
+    const user = userEvent.setup()
+    const { store, utils } = setup({ script: 'are', path: '/test' })
+    await utils
+    await user.click(await screen.findByRole('button', { name: 'Test starten' }))
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
+    await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
+    const dlg = screen.getByRole('alertdialog')
+    expect(dlg).toHaveTextContent('Laufender Test/Fall wird verworfen. Script trotzdem wechseln?')
+    await user.click(within(dlg).getByRole('button', { name: 'Abbrechen' }))
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^Frage 1 von/ })).toBeInTheDocument()
+    expect((await loadSettings(store)).script).toBe('are')
+  })
+  it('bei laufendem Fall fragt der Dialog ebenfalls nach', async () => {
+    const user = userEvent.setup()
+    const { utils } = setup({ script: 'are', path: '/training/are-s-schuss' })
+    await utils
+    expect(await screen.findByText(/^Schritt 1[/]/)).toBeInTheDocument()
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
+    await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
+    expect(screen.getByRole('alertdialog')).toBeInTheDocument()
+  })
+})
+
+describe('Kopfzeile (Breadcrumb)', () => {
+  it('zeigt den aktuellen Bereich und bei Training/Nachschlagen die Unterebene', async () => {
+    const user = userEvent.setup()
+    const { utils } = setup({ script: 'are', path: '/' })
+    await utils
+    const crumb = () => document.querySelector('.crumb')!
+    expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
+    expect(crumb()).toHaveTextContent('Übersicht')
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
+    await user.click(within(nav).getByRole('link', { name: 'Test' }))
+    expect(crumb()).toHaveTextContent('Test')
+    await user.click(within(nav).getByRole('link', { name: 'Einstellungen' }))
+    expect(crumb()).toHaveTextContent('Einstellungen')
+    await user.click(within(nav).getByRole('link', { name: 'Nachschlagen' }))
+    expect(crumb()).toHaveTextContent('Nachschlagen')
+    await user.click(within(nav).getByRole('link', { name: 'Training' }))
+    expect(crumb()).toHaveTextContent('Training')
+  })
+  it('Training: Szenario-Titel in der Kopfzeile', async () => {
+    const { utils } = setup({ script: 'are', path: '/training/are-s-schuss' })
+    await utils
+    await screen.findByText(/^Schritt 1[/]/)
+    expect(document.querySelector('.crumb')).toHaveTextContent(/^Training · .+/)
   })
 })
