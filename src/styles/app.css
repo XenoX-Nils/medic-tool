@@ -67,3 +67,4 @@ p{margin:0;line-height:1.55;color:var(--text-body)}
 .hk-err{display:flex;gap:8px;align-items:flex-start;color:var(--crit-light);font-size:var(--fs-small);line-height:1.5}
 .hk-err svg{flex:none;margin-top:2px}
 .input[aria-invalid="true"]{border-color:var(--crit);background:var(--crit-bg)}
+.hk-off{color:var(--warn)}.hk-off s{color:var(--text-muted)}

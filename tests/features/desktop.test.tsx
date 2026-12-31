@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, useNavigate } from 'react-router'
 import { memoryStore } from '../../src/engine/storage'
 import { loadSettings } from '../../src/engine/progress'
 import { SettingsProvider } from '../../src/app/settings'
@@ -72,16 +72,35 @@ describe('Hotkey-Aufnahme', () => {
     expect(s.shortcut.register).toHaveBeenLastCalledWith('CommandOrControl+Shift+M', expect.any(Function))
   })
 
-  it('Escape bricht die Aufnahme ab, ohne etwas zu ändern', async () => {
+  it('Aufnahme meldet den eigenen Hotkey ab; Escape meldet ihn wieder an und ändert nichts', async () => {
     const user = userEvent.setup()
     const s = await setup('/einstellungen')
     await screen.findByRole('textbox', { name: /Globaler Hotkey/ })
-    const before = s.shortcut.register.mock.calls.length
+    await waitFor(() => expect(s.shortcut.register).toHaveBeenCalledTimes(1)) // Start-Anmeldung
+    await new Promise(r => setTimeout(r, 0))
+    s.shortcut.register.mockClear(); s.shortcut.unregister.mockClear()
     await user.click(screen.getByRole('button', { name: 'Aufnehmen' }))
+    expect(s.shortcut.unregister).toHaveBeenCalledWith('CommandOrControl+Shift+M')
+    expect(screen.getByRole('status')).toHaveTextContent(/von einem anderen Programm belegt/)
     await user.keyboard('{Escape}')
+    await waitFor(() => expect(s.shortcut.register).toHaveBeenCalledWith('CommandOrControl+Shift+M', expect.any(Function)))
     await user.keyboard('{Control>}j{/Control}')
-    expect(s.shortcut.register.mock.calls.length).toBe(before)
+    expect(s.shortcut.register).toHaveBeenCalledTimes(1)
     expect(screen.getByRole('button', { name: 'Aufnehmen' })).toBeInTheDocument()
+  })
+
+  it('Aufnahme mit nicht unterstützter Taste: genaue Meldung, alter Hotkey wieder angemeldet', async () => {
+    const user = userEvent.setup()
+    const s = await setup('/einstellungen')
+    await screen.findByRole('textbox', { name: /Globaler Hotkey/ })
+    await waitFor(() => expect(s.shortcut.register).toHaveBeenCalledTimes(1))
+    await new Promise(r => setTimeout(r, 0))
+    s.shortcut.register.mockClear()
+    await user.click(screen.getByRole('button', { name: 'Aufnehmen' }))
+    await user.keyboard('{Control>}={/Control}')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Diese Taste wird nicht unterstützt')
+    await waitFor(() => expect(s.shortcut.register).toHaveBeenCalledWith('CommandOrControl+Shift+M', expect.any(Function)))
+    expect((await loadSettings(s.store)).hotkey).toBe('CommandOrControl+Shift+M')
   })
 
   it('Taste ohne Modifikator wird als ungültig gemeldet und nichts geändert', async () => {
@@ -92,6 +111,29 @@ describe('Hotkey-Aufnahme', () => {
     await user.keyboard('k')
     expect(await screen.findByRole('alert')).toHaveTextContent('Tastenkombination nicht verfügbar')
     expect((await loadSettings(s.store)).hotkey).toBe('CommandOrControl+Shift+M')
+  })
+})
+
+describe('Hotkey-Status beim Start', () => {
+  it('Anmeldung schlägt fehl: Einstellungen zeigen den Hinweis, Seitenleiste markiert „nicht aktiv“', async () => {
+    await setup('/einstellungen', fakes({ failRegister: () => true }))
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('Tastenkombination nicht verfügbar')
+    expect(alert).toHaveTextContent(/nicht aktiv/)
+    expect(alert).not.toHaveTextContent(/bleibt aktiv/)
+    expect(alert).toHaveTextContent(/Fenster- oder randlosen Vollbildmodus/)
+    expect(screen.getByRole('textbox', { name: /Globaler Hotkey/ })).toHaveAttribute('aria-invalid', 'true')
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
+    expect(nav).toHaveTextContent(/nicht aktiv/)
+  })
+
+  it('Erfolg: kein Hinweis, Anmeldung beginnt mit Abmelden (Webview-Neuladen)', async () => {
+    const s = await setup('/einstellungen')
+    await screen.findByRole('textbox', { name: /Globaler Hotkey/ })
+    await waitFor(() => expect(s.shortcut.register).toHaveBeenCalled())
+    expect(s.shortcut.unregister.mock.invocationCallOrder[0]).toBeLessThan(s.shortcut.register.mock.invocationCallOrder[0])
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Hauptnavigation' })).not.toHaveTextContent(/nicht aktiv/)
   })
 })
 
@@ -149,5 +191,35 @@ describe('Kompaktmodus', () => {
     const s = await setup('/kompakt')
     await user.click(await screen.findByRole('button', { name: 'Immer im Vordergrund' }))
     await waitFor(() => expect(s.win.setAlwaysOnTop).toHaveBeenLastCalledWith(true))
+  })
+})
+
+describe('Kompaktmodus und Verlauf', () => {
+  const Back = () => { const nav = useNavigate(); return <><button onClick={() => nav(-1)}>test-zurück</button><button onClick={() => nav(1)}>test-vor</button></> }
+  it('Zurück/Vor im Verlauf hält Fenstergröße und Ansicht zusammen', async () => {
+    const user = userEvent.setup()
+    const f = fakes()
+    const store = memoryStore()
+    await store.set('settings', { script: 'sky', hotkey: 'CommandOrControl+Shift+M', alwaysOnTop: false })
+    render(
+      <DesktopProvider api={f}>
+        <SettingsProvider store={store}>
+          <MemoryRouter initialEntries={['/nachschlagen']}><Back /><AppRoutes /></MemoryRouter>
+        </SettingsProvider>
+      </DesktopProvider>,
+    )
+    await user.click(await screen.findByRole('button', { name: 'Kompaktmodus' }))
+    await screen.findByRole('searchbox', { name: 'Suchen' })
+    await waitFor(() => expect(f.win.setSize).toHaveBeenLastCalledWith(420, 640))
+    await user.click(screen.getByRole('button', { name: 'Großes Fenster' }))
+    await screen.findByRole('navigation', { name: 'Hauptnavigation' })
+    await waitFor(() => expect(f.win.setSize).toHaveBeenLastCalledWith(1200, 800))
+    await user.click(screen.getByRole('button', { name: 'test-zurück' })) // zurück nach /kompakt
+    await screen.findByRole('searchbox', { name: 'Suchen' })
+    await waitFor(() => expect(f.win.setSize).toHaveBeenLastCalledWith(420, 640))
+    await user.click(screen.getByRole('button', { name: 'test-zurück' })) // zurück nach /nachschlagen
+    await screen.findByRole('navigation', { name: 'Hauptnavigation' })
+    await waitFor(() => expect(f.win.setSize).toHaveBeenLastCalledWith(1200, 800))
+    expect(f.win.setMinSize).toHaveBeenLastCalledWith(900, 600)
   })
 })

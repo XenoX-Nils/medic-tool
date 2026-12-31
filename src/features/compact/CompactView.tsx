@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import logoMark from '../../assets/logo-mark.png'
 import { useContent, useSettings } from '../../app/settings'
 import { ScriptTag } from '../../components/ScriptTag'
@@ -6,6 +6,8 @@ import { GlossaryText } from '../../components/GlossaryText'
 import { SourceList } from '../../components/SourceList'
 import { searchEntries } from '../../engine/search'
 import { useCompact } from '../../desktop/useCompact'
+import { useDesktop } from '../../desktop/context'
+import { setCompact as resizeWindow } from '../../desktop/window'
 import { CATEGORY_LABEL, MED_FIELDS, MedField, StatusMarker } from '../reference/EntryDetail'
 import './compact.css'
 
@@ -18,6 +20,12 @@ export function CompactView() {
   const bundle = useContent()
   const { settings, update } = useSettings()
   const setCompact = useCompact()
+  const { win } = useDesktop()
+  // Fenstergröße gehört zur Ansicht: klein beim Einhängen, groß beim Aushängen (auch bei Zurück/Vor im Verlauf).
+  useEffect(() => {
+    void resizeWindow(win, true).catch(() => {})
+    return () => { void resizeWindow(win, false).catch(() => {}) }
+  }, [win])
   const [query, setQuery] = useState('')
   const [pick, setPick] = useState<string | null>(null)
 

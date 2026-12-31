@@ -14,6 +14,7 @@ import { TrainingList, TrainingScenario } from '../features/training/TrainingPag
 import { QuizPage } from '../features/quiz/QuizPage'
 import { CompactView } from '../features/compact/CompactView'
 import { useCompact } from '../desktop/useCompact'
+import { useHotkeyStatus } from '../desktop/context'
 
 const Icon = ({ d }: { d: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -33,6 +34,7 @@ function Shell() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const setCompact = useCompact()
+  const [hkStatus] = useHotkeyStatus()
   const prev = useRef(script)
   // Script-Wechsel: laufende Zustände verwerfen (Outlet wird per key neu gemountet) und zur Startseite.
   useEffect(() => {
@@ -56,7 +58,9 @@ function Shell() {
           <div className="row-between"><ScriptTag script={script} /><span className="mono muted tiny">{bundleVersion(bundle)}</span></div>
           <button className="link-btn small" onClick={() => setScript(script === 'are' ? 'sky' : 'are')}>Script wechseln</button>
         </div>
-        <div className="mono muted tiny hk">{formatHotkey(settings.hotkey)}</div>
+        {hkStatus === 'belegt' || hkStatus === 'ungueltig'
+          ? <div className="mono muted tiny hk hk-off"><s>{formatHotkey(settings.hotkey)}</s> nicht aktiv</div>
+          : <div className="mono muted tiny hk">{formatHotkey(settings.hotkey)}</div>}
       </nav>
       <main className="main">
         <header className="top">

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ScriptIdSchema } from '../../content/schema'
 import { SCRIPT_META, formatHotkey } from '../../app/scriptMeta'
 import { useSettings } from '../../app/settings'
 import { resetProgress } from '../../engine/progress'
-import { useDesktop } from '../../desktop/context'
+import { useDesktop, useHotkeyStatus } from '../../desktop/context'
 import { captureAccelerator, changeHotkey } from '../../desktop/shortcut'
+import { useLocation } from 'react-router'
 import { useCompact } from '../../desktop/useCompact'
 
 const cap = (t: string) => t[0] + t.slice(1).toLowerCase()
@@ -16,27 +17,55 @@ export function SettingsPage() {
   const desktop = useDesktop()
   const setCompact = useCompact()
   const [recording, setRecording] = useState(false)
-  const [hkError, setHkError] = useState<'belegt' | 'ungueltig' | null>(null)
+  const [hkError, setHkError] = useState<{ grund: 'belegt' | 'ungueltig'; altAktiv: boolean; detail?: string } | null>(null)
+  const [status, setStatus] = useHotkeyStatus()
+  const pause = useRef<Promise<void> | null>(null) // gesetzt, solange der eigene Hotkey für die Aufnahme abgemeldet ist
+  const { pathname } = useLocation()
   const [confirm, setConfirm] = useState(false)
   const other = ScriptIdSchema.options.find(s => s !== script)!
 
-  // Aufnahme: nächste Kombination mit Modifikator + Taste; Escape bricht ab. Gespeichert wird nur bei erfolgreichem Registrieren.
+  // Aufnahme: nächste Kombination mit Modifikator + Taste; Escape, Fokusverlust oder Verlassen brechen ab.
+  // Der eigene Hotkey wird währenddessen abgemeldet, sonst käme seine Tastenkombination nie als Tastendruck an (und würde das Fenster verstecken).
+  // Gespeichert wird nur bei erfolgreichem Registrieren.
   useEffect(() => {
     if (!recording) return
+    const old = settings.hotkey
+    const active = status === 'aktiv'
+    pause.current = active ? desktop.shortcut.unregister(old).catch(() => {}) : null
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); setRecording(false); return }
-      const accel = captureAccelerator(e)
+      const cap = captureAccelerator(e)
       e.preventDefault()
-      if (accel === null) return
+      if (cap === null) return
       setRecording(false)
-      void changeHotkey(desktop.shortcut, settings.hotkey, accel, desktop.toggle).then(r => {
-        if (r.ok) { setHkError(null); update({ hotkey: accel }) } else setHkError(r.grund)
-      })
+      if ('fehler' in cap) {
+        setHkError({ grund: 'ungueltig', altAktiv: active, detail: cap.fehler === 'altgr' ? 'AltGr-Kombinationen werden nicht unterstützt. ' : 'Diese Taste wird nicht unterstützt. ' })
+        return // der Abbau des Effekts meldet den alten Hotkey wieder an
+      }
+      const paused = pause.current
+      pause.current = null
+      void (async () => {
+        await paused
+        const r = await changeHotkey(desktop.shortcut, active ? old : null, cap.accel, desktop.toggle, { altRegistriert: !paused })
+        if (r.ok) { setHkError(null); setStatus('aktiv'); update({ hotkey: cap.accel }) }
+        else if (r.grund === 'belegt') { setHkError({ grund: 'belegt', altAktiv: r.altAktiv }); if (active) setStatus(r.altAktiv ? 'aktiv' : 'belegt') }
+        else setHkError({ grund: 'ungueltig', altAktiv: active })
+      })()
     }
+    const onBlur = () => setRecording(false)
     window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
-  }, [recording, desktop, settings.hotkey, update])
+    window.addEventListener('blur', onBlur)
+    return () => {
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('blur', onBlur)
+      const p = pause.current
+      if (p) { pause.current = null; void p.then(() => desktop.shortcut.register(old, desktop.toggle)).catch(() => {}) }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recording])
   const shown = formatHotkey(settings.hotkey)
+  // Fehler des letzten Versuchs, sonst Fehlschlag der Anmeldung beim Start.
+  const info = hkError ?? (status === 'belegt' || status === 'ungueltig' ? { grund: status, altAktiv: false, start: true as const } : null)
 
   return (
     <div className="page">
@@ -59,19 +88,28 @@ export function SettingsPage() {
           <label htmlFor="hk" className="small">Globaler Hotkey: öffnet oder versteckt das Fenster, auch während FiveM läuft.</label>
           <div className="row-gap hk-row">
             <input id="hk" className="mono input" readOnly value={recording ? 'Drücke die Tastenkombination …' : shown}
-              aria-invalid={hkError ? true : undefined} aria-describedby={hkError ? 'hkerr' : undefined} />
+              aria-invalid={info ? true : undefined} aria-describedby={info ? 'hkerr' : undefined} />
             <button type="button" className="btn" onClick={() => { setHkError(null); setRecording(r => !r) }}>{recording ? 'Abbrechen' : 'Aufnehmen'}</button>
           </div>
-          {recording && <p className="small muted" role="status">Drücke Strg, Alt oder Umschalt zusammen mit einer Taste. Escape bricht ab.</p>}
-          {hkError && (
+          {recording && (
+            <p className="small muted" role="status">
+              Drücke Strg, Alt oder Umschalt zusammen mit einer Taste. Escape bricht ab.{' '}
+              Keine Reaktion? Dann ist die Kombination vermutlich von einem anderen Programm belegt – probier eine andere.
+            </p>
+          )}
+          {info && (
             <div id="hkerr" role="alert" className="hk-err">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg>
               <span>
                 <b>Tastenkombination nicht verfügbar.</b>{' '}
-                {hkError === 'belegt'
+                {info.grund === 'belegt'
                   ? 'Diese Tastenkombination ist schon von einem anderen Programm belegt. '
-                  : 'Sie braucht mindestens eine Modifikatortaste (Strg, Alt oder Umschalt) und eine weitere Taste. '}
-                Der bisherige Hotkey {shown} bleibt aktiv.{' '}
+                  : ('detail' in info && info.detail) || 'Sie braucht mindestens eine Modifikatortaste (Strg, Alt oder Umschalt) und eine weitere Taste. '}
+                {'start' in info
+                  ? <>Der Hotkey {shown} ist derzeit nicht aktiv. Wähle mit „Aufnehmen“ eine andere Kombination. </>
+                  : info.altAktiv
+                    ? <>Der bisherige Hotkey {shown} bleibt aktiv. </>
+                    : <>Der bisherige Hotkey {shown} ist derzeit nicht aktiv. </>}
                 Läuft FiveM im exklusiven Vollbild, kann der Hotkey nicht wirken. Nutze den Fenster- oder randlosen Vollbildmodus.
               </span>
             </div>
@@ -87,7 +125,7 @@ export function SettingsPage() {
           </div>
           <div className="row">
             <div className="stack-sm"><span>Kompaktmodus</span><span className="small muted">Schmales Fenster 420 × 640 neben dem Spiel</span></div>
-            <button className="sw" role="switch" aria-checked={false} aria-label="Kompaktmodus" onClick={() => setCompact(true)}><span /></button>
+            <button className="sw" role="switch" aria-checked={pathname === '/kompakt'} aria-label="Kompaktmodus" onClick={() => setCompact(pathname !== '/kompakt')}><span /></button>
           </div>
         </section>
 
