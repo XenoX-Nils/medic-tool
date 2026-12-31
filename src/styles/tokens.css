@@ -1,0 +1,66 @@
+/* Design-Tokens aus dem freigegebenen Design (docs/design.md).
+   Schriften werden lokal gebündelt (@fontsource), nicht zur Laufzeit geladen. */
+
+:root {
+  /* Flächen */
+  --bg-window: #070b10;
+  --bg-app: #0b1118;
+  --bg-side: #080d13;
+  --bg-panel: #101821;
+  --bg-inset: #0a1017;
+  --bg-monitor: #05080c;
+  --bg-control: #0f161f;
+  --bg-selected: #0f1e2a;
+  --bg-accent-soft: #0f2733;
+
+  /* Linien */
+  --line: #1c2733;
+  --line-strong: #2b3b4c;
+  --line-accent: #155e75;
+
+  /* Text */
+  --text: #e6edf3;
+  --text-body: #c3cfdb;
+  --text-muted: #8fa1b4;
+  --text-nav: #9fb0c2;
+
+  /* Akzent */
+  --accent: #22d3ee;
+  --accent-light: #67e8f9;
+  --on-accent: #04202a;
+
+  /* Vitalstatus */
+  --ok: #4ade80;
+  --warn: #facc15;
+  --crit: #f87171;
+  --crit-light: #fca5a5;
+  --crit-bg: #140b0d;
+  --crit-line: #3b1a1d;
+  --warn-line: #3d3410;
+  --ok-line: #14532d;
+
+  /* Schrift */
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --fs-label: 11px;
+  --fs-small: 13px;
+  --fs-body: 14px;
+  --fs-h2: 18px;
+  --fs-h1: 26px;
+  --fs-vital: 32px;
+
+  /* Abstände und Formen */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --touch: 44px;
+  --sidebar-w: 224px;
+  --topbar-h: 56px;
+}
