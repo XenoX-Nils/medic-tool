@@ -1,0 +1,333 @@
+[
+  {
+    "id": "are-g-are",
+    "begriff": "Advanced Roleplay Environment",
+    "aliase": [
+      "visn_are"
+    ],
+    "script": "are",
+    "erklaerung": "Medic-Script für FiveM von veryinsanee, Ressourcenname visn_are. Es läuft standalone und hat eine eingebaute Anbindung an ESX und QBCore.",
+    "sources": [
+      "are-inst"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-abrasion",
+    "begriff": "Abrasion",
+    "aliase": [
+      "Schürfwunde"
+    ],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: Schürfwunde durch Reibung an einer rauen Fläche, typisch nach Sturz oder Fahrzeugunfall.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-avulsion",
+    "begriff": "Avulsion",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: Eine größere Struktur wird gewaltsam herausgerissen, etwa bei größeren Schusswunden.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-kontusion",
+    "begriff": "Kontusion",
+    "aliase": [
+      "Prellung"
+    ],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: Prellung, bei der innere Strukturen geschädigt werden, ohne dass die Haut verletzt ist.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-crush",
+    "begriff": "Crush",
+    "aliase": [
+      "Quetschwunde",
+      "Quetschung"
+    ],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: Die Haut reißt, darunterliegende Strukturen werden zerrissen oder zertrümmert.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-cut",
+    "begriff": "Cut",
+    "aliase": [
+      "Schnittwunde"
+    ],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: Wunde mit glatten Rändern, vor allem durch Splitter und Explosionen.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-laceration",
+    "begriff": "Laceration",
+    "aliase": [
+      "Risswunde"
+    ],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: Risswunde mit unregelmäßigen Rändern, meist nach Fahrzeugunfall oder Sturz.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-velocity",
+    "begriff": "Velocity Wound",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: Verletzung durch kleine Objekte mit hoher Geschwindigkeit, etwa Kugeln oder kleine Splitter.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-puncture",
+    "begriff": "Puncture Wound",
+    "aliase": [
+      "Stichwunde"
+    ],
+    "script": "are",
+    "erklaerung": "Wundart in ARE: tiefe, schmale Wunde durch spitze Gegenstände wie ein Messer.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-field-dressing",
+    "begriff": "Field Dressing",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Verband in ARE: durchschnittlich, vielseitig, nicht spezialisiert.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-packing",
+    "begriff": "Packing Bandage",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Verband in ARE: öffnet sich öfter wieder als der Field Dressing, aber erst nach längerer Zeit.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-elastic",
+    "begriff": "Elastic Bandage",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Verband in ARE: versorgt jede Wunde mit einem einzigen Verband, öffnet sich aber deutlich leichter und früher wieder.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-quikclot",
+    "begriff": "QuikClot",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Verband in ARE, der die natürliche Gerinnung unterstützt: deutlich weniger wirksam, aber sehr geringe Wiederöffnungschance.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-wiederoeffnung",
+    "begriff": "Wiederöffnung",
+    "aliase": [
+      "Wiederöffnungschance"
+    ],
+    "script": "are",
+    "erklaerung": "In ARE kann sich ein Verband an einer Wunde mit Nähbedarf nach einer Verzögerung wieder öffnen. Wie wahrscheinlich das ist und wie lange es dauert, hängt von der Verbandsart ab. Dauerhaft verschlossen wird die Wunde erst durch Nähen mit dem Surgical Kit.",
+    "sources": [
+      "are-wb",
+      "are-ab",
+      "are-sk"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-surgical-kit",
+    "begriff": "Surgical Kit",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Spezialausrüstung des Medics in ARE, mit der verbundene Wunden genäht und dauerhaft verschlossen werden.",
+    "sources": [
+      "are-sk"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-erk",
+    "begriff": "Emergency Revive Kit",
+    "aliase": [
+      "ERK"
+    ],
+    "script": "are",
+    "erklaerung": "Kit in ARE, das den Zustand eines Patienten vollständig auf die Standardwerte zurücksetzt, egal welche Zustände vorliegen.",
+    "sources": [
+      "are-sk"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-blutverlust-klasse",
+    "begriff": "Blutverlust-Klasse",
+    "aliase": [
+      "Blutverlust-Klassen",
+      "Blutverlustklasse"
+    ],
+    "script": "are",
+    "erklaerung": "Stufe des Blutverlusts in ARE, von Klasse 1 (6 Liter, keine Warnung) bis Klasse 5 (3 Liter, tödliche Menge).",
+    "sources": [
+      "are-bl"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-stabilisierung",
+    "begriff": "Stabilisierung",
+    "aliase": [
+      "stabilisieren"
+    ],
+    "script": "are",
+    "erklaerung": "In ARE gilt ein Patient als stabil, wenn alle Wunden verbunden sind, der Puls über 40 und der Blutdruck über 50/60 liegt und der Blutverlust in Klasse 1 oder 2 ist.",
+    "sources": [
+      "are-bl"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-herzzeitvolumen",
+    "begriff": "Herzzeitvolumen",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Blutmenge, die das Herz in einer bestimmten Zeit pumpt. ARE nutzt sie als Maßstab: Ein Patient ist nur stabil, wenn die Blutung langsamer als ein Viertel davon ist.",
+    "sources": [
+      "are-bl"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-triage-kategorien",
+    "begriff": "Triage-Kategorien",
+    "aliase": [
+      "Immediate",
+      "Minor",
+      "Expectant"
+    ],
+    "script": "are",
+    "erklaerung": "Einstufung beim Massenanfall in ARE: Immediate (rot) braucht sofort Hilfe, Minor (grün) kaum Versorgung, Expectant (schwarz) wäre nur auf Kosten anderer zu behandeln.",
+    "sources": [
+      "are-mci"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-non-recovery",
+    "begriff": "Non-Recovery-Modus",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Beta-Modus in ARE, in dem der Puls eines Bewusstlosen deutlich schneller sinkt (4,54 statt 0,06 pro Sekunde).",
+    "sources": [
+      "are-cc"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-hypertensive-krise",
+    "begriff": "Hypertensive Krise",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Höchste Blutdruck-Kategorie in ARE: systolisch über 180 und/oder diastolisch über 120 mmHg.",
+    "sources": [
+      "are-hr"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-morphin",
+    "begriff": "Morphin",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Schmerzmittel in ARE, das den Puls um bis zu 35 bpm senkt und etwa 30 Minuten wirkt.",
+    "sources": [
+      "are-med"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-epinephrin",
+    "begriff": "Epinephrin",
+    "aliase": [
+      "Adrenalin"
+    ],
+    "script": "are",
+    "erklaerung": "Medikament in ARE, das den Puls schnell um bis zu 50 bpm steigert, das spontane Aufwachen wahrscheinlicher macht und oft gegen Morphin-Überdosen eingesetzt wird.",
+    "sources": [
+      "are-med"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-fentanyl",
+    "begriff": "Fentanyl",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Schmerzmittel in ARE mit etwa 30 Minuten Wirkdauer; einen Puls-Effekt nennt die Doku nicht.",
+    "sources": [
+      "are-med"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-propofol",
+    "begriff": "Propofol",
+    "aliase": [],
+    "script": "are",
+    "erklaerung": "Narkosemittel in ARE, das als Infusion gegeben wird; die Narkose hält, bis die Infusion durchgelaufen ist.",
+    "sources": [
+      "are-bl"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "are-g-items-needed",
+    "begriff": "m_itemsNeeded",
+    "aliase": [
+      "Item-Pflicht"
+    ],
+    "script": "are",
+    "erklaerung": "Server-Schalter in ARE, der festlegt, ob Aktionen Items brauchen. Standard: aus. Der Job ambulance ist ausgenommen.",
+    "sources": [
+      "are-sc"
+    ],
+    "status": "verifiziert"
+  }
+]

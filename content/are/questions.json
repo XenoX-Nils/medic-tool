@@ -1,0 +1,2340 @@
+[
+  {
+    "id": "are-q-01",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Ein Patient hat einen Puls von 80 bpm. In welche Farbkategorie fällt das in ARE?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Grün (normal)"
+      },
+      {
+        "id": "b",
+        "text": "Gelb (hoch)"
+      },
+      {
+        "id": "c",
+        "text": "Rot (niedrig)"
+      },
+      {
+        "id": "d",
+        "text": "Schwarz (kein Puls)"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Grün reicht laut Doku von 46 bis 119 bpm; 80 bpm liegt mitten darin.",
+    "entryRefs": [
+      "are-vital-puls"
+    ]
+  },
+  {
+    "id": "are-q-02",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Ab welchem Puls zeigt ARE die Kategorie Gelb (hoch)?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Ab 100 bpm"
+      },
+      {
+        "id": "b",
+        "text": "Ab 120 bpm"
+      },
+      {
+        "id": "c",
+        "text": "Ab 140 bpm"
+      },
+      {
+        "id": "d",
+        "text": "Ab 110 bpm"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
+    "erklaerung": "Gelb beginnt bei 120 bpm. Bis 119 bpm ist der Puls grün, 100 und 110 bpm sind also noch normal.",
+    "entryRefs": [
+      "are-vital-puls"
+    ]
+  },
+  {
+    "id": "are-q-03",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Wofür steht die Puls-Kategorie Schwarz?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "0 bpm – kein Puls"
+      },
+      {
+        "id": "b",
+        "text": "Puls über 180 bpm"
+      },
+      {
+        "id": "c",
+        "text": "Puls unter 60 bpm"
+      },
+      {
+        "id": "d",
+        "text": "Puls lässt sich nicht messen, weil der Patient wach ist"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Schwarz steht für 0 bpm, also keinen Puls. Das ist ein Herzstillstand.",
+    "entryRefs": [
+      "are-vital-puls",
+      "are-verl-herzstillstand"
+    ]
+  },
+  {
+    "id": "are-q-04",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Was gilt in ARE als normaler Blutdruck?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Systolisch unter 120 und diastolisch unter 80 mmHg"
+      },
+      {
+        "id": "b",
+        "text": "Systolisch 120 bis 129 und diastolisch unter 80 mmHg"
+      },
+      {
+        "id": "c",
+        "text": "Systolisch unter 140 und diastolisch unter 90 mmHg"
+      },
+      {
+        "id": "d",
+        "text": "Systolisch unter 180 und diastolisch unter 120 mmHg"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Normal ist laut Doku systolisch unter 120 und diastolisch unter 80. 120 bis 129 systolisch gilt schon als erhöht.",
+    "entryRefs": [
+      "are-vital-blutdruck"
+    ]
+  },
+  {
+    "id": "are-q-05",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Der Monitor zeigt 125/75 mmHg. Welche Blutdruck-Kategorie ist das laut ARE-Doku?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Normal"
+      },
+      {
+        "id": "b",
+        "text": "Erhöht"
+      },
+      {
+        "id": "c",
+        "text": "Hypertonie Stufe 1"
+      },
+      {
+        "id": "d",
+        "text": "Hypertonie Stufe 2"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
+    "erklaerung": "Systolisch 120 bis 129 bei diastolisch unter 80 ist die Kategorie Erhöht.",
+    "entryRefs": [
+      "are-vital-blutdruck"
+    ]
+  },
+  {
+    "id": "are-q-06",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Der Monitor zeigt 135/75 mmHg. Welche Blutdruck-Kategorie ist das laut ARE-Doku?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Normal"
+      },
+      {
+        "id": "b",
+        "text": "Erhöht"
+      },
+      {
+        "id": "c",
+        "text": "Hypertonie Stufe 1"
+      },
+      {
+        "id": "d",
+        "text": "Hypertonie Stufe 2"
+      }
+    ],
+    "richtig": [
+      "c"
+    ],
+    "erklaerung": "Systolisch 130 bis 139 ist Hypertonie Stufe 1. Für Stufe 2 bräuchte es systolisch ab 140 oder diastolisch ab 90.",
+    "entryRefs": [
+      "are-vital-blutdruck"
+    ]
+  },
+  {
+    "id": "are-q-07",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Ab welchen Werten spricht ARE von Hypertonie Stufe 2?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Systolisch ab 140 oder diastolisch ab 90 mmHg"
+      },
+      {
+        "id": "b",
+        "text": "Systolisch ab 130 oder diastolisch ab 80 mmHg"
+      },
+      {
+        "id": "c",
+        "text": "Systolisch über 180 und/oder diastolisch über 120 mmHg"
+      },
+      {
+        "id": "d",
+        "text": "Systolisch ab 120 bei diastolisch unter 80 mmHg"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Stufe 2 beginnt bei systolisch 140 oder diastolisch 90. 130/80 ist die Grenze zu Stufe 1, über 180/120 die hypertensive Krise.",
+    "entryRefs": [
+      "are-vital-blutdruck"
+    ]
+  },
+  {
+    "id": "are-q-08",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Ab wann spricht ARE von einer hypertensiven Krise?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Systolisch über 180 und/oder diastolisch über 120 mmHg"
+      },
+      {
+        "id": "b",
+        "text": "Systolisch ab 140 oder diastolisch ab 90 mmHg"
+      },
+      {
+        "id": "c",
+        "text": "Systolisch über 160 mmHg"
+      },
+      {
+        "id": "d",
+        "text": "Diastolisch über 80 mmHg"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die hypertensive Krise ist die höchste Kategorie: systolisch über 180 und/oder diastolisch über 120.",
+    "entryRefs": [
+      "are-vital-blutdruck"
+    ]
+  },
+  {
+    "id": "are-q-09",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Welche Folgen im Spiel hat laut Doku die Blutdruck-Kategorie „Hypertonie Stufe 2“?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Die Doku nennt keine Spielfolgen der Blutdruck-Kategorien"
+      },
+      {
+        "id": "b",
+        "text": "Der Patient wird sofort bewusstlos"
+      },
+      {
+        "id": "c",
+        "text": "Der Bildschirm wird unscharf"
+      },
+      {
+        "id": "d",
+        "text": "Der Puls steigt um 50 bpm"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Seite ordnet Werte nur ein und beschreibt keine Wirkung im Spiel. Die Bildschirmunschärfe hängt am Blutvolumen, nicht am Blutdruck.",
+    "entryRefs": [
+      "are-vital-blutdruck"
+    ]
+  },
+  {
+    "id": "are-q-10",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Ab welchem Blutvolumen wird der Bildschirm eines Verletzten standardmäßig unscharf?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Bei 4200 ml oder weniger"
+      },
+      {
+        "id": "b",
+        "text": "Bei 5100 ml oder weniger"
+      },
+      {
+        "id": "c",
+        "text": "Erst bei 3000 ml"
+      },
+      {
+        "id": "d",
+        "text": "Schon bei 6000 ml"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Unschärfe setzt laut Client-Konfiguration bei 4200 ml oder weniger ein. 6000 ml ist das normale Blutvolumen.",
+    "entryRefs": [
+      "are-vital-blutverlust",
+      "are-verl-bildschirmeffekte"
+    ]
+  },
+  {
+    "id": "are-q-11",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Wie viel Blutvolumen hat ein Patient in Blutverlust-Klasse 4 noch?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "3,6 Liter"
+      },
+      {
+        "id": "b",
+        "text": "5,1 Liter"
+      },
+      {
+        "id": "c",
+        "text": "4,2 Liter"
+      },
+      {
+        "id": "d",
+        "text": "6 Liter"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Klasse 4 (sehr viel Blut verloren) liegt bei 3,6 Litern. 6 Liter ist Klasse 1, 5,1 Liter Klasse 2, 4,2 Liter Klasse 3.",
+    "entryRefs": [
+      "are-vital-blutverlust"
+    ]
+  },
+  {
+    "id": "are-q-12",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Was bedeutet Blutverlust-Klasse 5?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Eine tödliche Menge Blut ist verloren (3 Liter Blutvolumen)"
+      },
+      {
+        "id": "b",
+        "text": "Etwas Blut verloren (5,1 Liter)"
+      },
+      {
+        "id": "c",
+        "text": "Keine Warnung (6 Liter)"
+      },
+      {
+        "id": "d",
+        "text": "Viel Blut verloren (4,2 Liter)"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Klasse 5 ist die höchste Klasse: Mit 3 Litern Blutvolumen ist eine tödliche Menge verloren.",
+    "entryRefs": [
+      "are-vital-blutverlust"
+    ]
+  },
+  {
+    "id": "are-q-13",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Um wie viel sinkt der Puls eines bewusstlosen Spielers standardmäßig pro Sekunde?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Um 0,06"
+      },
+      {
+        "id": "b",
+        "text": "Um 4,54"
+      },
+      {
+        "id": "c",
+        "text": "Um 1"
+      },
+      {
+        "id": "d",
+        "text": "Gar nicht, er bleibt konstant"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Standard sind 0,06 pro Sekunde. 4,54 pro Sekunde gilt nur im Non-Recovery-Modus (Beta).",
+    "entryRefs": [
+      "are-vital-bewusstlos"
+    ]
+  },
+  {
+    "id": "are-q-14",
+    "script": "are",
+    "thema": "vitalwert",
+    "frage": "Welche Werte beschreibt die ARE-Doku? (Mehrere Antworten)",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Puls"
+      },
+      {
+        "id": "b",
+        "text": "Blutdruck"
+      },
+      {
+        "id": "c",
+        "text": "Blutvolumen"
+      },
+      {
+        "id": "d",
+        "text": "Sauerstoffsättigung (SpO₂)"
+      },
+      {
+        "id": "e",
+        "text": "Blutzucker"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b",
+      "c"
+    ],
+    "erklaerung": "Die Doku behandelt Puls, Blutdruck und Blutvolumen (über die Blutverlust-Klassen). SpO₂ und Blutzucker kommen in ARE nicht vor.",
+    "entryRefs": [
+      "are-vital-uebersicht"
+    ]
+  },
+  {
+    "id": "are-q-15",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "In welchen Blutverlust-Klassen darf ein Patient sein, damit er laut Doku als stabil gilt?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Klasse 1 oder 2"
+      },
+      {
+        "id": "b",
+        "text": "Klasse 1 bis 3"
+      },
+      {
+        "id": "c",
+        "text": "Nur Klasse 1"
+      },
+      {
+        "id": "d",
+        "text": "Klasse 1 bis 4"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Eine der vier Bedingungen für „stabil“ ist Blutverlust Klasse 1 oder 2.",
+    "entryRefs": [
+      "are-beh-stabilisieren"
+    ]
+  },
+  {
+    "id": "are-q-16",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Für „stabil“ muss die Blutung langsamer als ein Viertel des Herzzeitvolumens sein. Was heißt das praktisch?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Alle Wunden sind verbunden"
+      },
+      {
+        "id": "b",
+        "text": "Der Patient hat eine Blutinfusion bekommen"
+      },
+      {
+        "id": "c",
+        "text": "Der Puls liegt unter 40"
+      },
+      {
+        "id": "d",
+        "text": "Der Patient ist wach"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Doku übersetzt die Bedingung selbst: praktisch müssen alle Wunden verbunden sein.",
+    "entryRefs": [
+      "are-beh-stabilisieren"
+    ]
+  },
+  {
+    "id": "are-q-17",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Welche Puls- und Blutdruckgrenzen gehören laut Doku zu „stabil“?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Puls über 40 und Blutdruck über 50/60"
+      },
+      {
+        "id": "b",
+        "text": "Puls 46 bis 119 und Blutdruck unter 120/80"
+      },
+      {
+        "id": "c",
+        "text": "Puls über 60 und Blutdruck über 90/60"
+      },
+      {
+        "id": "d",
+        "text": "Puls unter 120 und Blutdruck unter 140/90"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Stabil verlangt Puls über 40 und Blutdruck über 50/60, dazu verbundene Wunden und Blutverlust Klasse 1 oder 2.",
+    "entryRefs": [
+      "are-beh-stabilisieren"
+    ]
+  },
+  {
+    "id": "are-q-18",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Was rät der Guide einem angehenden Medic bei einem Patienten mit Blutverlust-Klasse 5?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nicht behandeln, weil das Stabilisieren über 2 Liter Infusion bräuchte"
+      },
+      {
+        "id": "b",
+        "text": "Sofort zwei Blutinfusionen geben"
+      },
+      {
+        "id": "c",
+        "text": "Zuerst Epinephrin, dann Blut"
+      },
+      {
+        "id": "d",
+        "text": "Wie Klasse 2 behandeln"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Klasse 5 soll ein angehender Medic laut Guide nicht behandeln; zum Stabilisieren wären über 2 Liter Infusion nötig.",
+    "entryRefs": [
+      "are-beh-stabilisieren",
+      "are-vital-blutverlust"
+    ]
+  },
+  {
+    "id": "are-q-19",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Und was gilt laut Guide für Blutverlust-Klasse 4?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nur behandeln, wenn die Vorräte es zulassen"
+      },
+      {
+        "id": "b",
+        "text": "Nie behandeln"
+      },
+      {
+        "id": "c",
+        "text": "Immer vor allen anderen Patienten behandeln"
+      },
+      {
+        "id": "d",
+        "text": "Nur mit dem Surgical Kit behandeln"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Klasse 4 soll nur behandelt werden, wenn genug Vorräte da sind.",
+    "entryRefs": [
+      "are-beh-stabilisieren"
+    ]
+  },
+  {
+    "id": "are-q-20",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Was ist in ARE eine Abrasion?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Eine Schürfwunde durch Reibung an einer rauen Fläche"
+      },
+      {
+        "id": "b",
+        "text": "Eine Prellung ohne Hautverletzung"
+      },
+      {
+        "id": "c",
+        "text": "Eine tiefe, schmale Wunde durch ein Messer"
+      },
+      {
+        "id": "d",
+        "text": "Eine Wunde mit glatten Rändern durch Splitter"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Abrasion entsteht durch Reibung an rauer Fläche, typisch bei Sturz oder Fahrzeugunfall. Die anderen Antworten beschreiben Kontusion, Puncture Wound und Cut.",
+    "entryRefs": [
+      "are-verl-abrasion"
+    ]
+  },
+  {
+    "id": "are-q-21",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Welche Wundart schädigt innere Strukturen, ohne die Haut zu verletzen?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Kontusion"
+      },
+      {
+        "id": "b",
+        "text": "Laceration"
+      },
+      {
+        "id": "c",
+        "text": "Avulsion"
+      },
+      {
+        "id": "d",
+        "text": "Velocity Wound"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Kontusion ist eine Prellung: Strukturen unter der Haut sind beschädigt, die Haut bleibt heil.",
+    "entryRefs": [
+      "are-verl-kontusion"
+    ]
+  },
+  {
+    "id": "are-q-22",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Worin unterscheiden sich Cut und Laceration laut Doku?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Der Cut hat glatte Ränder, die Laceration unregelmäßige"
+      },
+      {
+        "id": "b",
+        "text": "Der Cut hat unregelmäßige Ränder, die Laceration glatte"
+      },
+      {
+        "id": "c",
+        "text": "Der Cut entsteht nur durch Messer, die Laceration nur durch Kugeln"
+      },
+      {
+        "id": "d",
+        "text": "Es gibt keinen Unterschied"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Entscheidend sind die Ränder: glatt beim Cut, unregelmäßig bei der Laceration (Risswunde).",
+    "entryRefs": [
+      "are-verl-cut",
+      "are-verl-laceration"
+    ]
+  },
+  {
+    "id": "are-q-23",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Wodurch entsteht laut Doku vor allem ein Cut?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Durch Splitter und Explosionen"
+      },
+      {
+        "id": "b",
+        "text": "Durch Reibung an einer rauen Fläche"
+      },
+      {
+        "id": "c",
+        "text": "Durch spitze Gegenstände wie Messer"
+      },
+      {
+        "id": "d",
+        "text": "Durch eine Prellung bei einem Sturz"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Cuts entstehen laut Doku vor allem durch Splitter und Explosionen. Messer verursachen eine Puncture Wound, Reibung eine Abrasion.",
+    "entryRefs": [
+      "are-verl-cut"
+    ]
+  },
+  {
+    "id": "are-q-24",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Was verursacht eine Velocity Wound?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Kleine Objekte mit hoher Geschwindigkeit, etwa Kugeln"
+      },
+      {
+        "id": "b",
+        "text": "Ein Messerstich"
+      },
+      {
+        "id": "c",
+        "text": "Eine Quetschung unter einem Fahrzeug"
+      },
+      {
+        "id": "d",
+        "text": "Reibung am Asphalt"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Velocity Wounds entstehen durch kleine, sehr schnelle Objekte wie Kugeln oder kleine Splitter.",
+    "entryRefs": [
+      "are-verl-velocity"
+    ]
+  },
+  {
+    "id": "are-q-25",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Welche Wundart entsteht typischerweise durch ein Messer?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Puncture Wound"
+      },
+      {
+        "id": "b",
+        "text": "Abrasion"
+      },
+      {
+        "id": "c",
+        "text": "Kontusion"
+      },
+      {
+        "id": "d",
+        "text": "Crush"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Puncture Wound (Stichwunde) ist tief und schmal und entsteht durch spitze Gegenstände wie Messer.",
+    "entryRefs": [
+      "are-verl-puncture"
+    ]
+  },
+  {
+    "id": "are-q-26",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Was beschreibt eine Avulsion?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Eine größere Struktur wird gewaltsam herausgerissen, etwa bei größeren Schusswunden"
+      },
+      {
+        "id": "b",
+        "text": "Eine oberflächliche Schürfwunde"
+      },
+      {
+        "id": "c",
+        "text": "Eine Prellung ohne Hautverletzung"
+      },
+      {
+        "id": "d",
+        "text": "Eine Wunde mit glatten Rändern durch Splitter"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Bei der Avulsion wird eine größere Struktur herausgerissen; die Doku nennt größere Schusswunden als Beispiel.",
+    "entryRefs": [
+      "are-verl-avulsion"
+    ]
+  },
+  {
+    "id": "are-q-27",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Was passiert laut Doku bei einer Crush-Verletzung?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Die Haut reißt, darunterliegende Strukturen werden zerrissen oder zertrümmert"
+      },
+      {
+        "id": "b",
+        "text": "Nur die oberste Hautschicht wird abgeschürft"
+      },
+      {
+        "id": "c",
+        "text": "Eine kleine Kugel dringt mit hoher Geschwindigkeit ein"
+      },
+      {
+        "id": "d",
+        "text": "Innere Strukturen werden geprellt, die Haut bleibt heil"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Crush ist eine Quetschung mit aufgerissener Haut und zertrümmerten Strukturen darunter, typisch nach Sturz oder Fahrzeugunfall.",
+    "entryRefs": [
+      "are-verl-crush"
+    ]
+  },
+  {
+    "id": "are-q-28",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Was hat jede Verletzungsart in ARE laut Doku eigen?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Eigenen Schmerz, eigene Blutung und eine eigene empfohlene Behandlung"
+      },
+      {
+        "id": "b",
+        "text": "Nur eine eigene Farbe auf dem Monitor"
+      },
+      {
+        "id": "c",
+        "text": "Einen eigenen Admin-Befehl"
+      },
+      {
+        "id": "d",
+        "text": "Ein eigenes Medikament, das sie sofort heilt"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Jede Wundart bringt laut Doku eigenen Schmerz, eigene Blutung und eine eigene empfohlene Behandlung mit.",
+    "entryRefs": [
+      "are-verl-wundarten"
+    ]
+  },
+  {
+    "id": "are-q-29",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Was sagt die Doku zur Konfigurationsoption causeFracture (Knochenbruch)?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sie ist noch nicht implementiert"
+      },
+      {
+        "id": "b",
+        "text": "Jeder Sturz löst einen Bruch aus"
+      },
+      {
+        "id": "c",
+        "text": "Brüche werden mit dem Surgical Kit versorgt"
+      },
+      {
+        "id": "d",
+        "text": "Nur Arme können brechen"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "causeFracture ist laut Doku noch nicht implementiert. Eine Bruchversorgung beschreibt ARE nicht.",
+    "entryRefs": [
+      "are-verl-fraktur"
+    ]
+  },
+  {
+    "id": "are-q-30",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Welche Folge lässt sich laut Doku nur für Beinverletzungen einstellen?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Hinken (causeLimping)"
+      },
+      {
+        "id": "b",
+        "text": "Zielzittern mit der Waffe (causeWeaponAimShake)"
+      },
+      {
+        "id": "c",
+        "text": "Bildschirmunschärfe"
+      },
+      {
+        "id": "d",
+        "text": "Sofortige Bewusstlosigkeit"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Hinken ist nur für Beine vorgesehen. Zielzittern gilt nur für Arme, die Unschärfe hängt am Blutvolumen.",
+    "entryRefs": [
+      "are-verl-gliedmassen"
+    ]
+  },
+  {
+    "id": "are-q-31",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Was bewirkt ein hoher Schmerzwert (pain) einer Verletzung?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Der Puls steigt stärker an"
+      },
+      {
+        "id": "b",
+        "text": "Der Puls sinkt"
+      },
+      {
+        "id": "c",
+        "text": "Der Blutdruck fällt sofort auf 0"
+      },
+      {
+        "id": "d",
+        "text": "Die Wunde heilt schneller"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Doku gilt: Je höher der Schmerzwert, desto stärker steigt der Puls.",
+    "entryRefs": [
+      "are-verl-gliedmassen"
+    ]
+  },
+  {
+    "id": "are-q-32",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Ist needSewing gesetzt und sind die Bedingungen erfüllt: Wie hoch ist die Chance, dass die Wunde genäht werden muss?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "40 %"
+      },
+      {
+        "id": "b",
+        "text": "10 %"
+      },
+      {
+        "id": "c",
+        "text": "100 %"
+      },
+      {
+        "id": "d",
+        "text": "75 %"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Doku nennt 40 % Wahrscheinlichkeit für Nähbedarf.",
+    "entryRefs": [
+      "are-verl-naehbedarf"
+    ]
+  },
+  {
+    "id": "are-q-33",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Wofür zeigt ARE standardmäßig Bildschirmeffekte?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Für Blutung und Schmerz"
+      },
+      {
+        "id": "b",
+        "text": "Nur für einen Herzstillstand"
+      },
+      {
+        "id": "c",
+        "text": "Für Hunger und Durst"
+      },
+      {
+        "id": "d",
+        "text": "Für niedrige Sauerstoffsättigung"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Client-Konfiguration gibt es standardmäßig Bildschirmeffekte für Blutung und Schmerz.",
+    "entryRefs": [
+      "are-verl-bildschirmeffekte"
+    ]
+  },
+  {
+    "id": "are-q-34",
+    "script": "are",
+    "thema": "verletzung",
+    "frage": "Wofür steht das Feld timeout bei einer Verletzungsart?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sekunden, bis die Verletzung von selbst heilt"
+      },
+      {
+        "id": "b",
+        "text": "Sekunden, bis der Patient stirbt"
+      },
+      {
+        "id": "c",
+        "text": "Sekunden, die ein Verband zum Anlegen braucht"
+      },
+      {
+        "id": "d",
+        "text": "Sekunden, bis sich ein Verband wieder öffnet"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "timeout legt fest, nach wie vielen Sekunden die Verletzung von selbst heilt. Die Anlagedauer eines Verbands heißt cooldown.",
+    "entryRefs": [
+      "are-verl-gliedmassen"
+    ]
+  },
+  {
+    "id": "are-q-35",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "In welcher Reihenfolge gehst du laut Guide bei einem Herzstillstand vor?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Tourniquets an verletzten Gliedmaßen, dann Kopf und Torso verbinden, dann CPR"
+      },
+      {
+        "id": "b",
+        "text": "Sofort CPR, danach die Wunden versorgen"
+      },
+      {
+        "id": "c",
+        "text": "Kopf und Torso verbinden, dann CPR, dann Tourniquets"
+      },
+      {
+        "id": "d",
+        "text": "Epinephrin geben, dann CPR"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Der Guide nennt drei Schritte: 1. Tourniquets an verletzten Gliedmaßen, 2. Kopf und Torso verbinden, 3. CPR.",
+    "entryRefs": [
+      "are-beh-tourniquet",
+      "are-beh-cpr",
+      "are-verl-herzstillstand"
+    ]
+  },
+  {
+    "id": "are-q-36",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Wie lange setzt du die CPR laut Guide fort?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Bis der Puls zurückkehrt oder ein Medic übernimmt"
+      },
+      {
+        "id": "b",
+        "text": "Zwei Runden, danach hörst du auf"
+      },
+      {
+        "id": "c",
+        "text": "Bis der Patient manuell respawnt"
+      },
+      {
+        "id": "d",
+        "text": "Fünf Minuten, egal was passiert"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die CPR läuft, bis der Puls zurückkehrt oder ein Medic übernimmt. Nach zwei Runden wird nur der Puls geprüft, nicht aufgehört.",
+    "entryRefs": [
+      "are-beh-cpr"
+    ]
+  },
+  {
+    "id": "are-q-37",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Wann prüfst du während einer Wiederbelebung den Puls?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nach jeweils zwei CPR-Runden"
+      },
+      {
+        "id": "b",
+        "text": "Während der Kompressionen"
+      },
+      {
+        "id": "c",
+        "text": "Nach jeder einzelnen Kompression"
+      },
+      {
+        "id": "d",
+        "text": "Gar nicht, bis ein Medic kommt"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Guide wird der Puls nach jeweils zwei CPR-Runden geprüft.",
+    "entryRefs": [
+      "are-beh-cpr"
+    ]
+  },
+  {
+    "id": "are-q-38",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Warum sollst du den Puls nicht während der CPR prüfen?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Die Messung liefert dann ein falsch positives Ergebnis"
+      },
+      {
+        "id": "b",
+        "text": "Die CPR bricht dann ab"
+      },
+      {
+        "id": "c",
+        "text": "Der Patient verliert dabei Blut"
+      },
+      {
+        "id": "d",
+        "text": "Die Prüfung ist während der CPR gesperrt"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Guide ergibt eine Pulsprüfung während der CPR ein falsch positives Ergebnis.",
+    "entryRefs": [
+      "are-beh-cpr"
+    ]
+  },
+  {
+    "id": "are-q-39",
+    "script": "are",
+    "thema": "item",
+    "frage": "Wie beschreibt die Doku den Field Dressing?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Durchschnittlich, vielseitig und nicht spezialisiert"
+      },
+      {
+        "id": "b",
+        "text": "Sehr geringe Wiederöffnungschance, aber schwach"
+      },
+      {
+        "id": "c",
+        "text": "Versorgt jede Wunde mit einem einzigen Verband"
+      },
+      {
+        "id": "d",
+        "text": "Verschließt Wunden dauerhaft"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Der Field Dressing ist der durchschnittliche Allround-Verband. Die anderen Antworten passen zu QuikClot, Elastic Bandage und Surgical Kit.",
+    "entryRefs": [
+      "are-item-field-dressing"
+    ]
+  },
+  {
+    "id": "are-q-40",
+    "script": "are",
+    "thema": "item",
+    "frage": "Welcher Verband versorgt jede Wunde mit einem einzigen Verband – und was ist der Haken?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Elastic Bandage; er öffnet sich deutlich leichter und früher wieder"
+      },
+      {
+        "id": "b",
+        "text": "QuikClot; er öffnet sich nie wieder"
+      },
+      {
+        "id": "c",
+        "text": "Packing Bandage; er wirkt nur am Kopf"
+      },
+      {
+        "id": "d",
+        "text": "Field Dressing; er braucht immer ein Surgical Kit"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Der Elastic Bandage reicht für jede Wunde allein, hat aber eine deutlich höhere Wiederöffnungschance und eine kürzere Verzögerung.",
+    "entryRefs": [
+      "are-item-elastic-bandage"
+    ]
+  },
+  {
+    "id": "are-q-41",
+    "script": "are",
+    "thema": "item",
+    "frage": "Welcher Verband öffnet sich laut Doku am seltensten wieder, und was ist der Nachteil?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "QuikClot; er ist deutlich weniger wirksam"
+      },
+      {
+        "id": "b",
+        "text": "Elastic Bandage; er braucht mehrere Verbände pro Wunde"
+      },
+      {
+        "id": "c",
+        "text": "Packing Bandage; er öffnet sich sofort wieder"
+      },
+      {
+        "id": "d",
+        "text": "Field Dressing; er ist spezialisiert auf Schusswunden"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "QuikClot hat eine sehr geringe Wiederöffnungschance und braucht lange bis zur Wiederöffnung, wirkt aber deutlich schwächer.",
+    "entryRefs": [
+      "are-item-quikclot"
+    ]
+  },
+  {
+    "id": "are-q-42",
+    "script": "are",
+    "thema": "item",
+    "frage": "Wie verhält sich der Packing Bandage im Vergleich zum Field Dressing?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Höhere Wiederöffnungschance, aber längere Verzögerung bis zur Wiederöffnung"
+      },
+      {
+        "id": "b",
+        "text": "Geringere Wiederöffnungschance und kürzere Verzögerung"
+      },
+      {
+        "id": "c",
+        "text": "Er öffnet sich nie wieder"
+      },
+      {
+        "id": "d",
+        "text": "Er ist in allen Werten identisch"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Der Packing Bandage öffnet sich öfter wieder als der Field Dressing, aber erst nach längerer Zeit.",
+    "entryRefs": [
+      "are-item-packing-bandage",
+      "are-item-field-dressing"
+    ]
+  },
+  {
+    "id": "are-q-43",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Was regelt das Feld effectiveness in der Konfiguration eines Verbands?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Dass höherwertige Verletzungen zuerst versorgt werden"
+      },
+      {
+        "id": "b",
+        "text": "Wie lange die Anlage dauert"
+      },
+      {
+        "id": "c",
+        "text": "Wie wahrscheinlich sich der Verband wieder öffnet"
+      },
+      {
+        "id": "d",
+        "text": "Wie viel Blut beim Nähen verloren geht"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "effectiveness sorgt dafür, dass schwerere Verletzungen zuerst versorgt werden. Die Dauer heißt cooldown, die Wiederöffnung reopeningChance.",
+    "entryRefs": [
+      "are-beh-verbinden"
+    ]
+  },
+  {
+    "id": "are-q-44",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Bei welchen Wunden greift die Wiederöffnungschance (reopeningChance) eines Verbands?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Bei Wunden mit Nähbedarf"
+      },
+      {
+        "id": "b",
+        "text": "Nur bei Wunden am Kopf"
+      },
+      {
+        "id": "c",
+        "text": "Nur bei Prellungen"
+      },
+      {
+        "id": "d",
+        "text": "Bei bereits genähten Wunden"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Wiederöffnungschance gilt für Wunden, die genäht werden müssen. Genäht wird mit dem Surgical Kit, das die Wunde dauerhaft verschließt.",
+    "entryRefs": [
+      "are-beh-verbinden",
+      "are-verl-naehbedarf"
+    ]
+  },
+  {
+    "id": "are-q-45",
+    "script": "are",
+    "thema": "item",
+    "frage": "Was macht das Surgical Kit?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Es verschließt verbundene Wunden dauerhaft durch Nähen"
+      },
+      {
+        "id": "b",
+        "text": "Es setzt den Patientenstatus komplett zurück"
+      },
+      {
+        "id": "c",
+        "text": "Es ersetzt verlorenes Blut"
+      },
+      {
+        "id": "d",
+        "text": "Es versorgt offene Wunden ohne vorherigen Verband"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Das Surgical Kit näht bereits verbundene Wunden und verschließt sie so dauerhaft. Das vollständige Zurücksetzen ist das Emergency Revive Kit.",
+    "entryRefs": [
+      "are-item-surgical-kit"
+    ]
+  },
+  {
+    "id": "are-q-46",
+    "script": "are",
+    "thema": "item",
+    "frage": "Was bewirkt das Emergency Revive Kit (ERK)?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Es setzt den Patientenstatus vollständig auf Standard zurück, egal welche Zustände vorliegen"
+      },
+      {
+        "id": "b",
+        "text": "Es näht verbundene Wunden"
+      },
+      {
+        "id": "c",
+        "text": "Es stellt nur den Puls wieder her"
+      },
+      {
+        "id": "d",
+        "text": "Es stoppt nur die Blutung"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Das ERK setzt den gesamten Zustand des Patienten zurück.",
+    "entryRefs": [
+      "are-item-erk"
+    ]
+  },
+  {
+    "id": "are-q-47",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Worauf weist die Doku bei der Blutinfusion hin?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Die Menge vorsichtig zu wählen"
+      },
+      {
+        "id": "b",
+        "text": "Sie nur bei einem Puls über 120 zu geben"
+      },
+      {
+        "id": "c",
+        "text": "Sie immer zusammen mit Propofol zu geben"
+      },
+      {
+        "id": "d",
+        "text": "Sie nur bei bewusstlosen Patienten zu geben"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Doku soll die Menge der Blutinfusion vorsichtig gewählt werden.",
+    "entryRefs": [
+      "are-beh-blutinfusion"
+    ]
+  },
+  {
+    "id": "are-q-48",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Eine Infusion läuft mit 3 ml pro Sekunde. Wie lange braucht sie für 100 ml?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Rund 34 Sekunden"
+      },
+      {
+        "id": "b",
+        "text": "Rund 3 Sekunden"
+      },
+      {
+        "id": "c",
+        "text": "Rund 5 Minuten"
+      },
+      {
+        "id": "d",
+        "text": "Rund 100 Sekunden"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Doku rechnet es vor: Bei 3 ml pro Sekunde braucht eine 100-ml-Infusion rund 34 Sekunden.",
+    "entryRefs": [
+      "are-beh-infusion"
+    ]
+  },
+  {
+    "id": "are-q-49",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Was ist bei einem Massenanfall von Verletzten laut Doku der erste Schritt?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sichten, wer welche Versorgung wann braucht"
+      },
+      {
+        "id": "b",
+        "text": "Den nächstgelegenen Patienten komplett versorgen"
+      },
+      {
+        "id": "c",
+        "text": "Allen Patienten Morphin geben"
+      },
+      {
+        "id": "d",
+        "text": "Den revive-Befehl nutzen"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Zuerst wird gesichtet (Triage), damit klar ist, wer wann welche Hilfe braucht.",
+    "entryRefs": [
+      "are-beh-triage"
+    ]
+  },
+  {
+    "id": "are-q-50",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Welche Farbe hat die Triage-Kategorie Immediate?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Rot"
+      },
+      {
+        "id": "b",
+        "text": "Grün"
+      },
+      {
+        "id": "c",
+        "text": "Schwarz"
+      },
+      {
+        "id": "d",
+        "text": "Weiß"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Immediate ist rot und heißt: sofort qualifizierte Versorgung nötig.",
+    "entryRefs": [
+      "are-beh-triage"
+    ]
+  },
+  {
+    "id": "are-q-51",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Was kennzeichnet die Triage-Kategorie Minor (grün)?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Kaum Versorgung nötig; der Patient kann sich bei Bewusstsein oft selbst helfen"
+      },
+      {
+        "id": "b",
+        "text": "Sofort qualifizierte Versorgung nötig"
+      },
+      {
+        "id": "c",
+        "text": "Behandlung ginge auf Kosten anderer"
+      },
+      {
+        "id": "d",
+        "text": "Patient hat keinen Puls"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Minor-Patienten brauchen kaum Hilfe und können sich oft selbst versorgen.",
+    "entryRefs": [
+      "are-beh-triage"
+    ]
+  },
+  {
+    "id": "are-q-52",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Wann wird ein Patient laut Doku als Expectant (schwarz) eingestuft?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Wenn seine Behandlung auf Kosten anderer Patienten ginge"
+      },
+      {
+        "id": "b",
+        "text": "Wenn er sich selbst helfen kann"
+      },
+      {
+        "id": "c",
+        "text": "Wenn er sofort qualifizierte Hilfe braucht"
+      },
+      {
+        "id": "d",
+        "text": "Wenn er selbst Medic ist"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Expectant heißt: Die Behandlung würde so viel binden, dass andere Patienten leer ausgingen.",
+    "entryRefs": [
+      "are-beh-triage"
+    ]
+  },
+  {
+    "id": "are-q-53",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Wer hat bei der Triage laut Doku immer Vorrang?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Verletzte Medics"
+      },
+      {
+        "id": "b",
+        "text": "Patienten der Kategorie Expectant"
+      },
+      {
+        "id": "c",
+        "text": "Wer am lautesten um Hilfe ruft"
+      },
+      {
+        "id": "d",
+        "text": "Patienten der Kategorie Minor"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Doku haben Medics immer Vorrang – sie können danach selbst helfen.",
+    "entryRefs": [
+      "are-beh-triage"
+    ]
+  },
+  {
+    "id": "are-q-54",
+    "script": "are",
+    "thema": "behandlung",
+    "frage": "Bis zu welcher Entfernung sind die 3D-Triage-Marker standardmäßig sichtbar?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "7 GTA-Einheiten"
+      },
+      {
+        "id": "b",
+        "text": "50 GTA-Einheiten"
+      },
+      {
+        "id": "c",
+        "text": "100 GTA-Einheiten"
+      },
+      {
+        "id": "d",
+        "text": "Unbegrenzt"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Marker sind standardmäßig bis 7 GTA-Einheiten sichtbar und werden alle 1000 ms aktualisiert.",
+    "entryRefs": [
+      "are-beh-triage-marker"
+    ]
+  },
+  {
+    "id": "are-q-55",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Wie wirkt Morphin in ARE auf den Puls?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Es senkt ihn um bis zu 35 bpm"
+      },
+      {
+        "id": "b",
+        "text": "Es steigert ihn um bis zu 50 bpm"
+      },
+      {
+        "id": "c",
+        "text": "Gar nicht"
+      },
+      {
+        "id": "d",
+        "text": "Es setzt ihn auf 0"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Morphin senkt den Puls um bis zu 35 bpm. Die Steigerung um bis zu 50 bpm ist Epinephrin.",
+    "entryRefs": [
+      "are-med-morphin"
+    ]
+  },
+  {
+    "id": "are-q-56",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Wann erreicht Morphin seine volle Wirkung, und wie lange wirkt es?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nach etwa 30 Sekunden; es wirkt etwa 30 Minuten"
+      },
+      {
+        "id": "b",
+        "text": "Nach etwa 10 Sekunden; es wirkt etwa 2 Minuten"
+      },
+      {
+        "id": "c",
+        "text": "Sofort; es wirkt dauerhaft"
+      },
+      {
+        "id": "d",
+        "text": "Nach etwa 5 Minuten; es wirkt etwa 1 Stunde"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Morphin wirkt nach etwa 30 Sekunden voll und hält etwa 30 Minuten. 10 Sekunden und 2 Minuten sind die Werte von Epinephrin.",
+    "entryRefs": [
+      "are-med-morphin"
+    ]
+  },
+  {
+    "id": "are-q-57",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Wann soll Morphin laut Doku gegeben werden?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nur wenn der Patient den Schmerz nicht mehr selbst aushält, weil es bei späteren Verletzungen Komplikationen verursachen kann"
+      },
+      {
+        "id": "b",
+        "text": "Bei jedem Patienten vorbeugend"
+      },
+      {
+        "id": "c",
+        "text": "Bei einem Herzstillstand vor der CPR"
+      },
+      {
+        "id": "d",
+        "text": "Gegen eine Epinephrin-Überdosis"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Morphin ist für Schmerzen gedacht, die der Patient nicht mehr selbst durchsteht – sparsam, wegen möglicher Komplikationen.",
+    "entryRefs": [
+      "are-med-morphin"
+    ]
+  },
+  {
+    "id": "are-q-58",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Wie wirkt Epinephrin auf den Puls?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Es steigert ihn innerhalb von etwa 10 Sekunden um bis zu 50 bpm, für etwa 2 Minuten"
+      },
+      {
+        "id": "b",
+        "text": "Es senkt ihn um bis zu 35 bpm für etwa 30 Minuten"
+      },
+      {
+        "id": "c",
+        "text": "Gar nicht"
+      },
+      {
+        "id": "d",
+        "text": "Es steigert ihn dauerhaft auf 120 bpm"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Epinephrin hebt den Puls schnell um bis zu 50 bpm; die Wirkung hält etwa 2 Minuten.",
+    "entryRefs": [
+      "are-med-epinephrin"
+    ]
+  },
+  {
+    "id": "are-q-59",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Welche weitere Wirkung hat Epinephrin laut Doku?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Es erhöht die Chance, dass der Patient spontan aufwacht"
+      },
+      {
+        "id": "b",
+        "text": "Es stoppt Blutungen"
+      },
+      {
+        "id": "c",
+        "text": "Es lindert starke Schmerzen"
+      },
+      {
+        "id": "d",
+        "text": "Es verschließt Wunden"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Epinephrin macht ein spontanes Aufwachen wahrscheinlicher. Ein Schmerzmittel ist es nicht.",
+    "entryRefs": [
+      "are-med-epinephrin"
+    ]
+  },
+  {
+    "id": "are-q-60",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Wogegen wird Epinephrin laut Doku oft eingesetzt?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Gegen eine Morphin-Überdosis"
+      },
+      {
+        "id": "b",
+        "text": "Gegen eine hypertensive Krise"
+      },
+      {
+        "id": "c",
+        "text": "Gegen Blutverlust Klasse 5"
+      },
+      {
+        "id": "d",
+        "text": "Gegen Schürfwunden"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Epinephrin dient oft als Gegenmittel bei einer Morphin-Überdosis.",
+    "entryRefs": [
+      "are-med-epinephrin",
+      "are-med-morphin"
+    ]
+  },
+  {
+    "id": "are-q-61",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Welches der Medikamente auf der ARE-Medikamenten-Seite ist kein Schmerzmittel?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Epinephrin"
+      },
+      {
+        "id": "b",
+        "text": "Morphin"
+      },
+      {
+        "id": "c",
+        "text": "Fentanyl"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Morphin und Fentanyl sind Schmerzmittel. Epinephrin ist Adrenalin und steigert den Puls.",
+    "entryRefs": [
+      "are-med-epinephrin",
+      "are-med-morphin",
+      "are-med-fentanyl"
+    ]
+  },
+  {
+    "id": "are-q-62",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Was sagt die Doku über die Wirkung von Fentanyl auf den Puls?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nichts – ein Puls-Effekt ist nicht angegeben"
+      },
+      {
+        "id": "b",
+        "text": "Es senkt den Puls um bis zu 35 bpm"
+      },
+      {
+        "id": "c",
+        "text": "Es steigert den Puls um bis zu 50 bpm"
+      },
+      {
+        "id": "d",
+        "text": "Es setzt den Puls auf 0"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Für Fentanyl nennt die Doku nur Schmerzlinderung und Wirkzeiten, keinen Puls-Effekt. Die 35 bpm gelten für Morphin.",
+    "entryRefs": [
+      "are-med-fentanyl"
+    ]
+  },
+  {
+    "id": "are-q-63",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Wie lange hält die Narkose mit Propofol an?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Bis die Infusion durchgelaufen ist"
+      },
+      {
+        "id": "b",
+        "text": "Etwa 30 Minuten, unabhängig von der Infusion"
+      },
+      {
+        "id": "c",
+        "text": "Etwa 2 Minuten"
+      },
+      {
+        "id": "d",
+        "text": "Bis zur nächsten CPR"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Propofol wird als Infusion gegeben; die Narkose hält, bis die Infusion durchgelaufen ist.",
+    "entryRefs": [
+      "are-med-propofol"
+    ]
+  },
+  {
+    "id": "are-q-64",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Welche Grundregel stellt die Doku für Medikamente auf?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Niemand gibt sich oder anderen Medikamente, ohne vorher einen Medic zu fragen und die Erlaubnis zu haben"
+      },
+      {
+        "id": "b",
+        "text": "Jeder darf Schmerzmittel frei verteilen"
+      },
+      {
+        "id": "c",
+        "text": "Medikamente dürfen nur Admins geben"
+      },
+      {
+        "id": "d",
+        "text": "Medikamente gibt es nur im Krankenhaus"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Doku verlangt Rücksprache mit einem Medic und dessen Erlaubnis.",
+    "entryRefs": [
+      "are-med-regel"
+    ]
+  },
+  {
+    "id": "are-q-65",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Ein Medikament ist mit hrIncreaseLow, hrIncreaseNormal und hrIncreaseHigh konfiguriert. Welcher Wert greift bei einem Puls von 100?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "hrIncreaseNormal (55 bis 110)"
+      },
+      {
+        "id": "b",
+        "text": "hrIncreaseLow (unter 55)"
+      },
+      {
+        "id": "c",
+        "text": "hrIncreaseHigh (über 110)"
+      },
+      {
+        "id": "d",
+        "text": "Keiner, die Werte gelten nur bei Bewusstlosigkeit"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "100 bpm liegt im Bereich 55 bis 110, also greift hrIncreaseNormal.",
+    "entryRefs": [
+      "are-med-modell"
+    ]
+  },
+  {
+    "id": "are-q-66",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Was legt maxDose in der Konfiguration eines Medikaments fest?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Ab wie vielen gleichen Medikamenten im Körper onOverDose ausgelöst wird"
+      },
+      {
+        "id": "b",
+        "text": "Wie lange das Medikament im Körper bleibt"
+      },
+      {
+        "id": "c",
+        "text": "Wie stark der Puls steigt"
+      },
+      {
+        "id": "d",
+        "text": "Wie viele Medics das Medikament geben dürfen"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "maxDose ist die Zahl gleicher Medikamente im Körper, ab der die Überdosis-Funktion onOverDose ausgelöst wird.",
+    "entryRefs": [
+      "are-med-modell"
+    ]
+  },
+  {
+    "id": "are-q-67",
+    "script": "are",
+    "thema": "medikament",
+    "frage": "Wie verläuft der Wirkungsfaktor eines Medikaments über die Zeit?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Er steigt quadratisch bis 1 zum Zeitpunkt der vollen Wirkung und fällt dann linear bis zum Ende der Verweildauer"
+      },
+      {
+        "id": "b",
+        "text": "Er ist sofort 1 und bleibt konstant"
+      },
+      {
+        "id": "c",
+        "text": "Er steigt linear und fällt danach quadratisch"
+      },
+      {
+        "id": "d",
+        "text": "Er fällt von Anfang an linear"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Doku steigt der Faktor quadratisch bis zum Maximum (timeTillMaxEffect) und fällt danach linear bis timeInSystem.",
+    "entryRefs": [
+      "are-med-modell"
+    ]
+  },
+  {
+    "id": "are-q-68",
+    "script": "are",
+    "thema": "item",
+    "frage": "Braucht man in ARE standardmäßig Items für Aktionen?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nein, m_itemsNeeded steht standardmäßig auf false"
+      },
+      {
+        "id": "b",
+        "text": "Ja, jede Aktion verbraucht immer ein Item"
+      },
+      {
+        "id": "c",
+        "text": "Nur für CPR"
+      },
+      {
+        "id": "d",
+        "text": "Nur Nicht-Medics brauchen nie Items"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Item-Pflicht ist ein Server-Schalter und standardmäßig aus.",
+    "entryRefs": [
+      "are-item-pflicht"
+    ]
+  },
+  {
+    "id": "are-q-69",
+    "script": "are",
+    "thema": "item",
+    "frage": "Welcher Job ist standardmäßig von der Item-Pflicht ausgenommen?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "ambulance"
+      },
+      {
+        "id": "b",
+        "text": "police"
+      },
+      {
+        "id": "c",
+        "text": "mechanic"
+      },
+      {
+        "id": "d",
+        "text": "Kein Job"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Über m_ignoreItemsNeededJobs ist der Job ambulance standardmäßig ausgenommen.",
+    "entryRefs": [
+      "are-item-pflicht"
+    ]
+  },
+  {
+    "id": "are-q-70",
+    "script": "are",
+    "thema": "item",
+    "frage": "Was bewirkt die Option m_onlyShowActionsIfPlayerHasRequiredItems?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Aktionen werden nur angezeigt, wenn der Spieler die nötigen Items hat"
+      },
+      {
+        "id": "b",
+        "text": "Items werden automatisch ins Inventar gelegt"
+      },
+      {
+        "id": "c",
+        "text": "Nur Medics sehen das Menü"
+      },
+      {
+        "id": "d",
+        "text": "Aktionen sind nur für Admins sichtbar"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Mit dieser Option erscheinen Aktionen nur, wenn die nötigen Items vorhanden sind.",
+    "entryRefs": [
+      "are-item-pflicht"
+    ]
+  },
+  {
+    "id": "are-q-71",
+    "script": "are",
+    "thema": "befehl",
+    "frage": "Was gilt laut Doku für den revive-Befehl in ARE?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Er ist enthalten, wird in der Server-Config aktiviert und ist standardmäßig nur für Admins"
+      },
+      {
+        "id": "b",
+        "text": "Jeder Spieler kann ihn jederzeit nutzen"
+      },
+      {
+        "id": "c",
+        "text": "Es gibt ihn in ARE nicht"
+      },
+      {
+        "id": "d",
+        "text": "Er ist nur für Medics im Dienst"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "revive wird über m_reviveCommand aktiviert, ist standardmäßig Admins vorbehalten und nimmt optional eine Spieler-ID.",
+    "entryRefs": [
+      "are-cmd-revive"
+    ]
+  },
+  {
+    "id": "are-q-72",
+    "script": "are",
+    "thema": "befehl",
+    "frage": "Kann ein bewusstloser Spieler in ARE standardmäßig manuell respawnen?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Nein, der manuelle Respawn ist standardmäßig deaktiviert"
+      },
+      {
+        "id": "b",
+        "text": "Ja, jederzeit"
+      },
+      {
+        "id": "c",
+        "text": "Ja, aber nur Medics"
+      },
+      {
+        "id": "d",
+        "text": "Nur nach einer CPR"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Der manuelle Respawn bei Bewusstlosigkeit ist laut Client-Konfiguration standardmäßig aus.",
+    "entryRefs": [
+      "are-cmd-respawn"
+    ]
+  },
+  {
+    "id": "are-q-73",
+    "script": "are",
+    "thema": "befehl",
+    "frage": "Welche Abhängigkeiten hat ARE laut Installationsseite?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Keine; es läuft standalone und hat eine eingebaute Anbindung an ESX und QBCore"
+      },
+      {
+        "id": "b",
+        "text": "ESX ist Pflicht"
+      },
+      {
+        "id": "c",
+        "text": "QBCore ist Pflicht"
+      },
+      {
+        "id": "d",
+        "text": "ox_lib und oxmysql sind Pflicht"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "ARE läuft ohne Abhängigkeiten. ESX und QBCore werden über eine eingebaute Integration unterstützt, sind aber keine Voraussetzung.",
+    "entryRefs": [
+      "are-cmd-installation"
+    ]
+  },
+  {
+    "id": "are-q-74",
+    "script": "are",
+    "thema": "befehl",
+    "frage": "Was sagt die Doku zur Tastenbelegung von ARE?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Die Tasten sind konfigurierbar"
+      },
+      {
+        "id": "b",
+        "text": "Die Tasten sind fest vorgegeben und nicht änderbar"
+      },
+      {
+        "id": "c",
+        "text": "ARE hat keine Tasten, nur Chat-Befehle"
+      },
+      {
+        "id": "d",
+        "text": "Nur Admins haben Tasten"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Laut Client-Konfiguration sind die Tasten einstellbar. Welche Standardtasten gelten, nennt nur der Release-Thread.",
+    "entryRefs": [
+      "are-cmd-tasten"
+    ]
+  },
+  {
+    "id": "are-q-75",
+    "script": "are",
+    "thema": "befehl",
+    "frage": "Wofür ist die Server-Option m_limitMenuToJobs da?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Um das Menü auf bestimmte Jobs zu beschränken"
+      },
+      {
+        "id": "b",
+        "text": "Um den revive-Befehl freizuschalten"
+      },
+      {
+        "id": "c",
+        "text": "Um die Item-Pflicht einzuschalten"
+      },
+      {
+        "id": "d",
+        "text": "Um das Triage-System abzuschalten"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "m_limitMenuToJobs begrenzt das Menü auf bestimmte Jobs. revive hat m_reviveCommand, die Item-Pflicht m_itemsNeeded, die Triage m_triageSystem.",
+    "entryRefs": [
+      "are-cmd-menue-jobs"
+    ]
+  }
+]

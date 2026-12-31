@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "are-s-schuss",
+    "script": "are",
+    "titel": "Schuss ins Bein",
+    "lage": "Nach einer Schießerei liegt ein Spieler auf der Straße. Eine Kugel hat ihn am linken Oberschenkel getroffen, die Wunde blutet. Er ist wach und hat Schmerzen. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "startVitals": {
+      "puls": 118,
+      "sys": 104,
+      "dia": 66,
+      "spo2": 98,
+      "bewusstsein": "wach"
+    },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Du kommst an. Womit beginnst du?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Den Patienten untersuchen",
+            "richtig": true,
+            "feedback": "Richtig. Erst finden, was los ist, dann behandeln."
+          },
+          {
+            "id": "b",
+            "text": "Ihm sofort eine Propofol-Infusion anlegen",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Propofol ist eine Narkose-Infusion. Gegen die Blutung tut sie nichts.",
+            "delta": {
+              "sys": -6,
+              "dia": -4
+            }
+          },
+          {
+            "id": "c",
+            "text": "Ihm ohne Untersuchung Morphin geben",
+            "richtig": false,
+            "feedback": "Morphin ist nur für Schmerzen gedacht, die der Patient nicht mehr selbst aushält. Die Blutung geht weiter.",
+            "delta": {
+              "sys": -6,
+              "dia": -4
+            }
+          }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Welche Wunde findest du?",
+        "befunde": [
+          {
+            "part": "bein-links",
+            "entryRef": "are-verl-velocity"
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Wunde am Oberschenkel blutet. Was tust du?",
+        "part": "bein-links",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-beh-verbinden",
+            "richtig": true,
+            "feedback": "Richtig. Die Wunde wird verbunden. Welcher Verband am besten zu welcher Wundart passt, legt die Doku nicht fest.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus)."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-med-epinephrin",
+            "richtig": false,
+            "feedback": "Epinephrin steigert den Puls, gegen die Blutung hilft es nicht.",
+            "soImScript": "Epinephrin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
+            "delta": {
+              "sys": -6,
+              "dia": -4,
+              "puls": 8
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-propofol",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Propofol versetzt den Patienten in Narkose. Die Wunde blutet weiter.",
+            "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist.",
+            "delta": {
+              "sys": -6,
+              "dia": -4,
+              "bewusstsein": "bewusstlos"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Wunde ist verbunden, aber der Patient hat viel Blut verloren. Was gibst du?",
+        "part": "arm-links",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-beh-blutinfusion",
+            "richtig": true,
+            "feedback": "Richtig. Eine Blutinfusion ersetzt verlorenes Blut. Die Doku rät, die Menge vorsichtig zu wählen.",
+            "soImScript": "Blutinfusion als Aktion am Patienten starten und eine der angebotenen Mengen wählen (availableVolumes, zum Beispiel 100 oder 200 ml). Die Laufzeit stellt der Server ein; bei 3 ml pro Sekunde brauchen 100 ml rund 34 Sekunden."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-med-propofol",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Propofol ist eine Narkose, kein Blutersatz.",
+            "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist.",
+            "delta": {
+              "sys": -3,
+              "dia": -2,
+              "bewusstsein": "bewusstlos"
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-morphin",
+            "richtig": false,
+            "feedback": "Morphin ist ein Schmerzmittel und senkt den Puls. Blut ersetzt es nicht.",
+            "soImScript": "Morphin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
+            "delta": {
+              "sys": -3,
+              "dia": -2,
+              "puls": -10
+            }
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Woran erkennst du laut Doku, dass der Patient stabil ist?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Alle Wunden verbunden, Puls über 40, Blutdruck über 50/60 und Blutverlust Klasse 1 oder 2",
+            "richtig": true,
+            "feedback": "Richtig. Erst wenn alle vier Bedingungen erfüllt sind, gilt er als stabil."
+          },
+          {
+            "id": "b",
+            "text": "Sobald der Puls im grünen Bereich liegt",
+            "richtig": false,
+            "feedback": "Der Puls allein reicht nicht. Die Doku verlangt vier Bedingungen gleichzeitig.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          },
+          {
+            "id": "c",
+            "text": "Sobald er wach ist",
+            "richtig": false,
+            "feedback": "Wach sein ist keine der vier Bedingungen für „stabil“.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          }
+        ]
+      }
+    ],
+    "entryRefs": [
+      "are-verl-velocity",
+      "are-beh-verbinden",
+      "are-beh-blutinfusion",
+      "are-beh-stabilisieren",
+      "are-vital-blutverlust"
+    ]
+  },
+  {
+    "id": "are-s-herzstillstand",
+    "script": "are",
+    "titel": "Kein Puls nach Motorradunfall",
+    "lage": "Ein Motorradfahrer ist gegen eine Leitplanke geprallt. Er liegt bewusstlos auf der Fahrbahn, am rechten Unterschenkel und am Oberkörper hat er blutende Wunden. Der Monitor zeigt keinen Puls und 0/0 mmHg. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "startVitals": {
+      "puls": 0,
+      "sys": 0,
+      "dia": 0,
+      "spo2": 98,
+      "bewusstsein": "bewusstlos"
+    },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Der Monitor zeigt 0 bpm. In welche Puls-Kategorie fällt das?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Schwarz: kein Puls",
+            "richtig": true,
+            "feedback": "Richtig. 0 bpm ist Schwarz – ein Herzstillstand."
+          },
+          {
+            "id": "b",
+            "text": "Rot: niedrig",
+            "richtig": false,
+            "feedback": "Rot nennt die Seite nur für 45 bpm. 0 bpm ist Schwarz."
+          },
+          {
+            "id": "c",
+            "text": "Grün: normal",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Grün ist 46 bis 119 bpm. Ohne Puls liegt ein Herzstillstand vor."
+          }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Was findest du?",
+        "befunde": [
+          {
+            "part": "torso",
+            "entryRef": "are-verl-herzstillstand"
+          },
+          {
+            "part": "bein-rechts",
+            "entryRef": "are-verl-laceration"
+          },
+          {
+            "part": "torso",
+            "entryRef": "are-verl-crush"
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Herzstillstand mit blutenden Wunden. Welche Reihenfolge sieht der Guide vor?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Tourniquets an verletzten Gliedmaßen, dann Kopf und Torso verbinden, dann CPR",
+            "richtig": true,
+            "feedback": "Richtig. Genau diese drei Schritte nennt der Guide."
+          },
+          {
+            "id": "b",
+            "text": "Sofort CPR, die Wunden später",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Der Guide stellt die Blutstillung vor die CPR: erst Tourniquets, dann Kopf und Torso verbinden."
+          },
+          {
+            "id": "c",
+            "text": "Erst Epinephrin, dann CPR",
+            "richtig": false,
+            "feedback": "Epinephrin kommt im Ablauf des Guides nicht vor. Dort stehen Tourniquets, Verbände und CPR."
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Erster Schritt: die blutende Wunde am rechten Unterschenkel.",
+        "part": "bein-rechts",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-beh-tourniquet",
+            "richtig": true,
+            "feedback": "Richtig. An verletzte Gliedmaßen kommt zuerst ein Tourniquet.",
+            "soImScript": "Tourniquet als Aktion an der verletzten Gliedmaße anlegen. Den Item-Namen nennt die Doku nicht; ob du ein Item brauchst, regelt der Server (m_itemsNeeded)."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-beh-cpr",
+            "richtig": false,
+            "feedback": "Noch nicht. Die CPR kommt erst nach Tourniquets und Verbänden.",
+            "soImScript": "CPR als Aktion am Patienten starten. Die Taste legt dein Server fest; die Standardtasten stehen nur im Release-Thread und sind nicht belegt. Den Puls prüfst du nach jeweils zwei Runden."
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-propofol",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Propofol ist eine Narkose-Infusion und gehört nicht in die Wiederbelebung.",
+            "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist."
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Zweiter Schritt: die Wunde am Oberkörper.",
+        "part": "torso",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-beh-verbinden",
+            "richtig": true,
+            "feedback": "Richtig. Kopf und Torso werden laut Guide verbunden.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus)."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-beh-tourniquet",
+            "richtig": false,
+            "feedback": "Tourniquets gehören an Gliedmaßen. Kopf und Torso werden verbunden.",
+            "soImScript": "Tourniquet als Aktion an der verletzten Gliedmaße anlegen. Den Item-Namen nennt die Doku nicht; ob du ein Item brauchst, regelt der Server (m_itemsNeeded)."
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-morphin",
+            "richtig": false,
+            "feedback": "Morphin ist ein Schmerzmittel und senkt den Puls. Bei einem Herzstillstand hilft es nicht.",
+            "soImScript": "Morphin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht."
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Wunden sind versorgt. Dritter Schritt?",
+        "part": "torso",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-beh-cpr",
+            "richtig": true,
+            "feedback": "Richtig. Die CPR läuft, bis der Puls zurückkehrt oder ein Medic übernimmt.",
+            "soImScript": "CPR als Aktion am Patienten starten. Die Taste legt dein Server fest; die Standardtasten stehen nur im Release-Thread und sind nicht belegt. Den Puls prüfst du nach jeweils zwei Runden."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-med-fentanyl",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Fentanyl ist ein Schmerzmittel. Nach Tourniquets und Verbänden folgt die CPR.",
+            "soImScript": "Fentanyl wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht."
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Die CPR läuft. Wann prüfst du den Puls?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Nach jeweils zwei CPR-Runden",
+            "richtig": true,
+            "feedback": "Richtig. So vermeidest du eine Fehlmessung."
+          },
+          {
+            "id": "b",
+            "text": "Während der Kompressionen, damit nichts verpasst wird",
+            "richtig": false,
+            "feedback": "Während der CPR liefert die Pulsprüfung ein falsch positives Ergebnis."
+          },
+          {
+            "id": "c",
+            "text": "Gar nicht, bis ein Medic kommt",
+            "richtig": false,
+            "feedback": "Der Guide sieht eine Pulsprüfung nach jeweils zwei Runden vor."
+          }
+        ]
+      }
+    ],
+    "entryRefs": [
+      "are-verl-herzstillstand",
+      "are-vital-puls",
+      "are-beh-tourniquet",
+      "are-beh-verbinden",
+      "are-beh-cpr"
+    ]
+  },
+  {
+    "id": "are-s-massenanfall",
+    "script": "are",
+    "titel": "Massenkarambolage auf dem Highway",
+    "lage": "Auf dem Highway sind mehrere Autos ineinandergefahren. Du bist als erster Medic vor Ort und hast mehrere Verletzte. Dein Patient in diesem Szenario ist ansprechbar und blutet stark am linken Arm. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "startVitals": {
+      "puls": 112,
+      "sys": 100,
+      "dia": 64,
+      "spo2": 98,
+      "bewusstsein": "ansprechbar"
+    },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Viele Verletzte, nur ein Medic. Was tust du zuerst?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Sichten: feststellen, wer welche Versorgung wann braucht",
+            "richtig": true,
+            "feedback": "Richtig. Beim Massenanfall kommt zuerst die Triage.",
+            "soImScript": "Ist das Triage-System auf dem Server aktiv (m_triageSystem), zeigt ARE 3D-Triage-Marker an, standardmäßig bis 7 GTA-Einheiten weit sichtbar."
+          },
+          {
+            "id": "b",
+            "text": "Den ersten Patienten komplett versorgen, die anderen warten",
+            "richtig": false,
+            "feedback": "Ohne Sichtung übersiehst du vielleicht jemanden, der sofort Hilfe braucht.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          },
+          {
+            "id": "c",
+            "text": "Allen Verletzten erst einmal Morphin geben",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Morphin gibt es nur nach Rücksprache und nur bei Schmerzen, die der Patient nicht mehr aushält – nicht pauschal.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Ein Verletzter läuft herum, hat nur eine Schürfwunde und versorgt sich selbst. Welche Kategorie?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Minor (grün)",
+            "richtig": true,
+            "feedback": "Richtig. Er braucht kaum Hilfe und kann sich selbst helfen."
+          },
+          {
+            "id": "b",
+            "text": "Immediate (rot)",
+            "richtig": false,
+            "feedback": "Immediate ist für Patienten, die sofort qualifizierte Hilfe brauchen.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          },
+          {
+            "id": "c",
+            "text": "Expectant (schwarz)",
+            "richtig": false,
+            "feedback": "Expectant ist für Patienten, deren Behandlung auf Kosten anderer ginge.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Ein anderer Patient ist so schwer verletzt, dass seine Versorgung dein ganzes Material und deine Zeit binden würde – alle anderen gingen leer aus. Welche Kategorie?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Expectant (schwarz)",
+            "richtig": true,
+            "feedback": "Richtig. Expectant heißt: Die Behandlung ginge auf Kosten der anderen."
+          },
+          {
+            "id": "b",
+            "text": "Minor (grün)",
+            "richtig": false,
+            "feedback": "Minor-Patienten brauchen kaum Versorgung. Das passt hier nicht.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Unter den Verletzten ist auch ein Medic-Kollege. Was gilt für ihn?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Medics haben bei der Versorgung immer Vorrang",
+            "richtig": true,
+            "feedback": "Richtig. Ist er wieder einsatzfähig, kann er selbst helfen."
+          },
+          {
+            "id": "b",
+            "text": "Medics kommen immer zuletzt dran",
+            "richtig": false,
+            "feedback": "Laut Doku ist es umgekehrt: Medics haben immer Vorrang.",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Jetzt zu deinem Patienten. Untersuche ihn.",
+        "befunde": [
+          {
+            "part": "arm-links",
+            "entryRef": "are-verl-laceration"
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Die Risswunde am Arm blutet stark, er braucht sofort Hilfe. Welche Kategorie?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Immediate (rot)",
+            "richtig": true,
+            "feedback": "Richtig. Er braucht sofort qualifizierte Versorgung."
+          },
+          {
+            "id": "b",
+            "text": "Minor (grün)",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Eine stark blutende Wunde braucht sofort Hilfe; Minor wäre zu niedrig.",
+            "delta": {
+              "sys": -6,
+              "dia": -4
+            }
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Versorge die blutende Wunde am linken Arm.",
+        "part": "arm-links",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-beh-verbinden",
+            "richtig": true,
+            "feedback": "Richtig. Die Wunde wird verbunden.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus)."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-med-epinephrin",
+            "richtig": false,
+            "feedback": "Epinephrin steigert den Puls, die Wunde blutet weiter.",
+            "soImScript": "Epinephrin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
+            "delta": {
+              "sys": -6,
+              "dia": -4,
+              "puls": 8
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-beh-cpr",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Der Patient hat Puls und ist ansprechbar. CPR ist für den Herzstillstand.",
+            "soImScript": "CPR als Aktion am Patienten starten. Die Taste legt dein Server fest; die Standardtasten stehen nur im Release-Thread und sind nicht belegt. Den Puls prüfst du nach jeweils zwei Runden.",
+            "delta": {
+              "sys": -6,
+              "dia": -4
+            }
+          }
+        ]
+      }
+    ],
+    "entryRefs": [
+      "are-beh-triage",
+      "are-beh-triage-marker",
+      "are-verl-laceration",
+      "are-verl-abrasion",
+      "are-beh-verbinden"
+    ]
+  },
+  {
+    "id": "are-s-sturz",
+    "script": "are",
+    "titel": "Sturz vom Rohbau",
+    "lage": "Ein Bauarbeiter ist vom Dach eines Rohbaus gestürzt. Er ist wach, das rechte Bein und der rechte Arm sind verletzt, er hat starke Schmerzen. Ein Passant will ihm sofort Schmerzmittel aus seiner eigenen Tasche geben. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "startVitals": {
+      "puls": 124,
+      "sys": 132,
+      "dia": 84,
+      "spo2": 98,
+      "bewusstsein": "wach"
+    },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Der Passant will dem Patienten Medikamente geben. Wie reagierst du?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Ihn stoppen: Medikamente nur nach Rücksprache mit einem Medic und mit Erlaubnis",
+            "richtig": true,
+            "feedback": "Richtig. So steht es als Grundregel in der Doku."
+          },
+          {
+            "id": "b",
+            "text": "Ihn machen lassen, Schmerzmittel schaden nie",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Laut Doku gibt niemand Medikamente ohne Rücksprache mit einem Medic. Morphin kann zum Beispiel bei späteren Verletzungen Komplikationen machen."
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Der Monitor zeigt 124 bpm. In welche Puls-Kategorie fällt das?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Gelb: hoch (ab 120 bpm)",
+            "richtig": true,
+            "feedback": "Richtig. Ab 120 bpm ist der Puls gelb. Dass er hoch ist, passt zur Lage: In ARE treibt Schmerz den Puls nach oben."
+          },
+          {
+            "id": "b",
+            "text": "Grün: normal",
+            "richtig": false,
+            "feedback": "Grün endet bei 119 bpm.",
+            "delta": {
+              "puls": 3
+            }
+          },
+          {
+            "id": "c",
+            "text": "Schwarz: kein Puls",
+            "richtig": false,
+            "feedback": "Schwarz steht für 0 bpm.",
+            "delta": {
+              "puls": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Was findest du?",
+        "befunde": [
+          {
+            "part": "bein-rechts",
+            "entryRef": "are-verl-crush"
+          },
+          {
+            "part": "arm-rechts",
+            "entryRef": "are-verl-abrasion"
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Am rechten Bein ist die Haut aufgerissen, darunter ist alles zertrümmert. Was tust du zuerst?",
+        "part": "bein-rechts",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-beh-verbinden",
+            "richtig": true,
+            "feedback": "Richtig. Zuerst wird die Wunde verbunden.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus)."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-med-epinephrin",
+            "richtig": false,
+            "feedback": "Epinephrin steigert den Puls weiter und versorgt die Wunde nicht.",
+            "soImScript": "Epinephrin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
+            "delta": {
+              "sys": -6,
+              "dia": -4,
+              "puls": 10
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-propofol",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Propofol ist eine Narkose-Infusion. Die Wunde bleibt unversorgt.",
+            "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist.",
+            "delta": {
+              "sys": -6,
+              "dia": -4,
+              "bewusstsein": "bewusstlos"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Die Wunden sind verbunden, aber der Patient hält die Schmerzen nicht mehr aus. Was gilt für Morphin?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Morphin nur, wenn er den Schmerz nicht mehr selbst aushält, weil es bei späteren Verletzungen Komplikationen machen kann",
+            "richtig": true,
+            "feedback": "Richtig. Hier ist das der Fall."
+          },
+          {
+            "id": "b",
+            "text": "Morphin immer sofort, je früher desto besser",
+            "richtig": false,
+            "feedback": "Die Doku rät zur Zurückhaltung: nur wenn der Patient den Schmerz nicht mehr aushält.",
+            "delta": {
+              "puls": 3
+            }
+          },
+          {
+            "id": "c",
+            "text": "Morphin hebt den Puls an und stärkt so den Kreislauf",
+            "richtig": false,
+            "feedback": "Falsch: Morphin senkt den Puls um bis zu 35 bpm. Den Puls hebt Epinephrin.",
+            "delta": {
+              "puls": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Welches Mittel gibst du gegen die Schmerzen?",
+        "part": "arm-links",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-med-morphin",
+            "richtig": true,
+            "feedback": "Richtig. Morphin ist ein Schmerzmittel; seine Wirkung hält laut Doku etwa 30 Minuten.",
+            "soImScript": "Morphin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-med-epinephrin",
+            "richtig": false,
+            "feedback": "Epinephrin ist kein Schmerzmittel, es steigert den Puls.",
+            "soImScript": "Epinephrin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
+            "delta": {
+              "puls": 12
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-propofol",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Propofol ist eine Narkose, kein Schmerzmittel für einen wachen Patienten.",
+            "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist.",
+            "delta": {
+              "bewusstsein": "bewusstlos"
+            }
+          }
+        ]
+      }
+    ],
+    "entryRefs": [
+      "are-med-regel",
+      "are-vital-puls",
+      "are-verl-crush",
+      "are-verl-abrasion",
+      "are-beh-verbinden",
+      "are-med-morphin"
+    ]
+  },
+  {
+    "id": "are-s-ueberdosis",
+    "script": "are",
+    "titel": "Zu viel Morphin",
+    "lage": "Ein Bekannter des Patienten hat dessen verbundene Stichwunde am linken Arm „selbst behandelt“ und ihm ohne Rücksprache mehrmals Morphin gegeben. Der Puls ist deutlich gefallen, der Patient reagiert nur noch auf Schmerzreize. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "startVitals": {
+      "puls": 58,
+      "sys": 100,
+      "dia": 62,
+      "spo2": 98,
+      "bewusstsein": "schmerz"
+    },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Was vermutest du als Ursache für den gefallenen Puls?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Zu viel Morphin – Morphin senkt den Puls",
+            "richtig": true,
+            "feedback": "Richtig. Morphin senkt den Puls um bis zu 35 bpm; mehrere Gaben machen eine Überdosis wahrscheinlich."
+          },
+          {
+            "id": "b",
+            "text": "Zu viel Epinephrin",
+            "richtig": false,
+            "feedback": "Epinephrin steigert den Puls. Ein gefallener Puls passt nicht dazu.",
+            "delta": {
+              "puls": -2
+            }
+          },
+          {
+            "id": "c",
+            "text": "Eine hypertensive Krise",
+            "richtig": false,
+            "feedback": "Dafür müsste der Blutdruck systolisch über 180 oder diastolisch über 120 liegen. Der Monitor zeigt etwas ganz anderes.",
+            "delta": {
+              "puls": -2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Was findest du?",
+        "befunde": [
+          {
+            "part": "arm-links",
+            "entryRef": "are-verl-puncture"
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Welche Regel hat der Bekannte gebrochen?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Medikamente nur nach Rücksprache mit einem Medic und mit Erlaubnis",
+            "richtig": true,
+            "feedback": "Richtig. Genau das verlangt die Doku."
+          },
+          {
+            "id": "b",
+            "text": "Keine – jeder darf Schmerzmittel verteilen",
+            "richtig": false,
+            "feedback": "Laut Doku gibt niemand Medikamente ohne Rücksprache mit einem Medic.",
+            "delta": {
+              "puls": -2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Womit wirkst du der Morphin-Überdosis entgegen?",
+        "part": "arm-rechts",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-med-epinephrin",
+            "richtig": true,
+            "feedback": "Richtig. Laut Doku wird Epinephrin oft gegen eine Morphin-Überdosis eingesetzt.",
+            "soImScript": "Epinephrin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-med-fentanyl",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Fentanyl ist ein weiteres Schmerzmittel. Gegen die Morphin-Überdosis hilft es nicht.",
+            "soImScript": "Fentanyl wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
+            "delta": {
+              "puls": -4
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-propofol",
+            "richtig": false,
+            "kritisch": true,
+            "feedback": "Propofol ist eine Narkose-Infusion und kein Gegenmittel.",
+            "soImScript": "Propofol läuft als Infusion; die Narkose hält, bis sie durchgelaufen ist.",
+            "delta": {
+              "puls": -3,
+              "bewusstsein": "bewusstlos"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Wie schnell und wie lange wirkt Epinephrin laut Doku?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Innerhalb von etwa 10 Sekunden, für etwa 2 Minuten",
+            "richtig": true,
+            "feedback": "Richtig. Danach lässt die Wirkung nach – beobachte den Patienten weiter."
+          },
+          {
+            "id": "b",
+            "text": "Nach etwa 30 Sekunden, für etwa 30 Minuten",
+            "richtig": false,
+            "feedback": "Das sind die Werte von Morphin und Fentanyl. Epinephrin wirkt nach etwa 10 Sekunden und etwa 2 Minuten lang.",
+            "delta": {
+              "puls": -2
+            }
+          },
+          {
+            "id": "c",
+            "text": "Sofort und dauerhaft",
+            "richtig": false,
+            "feedback": "Epinephrin wirkt nur etwa 2 Minuten.",
+            "delta": {
+              "puls": -2
+            }
+          }
+        ]
+      }
+    ],
+    "entryRefs": [
+      "are-med-morphin",
+      "are-med-epinephrin",
+      "are-med-regel",
+      "are-verl-puncture"
+    ]
+  },
+  {
+    "id": "are-s-messer",
+    "script": "are",
+    "titel": "Messerstich vor dem Club",
+    "lage": "Vor einem Club wurde ein Mann mit einem Messer in den Oberkörper gestochen. Er ist wach und blutet. Gleich soll er ins Krankenhaus gebracht werden, und der Verband soll bis dahin halten. Hinweis: Die Körperstellen im Diagramm sind eine Lernhilfe. ARE ordnet Verletzungen laut Doku einzelnen Gliedmaßen zu (Beine können Hinken auslösen, Arme ein Zittern beim Zielen), eine feste Liste der Körperteile und Wundorte gibt es aber nicht. Einen SpO₂-Wert kennt ARE nicht; der Monitor zeigt dafür einen festen Platzhalter.",
+    "startVitals": {
+      "puls": 110,
+      "sys": 108,
+      "dia": 70,
+      "spo2": 98,
+      "bewusstsein": "wach"
+    },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Du kommst an. Womit beginnst du?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Den Patienten untersuchen",
+            "richtig": true,
+            "feedback": "Richtig. Erst die Wunde finden, dann versorgen."
+          },
+          {
+            "id": "b",
+            "text": "Ihm Fentanyl geben, ohne die Wunde anzusehen",
+            "richtig": false,
+            "feedback": "Fentanyl ist nur für Schmerzen gedacht, die der Patient nicht mehr aushält. Die Wunde blutet weiter.",
+            "delta": {
+              "sys": -6,
+              "dia": -4
+            }
+          },
+          {
+            "id": "c",
+            "text": "Einen Admin bitten, revive zu nutzen",
+            "richtig": false,
+            "feedback": "revive ist ein Admin-Befehl, keine Behandlung im Rollenspiel.",
+            "delta": {
+              "sys": -6,
+              "dia": -4
+            }
+          }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Welche Wunde findest du?",
+        "befunde": [
+          {
+            "part": "torso",
+            "entryRef": "are-verl-puncture"
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Der Verband soll sich auf keinen Fall wieder öffnen. Welchen nimmst du?",
+        "part": "torso",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-item-quikclot",
+            "richtig": true,
+            "feedback": "Richtig für diesen Zweck: QuikClot öffnet sich laut Doku sehr selten wieder. Er wirkt dafür deutlich schwächer als andere Verbände.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus)."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-item-elastic-bandage",
+            "richtig": false,
+            "feedback": "Der Elastic Bandage öffnet sich deutlich leichter und früher wieder als die anderen Verbände.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus).",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-item-packing-bandage",
+            "richtig": false,
+            "feedback": "Der Packing Bandage öffnet sich sogar öfter wieder als der Field Dressing, nur später.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus).",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Ein Kollege fragt, warum du nicht einfach einen Elastic Bandage genommen hast. Was stimmt?",
+        "optionen": [
+          {
+            "id": "a",
+            "text": "Er versorgt jede Wunde mit einem einzigen Verband, öffnet sich aber deutlich leichter und früher wieder",
+            "richtig": true,
+            "feedback": "Richtig. Für einen Verband, der halten soll, ist das der falsche Kompromiss."
+          },
+          {
+            "id": "b",
+            "text": "Er wirkt schwächer, öffnet sich aber nie wieder",
+            "richtig": false,
+            "feedback": "Das Gegenteil: Der Elastic Bandage öffnet sich besonders leicht wieder. Schwach, aber sehr selten wieder offen ist QuikClot."
+          },
+          {
+            "id": "c",
+            "text": "Er ist identisch mit dem Field Dressing",
+            "richtig": false,
+            "feedback": "Nein. Der Field Dressing ist der durchschnittliche Allrounder, der Elastic Bandage hat eine deutlich höhere Wiederöffnungschance."
+          }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Im Krankenhaus willst du die verbundene Wunde dauerhaft verschließen. Womit?",
+        "part": "torso",
+        "optionen": [
+          {
+            "id": "a",
+            "entryRef": "are-item-surgical-kit",
+            "richtig": true,
+            "feedback": "Richtig. Das Surgical Kit verschließt verbundene Wunden durch Nähen dauerhaft.",
+            "soImScript": "Das Surgical Kit gehört zur Spezialausrüstung des Medics. Genäht wird eine bereits verbundene Wunde; dabei geht laut Client-Konfiguration etwas Blut verloren (Standardwert 0,1). Den genauen Ablauf beschreibt die Doku nicht."
+          },
+          {
+            "id": "b",
+            "entryRef": "are-item-elastic-bandage",
+            "richtig": false,
+            "feedback": "Ein weiterer Verband näht nichts – und der Elastic Bandage öffnet sich besonders leicht wieder.",
+            "soImScript": "Einen Verband (Field Dressing, Packing Bandage, Elastic Bandage oder QuikClot) als Aktion am Patienten anlegen. Die Anlage dauert so lange, wie der Server es für den Verband einstellt (Beispiel der Doku: 10 Sekunden). Ob du dafür ein Item brauchst, regelt der Server (m_itemsNeeded, Standard: aus).",
+            "delta": {
+              "sys": -3,
+              "dia": -2
+            }
+          },
+          {
+            "id": "c",
+            "entryRef": "are-med-morphin",
+            "richtig": false,
+            "feedback": "Morphin lindert Schmerzen, verschließt aber keine Wunde.",
+            "soImScript": "Morphin wird am Patienten angewendet; Item-Name und Menüweg nennt die Doku nicht.",
+            "delta": {
+              "sys": -3,
+              "dia": -2,
+              "puls": -8
+            }
+          }
+        ]
+      }
+    ],
+    "entryRefs": [
+      "are-verl-puncture",
+      "are-item-quikclot",
+      "are-item-elastic-bandage",
+      "are-item-surgical-kit",
+      "are-verl-naehbedarf"
+    ]
+  }
+]

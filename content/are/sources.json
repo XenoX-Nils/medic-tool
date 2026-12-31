@@ -1,0 +1,18 @@
+[
+  { "id": "are-med", "typ": "doku", "titel": "Advanced Roleplay Environment – Medications", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-gameplay-guide/medications" },
+  { "id": "are-wb", "typ": "doku", "titel": "Advanced Roleplay Environment – Wounds and Bandages", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-gameplay-guide/wounds-and-bandages" },
+  { "id": "are-bl", "typ": "doku", "titel": "Advanced Roleplay Environment – Blood Loss, IVs and Stabilization", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-gameplay-guide/blood-loss-ivs-stabilzation" },
+  { "id": "are-sk", "typ": "doku", "titel": "Advanced Roleplay Environment – Surgical Kit and Emergency Revive Kit", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-gameplay-guide/surgical-kit-and-emergency-revive-kit" },
+  { "id": "are-cpr", "typ": "doku", "titel": "Advanced Roleplay Environment – Cardiac Arrest and CPR", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-gameplay-guide/cardiac-arrest-and-cpr" },
+  { "id": "are-mci", "typ": "doku", "titel": "Advanced Roleplay Environment – Mass Casualty Incidents and Triage", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-gameplay-guide/mass-casualty-incidents-and-triage" },
+  { "id": "are-hr", "typ": "doku", "titel": "Advanced Roleplay Environment – Heart Rate and Blood Pressure", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-gameplay-guide/heart-rate-and-blood-pressure" },
+  { "id": "are-am", "typ": "doku", "titel": "Advanced Roleplay Environment – Adding Medications", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/advanced-configuration-guide/adding-medications" },
+  { "id": "are-ai", "typ": "doku", "titel": "Advanced Roleplay Environment – Adding Infusions", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/advanced-configuration-guide/adding-infusions" },
+  { "id": "are-ab", "typ": "doku", "titel": "Advanced Roleplay Environment – Adding Bandages", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/advanced-configuration-guide/adding-bandages" },
+  { "id": "are-aj", "typ": "doku", "titel": "Advanced Roleplay Environment – Adding Injuries", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/advanced-configuration-guide/adding-injuries" },
+  { "id": "are-cc", "typ": "doku", "titel": "Advanced Roleplay Environment – Client Configuration", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-configuration-guide/client-configuration" },
+  { "id": "are-sc", "typ": "doku", "titel": "Advanced Roleplay Environment – Server Configuration", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/guides/basic-configuration-guide/server-configuration" },
+  { "id": "are-inst", "typ": "doku", "titel": "Advanced Roleplay Environment – Installation", "url": "https://docs.veryinsanee.space/advanced-roleplay-environment/installation" },
+  { "id": "are-cfx", "typ": "forum", "titel": "cfx.re – Release-Thread Advanced Roleplay Environment v2 (Hersteller)", "url": "https://forum.cfx.re/t/standalone-advanced-roleplay-environment-medical-system-v2-paid/1996911" },
+  { "id": "are-cfx4", "typ": "forum", "titel": "cfx.re – Release-Thread Advanced Roleplay Environment v2, Seite 4 (Hersteller)", "url": "https://forum.cfx.re/t/standalone-advanced-roleplay-environment-medical-system-v2-paid/1996911?page=4" }
+]

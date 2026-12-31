@@ -1,0 +1,725 @@
+[
+  {
+    "id": "are-vital-uebersicht",
+    "script": "are",
+    "category": "vitalwert",
+    "titel": "Vitalwerte im Überblick",
+    "kurz": "Die Doku beschreibt Puls, Blutdruck, Blutvolumen und Schmerz – SpO₂ und Blutzucker kommen nicht vor.",
+    "text": "Die ARE-Dokumentation behandelt den Puls und den Blutdruck auf einer eigenen Seite mit Farb- und Druckkategorien. Das Blutvolumen ist über die fünf Blutverlust-Klassen beschrieben. Jede Verletzung hat außerdem einen Schmerzwert, der den Puls ansteigen lässt. Eine Sauerstoffsättigung (SpO₂) oder einen Blutzucker nennt die Doku nicht. Im Lern-Monitor dieser App steht für SpO₂ deshalb nur ein fester Platzhalterwert.",
+    "sources": [
+      "are-hr",
+      "are-bl",
+      "are-aj"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-vital-puls",
+    "script": "are",
+    "category": "vitalwert",
+    "titel": "Puls-Kategorien",
+    "kurz": "Grün 46–119 bpm, Gelb ab 120 bpm, Schwarz bei 0 bpm (kein Puls).",
+    "text": "ARE teilt die Herzfrequenz in Farbkategorien ein: Grün (normal) reicht von 46 bis 119 bpm, Gelb (hoch) beginnt bei 120 bpm, Schwarz steht für 0 bpm, also keinen Puls. Für Rot (niedrig) nennt die Seite nur den Einzelwert 45 bpm, für 1 bis 44 bpm gibt sie gar keine Kategorie an. Das wirkt wie ein Fehler auf der Seite; verlass dich für sehr niedrige Werte nicht auf eine Farbe.",
+    "sources": [
+      "are-hr"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-vital-blutdruck",
+    "script": "are",
+    "category": "vitalwert",
+    "titel": "Blutdruck-Kategorien",
+    "kurz": "Normal unter 120/80, darüber Erhöht, Hypertonie Stufe 1 und 2 und die hypertensive Krise.",
+    "text": "Die Doku ordnet den Blutdruck (in mmHg) so ein: Normal ist systolisch unter 120 und diastolisch unter 80. Erhöht ist systolisch 120 bis 129 bei diastolisch unter 80. Hypertonie Stufe 1 heißt systolisch 130 bis 139 oder diastolisch 80 bis 89. Stufe 2 heißt systolisch ab 140 oder diastolisch ab 90. Eine hypertensive Krise liegt bei systolisch über 180 und/oder diastolisch über 120 vor. Wie Mischwerte (etwa 125/85) einzuordnen sind und welche Folgen die Kategorien im Spiel haben, sagt die Seite nicht.",
+    "sources": [
+      "are-hr"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-vital-blutverlust",
+    "script": "are",
+    "category": "vitalwert",
+    "titel": "Blutverlust-Klassen",
+    "kurz": "Fünf Klassen von 6 Litern (keine Warnung) bis 3 Litern (tödliche Menge).",
+    "text": "ARE misst den Blutverlust am verbleibenden Blutvolumen. Klasse 1 (6 Liter, Standard) löst keine Warnung aus. Klasse 2 (5,1 Liter) heißt etwas Blut verloren, Klasse 3 (4,2 Liter) viel Blut verloren, Klasse 4 (3,6 Liter) sehr viel Blut verloren und Klasse 5 (3 Liter) eine tödliche Menge. Fällt das Blutvolumen auf 4200 ml oder weniger, wird der Bildschirm des Verletzten standardmäßig unscharf.",
+    "sources": [
+      "are-bl",
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-vital-bewusstlos",
+    "script": "are",
+    "category": "vitalwert",
+    "titel": "Puls bei Bewusstlosigkeit",
+    "kurz": "Bei Bewusstlosen sinkt der Puls standardmäßig um 0,06 pro Sekunde.",
+    "text": "Laut Client-Konfiguration sinkt der Puls eines bewusstlosen Spielers standardmäßig um 0,06 pro Sekunde. Im Non-Recovery-Modus (Beta) fällt er deutlich schneller, um 4,54 pro Sekunde. Beides sind Standardwerte, die ein Server ändern kann.",
+    "sources": [
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-vital-standardwerte-thread",
+    "script": "are",
+    "category": "vitalwert",
+    "titel": "Standardwerte laut Release-Thread",
+    "kurz": "Puls 80, Blutvolumen 6000 ml, Todeszeit 900 Sekunden und weitere Werte – nur im Forum genannt.",
+    "text": "Im Release-Thread nennt der Hersteller weitere Standardwerte: Herzfrequenz 80, Blutvolumen 6000 ml, peripherer Widerstand 100, Infusionsrate 4,1667 ml pro Sekunde (250 ml pro Minute), Todeszeit 900 Sekunden (durch CPR verlängerbar), Wiederöffnung von Verbänden 10 % nach 120 bis 200 Sekunden und ein Spawn-Schutz von 7500 ms. Die offizielle Doku bestätigt diese Zahlen nicht; der Eintrag ist deshalb nicht verifiziert.",
+    "sources": [
+      "are-cfx"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-wundarten",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Wundarten im Überblick",
+    "kurz": "Jede Gliedmaße kann verschiedene Wundarten bekommen, jede mit eigenem Schmerz, eigener Blutung und eigener Behandlung.",
+    "text": "In ARE kann jede Gliedmaße unterschiedliche Verletzungsarten erleiden. Jede Art hat ihren eigenen Schmerz, ihre eigene Blutung und eine eigene empfohlene Behandlung. Die Doku nennt acht Wundarten: Abrasion, Avulsion, Kontusion, Crush, Cut, Laceration, Velocity Wound und Puncture Wound. Eine vollständige Liste der Körperteile und welche Wundart wo auftreten kann, steht nicht in der Doku.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-abrasion",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Abrasion (Schürfwunde)",
+    "kurz": "Schürfwunde durch Reibung an einer rauen Fläche.",
+    "text": "Eine Abrasion entsteht, wenn die Haut über eine raue Fläche reibt. Typisch ist sie nach einem Fahrzeugunfall oder einem Sturz.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-avulsion",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Avulsion",
+    "kurz": "Eine größere Struktur wird gewaltsam herausgerissen, etwa bei größeren Schusswunden.",
+    "text": "Bei einer Avulsion wird eine größere Struktur des Körpers gewaltsam herausgerissen. Die Doku nennt als Beispiel größere Schusswunden.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-kontusion",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Kontusion (Prellung)",
+    "kurz": "Innere Strukturen sind geschädigt, die Haut bleibt aber unverletzt.",
+    "text": "Eine Kontusion ist eine Prellung: Strukturen unter der Haut werden beschädigt, ohne dass die Haut selbst verletzt ist. Sie entsteht meist bei einem Fahrzeugunfall oder einem Sturz.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-crush",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Crush (Quetschung)",
+    "kurz": "Die Haut reißt, darunterliegende Strukturen werden zerrissen oder zertrümmert.",
+    "text": "Bei einer Crush-Verletzung reißt die Haut auf, und die Strukturen darunter werden zerrissen oder zertrümmert. Ursachen sind vor allem Stürze und Fahrzeugunfälle.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-cut",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Cut (Schnittwunde)",
+    "kurz": "Wunde mit glatten Rändern, vor allem durch Splitter und Explosionen.",
+    "text": "Ein Cut ist eine Wunde mit glatten Rändern. Laut Doku entsteht sie vor allem durch Splitter und Explosionen.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-laceration",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Laceration (Risswunde)",
+    "kurz": "Wunde mit unregelmäßigen Rändern, meist nach Fahrzeugunfall oder Sturz.",
+    "text": "Eine Laceration ist eine Risswunde mit unregelmäßigen, ausgefransten Rändern. Sie entsteht meistens bei einem Fahrzeugunfall oder einem Sturz. Der Unterschied zum Cut liegt in den Rändern: glatt beim Cut, unregelmäßig bei der Laceration.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-velocity",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Velocity Wound",
+    "kurz": "Verletzung durch kleine Objekte mit hoher Geschwindigkeit, etwa Kugeln.",
+    "text": "Eine Velocity Wound entsteht durch kleine Objekte, die mit hoher Geschwindigkeit in den Körper eindringen, zum Beispiel Kugeln oder kleine Splitter.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-puncture",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Puncture Wound (Stichwunde)",
+    "kurz": "Tiefe, schmale Wunde durch spitze Gegenstände wie Messer.",
+    "text": "Eine Puncture Wound ist tief und schmal. Sie entsteht durch spitze Gegenstände, zum Beispiel ein Messer.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-gliedmassen",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Folgen an Armen und Beinen",
+    "kurz": "Beinverletzungen können Hinken auslösen, Armverletzungen ein Zittern beim Zielen.",
+    "text": "Beim Anlegen einer Verletzungsart kann der Server festlegen, welche Folgen sie hat. Hinken (causeLimping) ist nur für Beine vorgesehen, Zielzittern mit der Waffe (causeWeaponAimShake) nur für Arme. Mit exclusiveBodyParts lässt sich eine Verletzung auf bestimmte Körperteile beschränken, etwa nur auf den Kopf. Je höher der Schmerzwert (pain) einer Verletzung, desto stärker steigt der Puls. Mit timeout wird festgelegt, nach wie vielen Sekunden eine Verletzung von selbst heilt.",
+    "bodyParts": [
+      "arm-links",
+      "arm-rechts",
+      "bein-links",
+      "bein-rechts"
+    ],
+    "sources": [
+      "are-aj"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-naehbedarf",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Wunden mit Nähbedarf",
+    "kurz": "Manche Wunden müssen genäht werden; sonst können sie sich nach dem Verbinden wieder öffnen.",
+    "text": "Ist bei einer Verletzungsart needSewing gesetzt und sind die Bedingungen erfüllt, muss die Wunde mit 40 % Wahrscheinlichkeit genäht werden. Bei solchen Wunden kann sich ein Verband wieder öffnen. Das Nähsystem ist standardmäßig aktiv (m_enableSewings); beim Nähen geht laut Client-Konfiguration etwas Blut verloren (Standardwert 0,1).",
+    "sources": [
+      "are-aj",
+      "are-ab",
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-fraktur",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Knochenbrüche",
+    "kurz": "Die Option causeFracture ist laut Doku noch nicht implementiert.",
+    "text": "Für Verletzungsarten gibt es in der Konfiguration das Feld causeFracture. Laut Doku ist es noch nicht implementiert. Eine Bruchversorgung wie Gips oder Schiene beschreibt die ARE-Doku nicht.",
+    "sources": [
+      "are-aj"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-herzstillstand",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Herzstillstand (kein Puls)",
+    "kurz": "Bei 0 bpm steht der Puls auf Schwarz; der Guide gibt eine feste Reihenfolge der Versorgung vor.",
+    "text": "Hat der Patient keinen Puls mehr (0 bpm, Kategorie Schwarz), liegt ein Herzstillstand vor. Der Guide nennt dafür eine feste Reihenfolge: zuerst Tourniquets an verletzten Gliedmaßen, dann Kopf und Torso verbinden, dann CPR.",
+    "sources": [
+      "are-cpr",
+      "are-hr"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-bildschirmeffekte",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Bildschirmeffekte",
+    "kurz": "Blutung und Schmerz lösen standardmäßig Bildschirmeffekte aus.",
+    "text": "Laut Client-Konfiguration zeigt ARE standardmäßig Bildschirmeffekte für Blutung und Schmerz. Bei hohem Blutverlust (4200 ml Blutvolumen oder weniger) wird der Bildschirm außerdem unscharf.",
+    "sources": [
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-verl-folgen-thread",
+    "script": "are",
+    "category": "verletzung",
+    "titel": "Hinken und Ragdoll laut Release-Thread",
+    "kurz": "Ragdoll beim Laufen mit Beinverletzung (25 %) und Zielzittern als Beta – nur im Forum genannt.",
+    "text": "Im Release-Thread nennt der Hersteller weitere Details: Mit einer Beinverletzung kann der Spieler beim Laufen mit 25 % Wahrscheinlichkeit für 2000 ms umfallen (Ragdoll). Das Zielzittern bei Armverletzungen sei eine Beta-Funktion und standardmäßig aus. Als Beispiele für Ursachen nennt der Thread Schüsse (Avulsion) und Fahrzeugaufprall (Quetschung, Abrasion, Kontusion). Die Doku bestätigt diese Werte nicht.",
+    "sources": [
+      "are-cfx"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-verbinden",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Wunden verbinden",
+    "kurz": "Verbände versorgen Wunden; schwerere Verletzungen werden zuerst versorgt.",
+    "text": "ARE kennt vier Verbandsarten: Field Dressing, Packing Bandage, Elastic Bandage und QuikClot. Sie unterscheiden sich in Wirkung, Wiederöffnungschance und Verzögerung bis zur Wiederöffnung. In der Konfiguration eines Verbands legt effectiveness fest, dass höherwertige Verletzungen zuerst versorgt werden; cooldown ist die Dauer der Anwendung in Sekunden (Beispiel der Doku: 10). Die Wiederöffnungschance (reopeningChance, 0 bis 1) gilt für Wunden mit Nähbedarf. Welcher Verband zu welcher Wundart passt, gibt die Doku nicht vor.",
+    "sources": [
+      "are-wb",
+      "are-ab"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-tourniquet",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Tourniquet bei Herzstillstand",
+    "kurz": "Erster Schritt bei Herzstillstand: Tourniquets an verletzten Gliedmaßen.",
+    "text": "Im Ablauf bei Herzstillstand kommen zuerst Tourniquets an die verletzten Gliedmaßen, bevor Kopf und Torso verbunden werden und die CPR beginnt. Wie das Tourniquet-Item heißt, nennt die Doku nicht.",
+    "bodyParts": [
+      "arm-links",
+      "arm-rechts",
+      "bein-links",
+      "bein-rechts"
+    ],
+    "sources": [
+      "are-cpr"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-cpr",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "CPR",
+    "kurz": "CPR läuft, bis der Puls zurückkehrt oder ein Medic übernimmt; Puls nach je zwei Runden prüfen.",
+    "text": "Die CPR ist der dritte Schritt bei Herzstillstand, nach Tourniquets und Verbänden an Kopf und Torso. Sie wird fortgesetzt, bis der Puls zurückkehrt oder ein Medic übernimmt. Den Puls prüft man nach jeweils zwei CPR-Runden, nicht während der CPR, weil die Messung dann ein falsch positives Ergebnis liefert.",
+    "sources": [
+      "are-cpr"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-blutinfusion",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Blutinfusion",
+    "kurz": "Ersetzt verlorenes Blut; die Menge sollte vorsichtig gewählt werden.",
+    "text": "Mit einer Blutinfusion wird dem Patienten Blut übertragen. Die Doku rät, die Menge vorsichtig zu wählen. Welche Mengen angeboten werden, legt der Server fest (siehe Infusionen).",
+    "sources": [
+      "are-bl"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-infusion",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Infusionen: Mengen und Laufzeit",
+    "kurz": "Mengen sind wählbar; bei 3 ml pro Sekunde braucht eine 100-ml-Infusion rund 34 Sekunden.",
+    "text": "Infusionen werden in der Konfiguration angelegt. availableVolumes legt die wählbaren Mengen fest (Beispiel: 100 und 200 ml), ivChangePerSecond die Laufgeschwindigkeit in ml pro Sekunde, cooldown die Dauer der Aktion. Bei 3 ml pro Sekunde läuft eine 100-ml-Infusion rund 34 Sekunden. Die Doku nennt zwei Infusionen: Blut und Propofol.",
+    "sources": [
+      "are-ai",
+      "are-bl"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-stabilisieren",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Stabilisieren",
+    "kurz": "Stabil heißt: Wunden verbunden, Puls über 40, Blutdruck über 50/60, Blutverlust Klasse 1 oder 2.",
+    "text": "Ein Patient gilt laut Doku als stabil, wenn alle vier Bedingungen erfüllt sind: Die Blutung ist langsamer als ein Viertel des Herzzeitvolumens (praktisch heißt das: alle Wunden sind verbunden), der Puls liegt über 40, der Blutdruck über 50/60, und der Blutverlust ist in Klasse 1 oder 2. Einen Patienten mit Klasse 5 soll ein angehender Medic nicht behandeln, weil das Stabilisieren über 2 Liter Infusion bräuchte. Klasse 4 nur, wenn die Vorräte es zulassen. Eine Schritt-für-Schritt-Anleitung zum Stabilisieren gibt die Doku nicht.",
+    "sources": [
+      "are-bl"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-triage",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Massenanfall und Triage",
+    "kurz": "Bei vielen Verletzten erst sichten: Immediate (rot), Minor (grün), Expectant (schwarz). Medics haben Vorrang.",
+    "text": "Bei einem Massenanfall von Verletzten wird zuerst gesichtet, wer welche Versorgung wann braucht. Immediate (rot) braucht sofort qualifizierte Hilfe. Minor (grün) braucht kaum Versorgung und kann sich bei Bewusstsein oft selbst helfen. Expectant (schwarz) heißt, dass die Behandlung auf Kosten anderer Patienten ginge. Verletzte Medics haben immer Vorrang. Zahlenkriterien für die Einstufung nennt die Doku nicht; die Beschreibung der Kategorie Delayed ist auf der Seite fehlerhaft und wird hier nicht verwendet.",
+    "sources": [
+      "are-mci"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-triage-marker",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Triage-System und Marker",
+    "kurz": "Serverseitig schaltbar; 3D-Marker sind standardmäßig bis 7 GTA-Einheiten sichtbar.",
+    "text": "Das Triage-System lässt sich in der Server-Konfiguration ein- und ausschalten (m_triageSystem). Die 3D-Triage-Marker sind standardmäßig an, bis zu 7 GTA-Einheiten weit sichtbar und werden alle 1000 ms aktualisiert.",
+    "sources": [
+      "are-sc",
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-medic-menue-thread",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Medic-Menü laut Release-Thread",
+    "kurz": "Geheilt wird über ein eigenes Medic-Menü – nur im Forum beschrieben.",
+    "text": "Laut Release-Thread läuft das Heilen über ein eigenes Medic-Menü; ein vorher genutztes Revive-Menü funktioniert nach der Installation nicht mehr. Das Menü soll eine Spielerübersicht, die verfügbaren Aktionen und ein Aktionsprotokoll zeigen. Ein angeschossener Spieler blute weiter, bis ein Verband angelegt ist. Die Doku beschreibt das Menü nicht.",
+    "sources": [
+      "are-cfx",
+      "are-cfx4"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-beh-tragen-thread",
+    "script": "are",
+    "category": "behandlung",
+    "titel": "Tragen, Leichensack und Notruf laut Release-Thread",
+    "kurz": "Bewusstlose tragen, Leichensäcke und ein Notruf-Knopf – nur im Forum genannt.",
+    "text": "Laut Release-Thread können Bewusstlose getragen und in Fahrzeuge gesetzt oder herausgeholt werden; auch Leichensäcke sind vorgesehen. Im toten Zustand soll ein Notruf per Knopfdruck möglich sein (Cooldown 120 Sekunden, Empfänger ambulance). Nicht-Medics sollen Bewusstlose mit bestimmten Behandlungen wiederbeleben können. Die Doku bestätigt diese Abläufe nicht.",
+    "sources": [
+      "are-cfx"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-med-regel",
+    "script": "are",
+    "category": "medikament",
+    "titel": "Grundregel für Medikamente",
+    "kurz": "Medikamente nur nach Rücksprache mit einem Medic und mit dessen Erlaubnis.",
+    "text": "Die Doku stellt eine allgemeine Regel auf: Niemand soll sich selbst oder anderen Medikamente geben, ohne vorher einen Medic zu fragen und die Erlaubnis zu haben. Die Medikamenten-Seite nennt drei Medikamente: Morphin, Epinephrin und Fentanyl. Propofol kommt als Infusion dazu.",
+    "sources": [
+      "are-med"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-med-morphin",
+    "script": "are",
+    "category": "medikament",
+    "titel": "Morphin",
+    "kurz": "Schmerzmittel, senkt den Puls um bis zu 35 bpm, wirkt etwa 30 Minuten.",
+    "text": "Morphin ist ein Schmerzmittel. Es senkt den Puls um bis zu 35 bpm; die volle Wirkung ist nach etwa 30 Sekunden erreicht, insgesamt wirkt es etwa 30 Minuten. Es soll nur gegeben werden, wenn der Patient den Schmerz nicht mehr selbst aushält, weil es bei späteren Verletzungen Komplikationen verursachen kann. Gegen eine Morphin-Überdosis wird oft Epinephrin eingesetzt.",
+    "medikament": {
+      "wirkung": "Schmerzmittel.",
+      "vitalEffekte": "Senkt den Puls um bis zu 35 bpm. Volle Wirkung nach etwa 30 Sekunden, Wirkdauer etwa 30 Minuten.",
+      "einsatz": "Nur wenn der Patient den Schmerz nicht mehr selbst aushält, weil Morphin bei späteren Verletzungen Komplikationen verursachen kann. Vorher einen Medic fragen.",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "Gegen eine Morphin-Überdosis wird laut Doku oft Epinephrin eingesetzt. Ab welcher Menge die Überdosis eintritt und wie sie sich zeigt: noch nicht abgedeckt.",
+      "itemName": "noch nicht abgedeckt",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "are-med"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-med-epinephrin",
+    "script": "are",
+    "category": "medikament",
+    "titel": "Epinephrin (Adrenalin)",
+    "kurz": "Steigert den Puls um bis zu 50 bpm, erhöht die Chance auf spontanes Aufwachen.",
+    "text": "Epinephrin ist ein Adrenalin-Präparat. Es steigert den Puls innerhalb von etwa 10 Sekunden um bis zu 50 bpm und wirkt etwa 2 Minuten. Außerdem erhöht es die Chance, dass ein Patient von selbst aufwacht. Laut Doku wird es oft als Gegenmittel bei einer Morphin-Überdosis eingesetzt. Es ist kein Schmerzmittel.",
+    "medikament": {
+      "wirkung": "Adrenalin; erhöht die Chance, dass der Patient spontan aufwacht.",
+      "vitalEffekte": "Steigert den Puls innerhalb von etwa 10 Sekunden um bis zu 50 bpm; Wirkdauer etwa 2 Minuten.",
+      "einsatz": "Wird laut Doku oft als Gegenmittel bei einer Morphin-Überdosis eingesetzt.",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "noch nicht abgedeckt",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "are-med"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-med-fentanyl",
+    "script": "are",
+    "category": "medikament",
+    "titel": "Fentanyl",
+    "kurz": "Schmerzmittel, wirkt etwa 30 Minuten; Puls-Effekt nicht angegeben.",
+    "text": "Fentanyl ist ein Schmerzmittel. Die volle Wirkung ist nach etwa 30 Sekunden erreicht, insgesamt wirkt es etwa 30 Minuten. Wie es den Puls verändert, gibt die Doku nicht an. Wie bei Morphin gilt: nur geben, wenn der Patient den Schmerz nicht mehr selbst aushält.",
+    "medikament": {
+      "wirkung": "Schmerzmittel.",
+      "vitalEffekte": "Volle Wirkung nach etwa 30 Sekunden, Wirkdauer etwa 30 Minuten. Wirkung auf den Puls: noch nicht abgedeckt.",
+      "einsatz": "Nur wenn der Patient den Schmerz nicht mehr selbst aushält. Vorher einen Medic fragen.",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "noch nicht abgedeckt",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "are-med"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-med-propofol",
+    "script": "are",
+    "category": "medikament",
+    "titel": "Propofol (Infusion)",
+    "kurz": "Narkose-Infusion; die Narkose hält, bis die Infusion durchgelaufen ist.",
+    "text": "Propofol wird als Infusion gegeben und versetzt den Patienten in Narkose. Die Narkose hält an, bis die Infusion durchgelaufen ist. Gegen Blutverlust oder Schmerzen bei einem wachen Patienten ist es nicht gedacht.",
+    "medikament": {
+      "wirkung": "Narkose, bis die Infusion durchgelaufen ist.",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "Narkose.",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "noch nicht abgedeckt",
+      "anwendung": "Als Infusion."
+    },
+    "sources": [
+      "are-bl"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-med-modell",
+    "script": "are",
+    "category": "medikament",
+    "titel": "Wie Medikamente konfiguriert werden",
+    "kurz": "Pulswirkung je nach Ausgangspuls, Verweildauer, Zeit bis zur vollen Wirkung und maxDose für Überdosen.",
+    "text": "Server legen Medikamente mit einem festen Schema an. painReduce ist die Schmerzlinderung pro Sekunde. hrIncreaseLow (Puls unter 55), hrIncreaseNormal (55 bis 110) und hrIncreaseHigh (über 110) geben die Pulsänderung als Bereich an, je nach aktuellem Puls. timeInSystem ist die Verweildauer im Körper, timeTillMaxEffect die Zeit bis zur vollen Wirkung. Der Wirkungsfaktor steigt bis zu diesem Zeitpunkt quadratisch auf 1 und fällt danach linear bis zum Ende der Verweildauer. maxDose ist die Zahl gleicher Medikamente im Körper, ab der onOverDose ausgelöst wird. viscosityChange ändert die Blutviskosität in Prozent. Die Zahlen auf der Seite stammen aus einer Beispielkonfiguration, nicht aus echten Medikamenten.",
+    "sources": [
+      "are-am"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-field-dressing",
+    "script": "are",
+    "category": "item",
+    "titel": "Field Dressing",
+    "kurz": "Durchschnittlicher, vielseitiger Verband ohne Spezialisierung.",
+    "text": "Der Field Dressing ist laut Doku ein durchschnittlicher, vielseitiger Verband, der auf nichts spezialisiert ist. Er dient als Vergleichsmaßstab für die anderen Verbände.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-packing-bandage",
+    "script": "are",
+    "category": "item",
+    "titel": "Packing Bandage",
+    "kurz": "Öffnet sich öfter wieder als der Field Dressing, aber erst später.",
+    "text": "Der Packing Bandage hat eine höhere Wiederöffnungschance als der Field Dressing. Dafür dauert es länger, bis sich die Wunde wieder öffnet.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-elastic-bandage",
+    "script": "are",
+    "category": "item",
+    "titel": "Elastic Bandage",
+    "kurz": "Versorgt jede Wunde mit einem einzigen Verband, öffnet sich aber deutlich leichter und früher wieder.",
+    "text": "Mit einem Elastic Bandage lässt sich jede Wunde mit nur einem Verband versorgen. Der Preis dafür: Die Wiederöffnungschance ist deutlich höher und die Verzögerung bis zur Wiederöffnung kürzer.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-quikclot",
+    "script": "are",
+    "category": "item",
+    "titel": "QuikClot",
+    "kurz": "Unterstützt die Gerinnung, wirkt deutlich schwächer, öffnet sich aber sehr selten wieder.",
+    "text": "QuikClot unterstützt die natürliche Blutgerinnung. Er ist deutlich weniger wirksam als andere Verbände, hat aber eine sehr geringe Wiederöffnungschance, und bis zu einer Wiederöffnung dauert es lange.",
+    "sources": [
+      "are-wb"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-surgical-kit",
+    "script": "are",
+    "category": "item",
+    "titel": "Surgical Kit",
+    "kurz": "Spezialausrüstung des Medics: verschließt verbundene Wunden dauerhaft durch Nähen.",
+    "text": "Das Surgical Kit gehört zur Spezialausrüstung des Medics. Damit werden bereits verbundene Wunden genäht und so dauerhaft verschlossen. Den genauen Ablauf und den Item-Namen nennt die Doku nicht.",
+    "sources": [
+      "are-sk"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-erk",
+    "script": "are",
+    "category": "item",
+    "titel": "Emergency Revive Kit (ERK)",
+    "kurz": "Setzt den Patientenstatus vollständig auf Standard zurück.",
+    "text": "Das Emergency Revive Kit setzt den Zustand des Patienten vollständig auf die Standardwerte zurück, egal welche Verletzungen oder Zustände vorliegen. Bedienung und Item-Name beschreibt die Doku nicht.",
+    "sources": [
+      "are-sk"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-pflicht",
+    "script": "are",
+    "category": "item",
+    "titel": "Item-Pflicht für Aktionen",
+    "kurz": "Standardmäßig braucht man keine Items; der Job ambulance ist ohnehin ausgenommen.",
+    "text": "Mit dem Server-Schalter m_itemsNeeded lässt sich festlegen, dass Aktionen Items verbrauchen. Standardmäßig steht er auf false, es sind also keine Items nötig. Der Job ambulance ist über m_ignoreItemsNeededJobs standardmäßig von der Item-Pflicht ausgenommen. In der Client-Konfiguration kann außerdem eingestellt werden, dass Aktionen nur angezeigt werden, wenn der Spieler die nötigen Items hat (m_onlyShowActionsIfPlayerHasRequiredItems).",
+    "sources": [
+      "are-sc",
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-item-thread",
+    "script": "are",
+    "category": "item",
+    "titel": "Props und Item-Verlust laut Release-Thread",
+    "kurz": "Verbände und Spritzen als Props am Boden, Item-Verlust beim Tod – nur im Forum genannt.",
+    "text": "Laut Release-Thread können Verbände und Spritzen als Objekte am Boden liegen bleiben (5 Minuten, höchstens 50 Objekte). Beim Tod sollen standardmäßig Geld, Items und Waffen verloren gehen. Die Option, Aktionen nur mit passenden Items anzuzeigen, sei standardmäßig an. Die Doku bestätigt diese Standardwerte nicht.",
+    "sources": [
+      "are-cfx"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-cmd-installation",
+    "script": "are",
+    "category": "befehl",
+    "titel": "Installation und Frameworks",
+    "kurz": "ARE läuft standalone ohne Abhängigkeiten, mit eingebauter Anbindung an ESX und QBCore.",
+    "text": "ARE hat keine Abhängigkeiten und läuft standalone. Für ESX und QBCore ist eine Integration eingebaut. Die Installationsseite nennt als unterstützt ESX (1.1 oder älter, 1.2, Legacy oder neuer) und qb-ambulancejob 1.0.0. Eine Versionsnummer des Scripts nennt sie nicht.",
+    "sources": [
+      "are-inst"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-cmd-revive",
+    "script": "are",
+    "category": "befehl",
+    "titel": "Befehl revive",
+    "kurz": "Im Script enthalten, in der Server-Config aktivierbar und standardmäßig nur für Admins.",
+    "text": "ARE bringt einen revive-Befehl mit. Er wird in der Server-Konfiguration über m_reviveCommand aktiviert und ist standardmäßig nur Admins erlaubt. Optional lässt sich eine Spieler-ID angeben. Er ist ein Admin-Werkzeug, keine Behandlung im Rollenspiel.",
+    "sources": [
+      "are-inst",
+      "are-sc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-cmd-menue-jobs",
+    "script": "are",
+    "category": "befehl",
+    "titel": "Menü auf Jobs beschränken",
+    "kurz": "Mit m_limitMenuToJobs lässt sich das Menü auf bestimmte Jobs begrenzen.",
+    "text": "In der Server-Konfiguration kann das Menü über m_limitMenuToJobs auf bestimmte Jobs beschränkt werden. Ob das auch die medizinischen Aktionen betrifft, sagt die Seite nicht.",
+    "sources": [
+      "are-sc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-cmd-respawn",
+    "script": "are",
+    "category": "befehl",
+    "titel": "Manueller Respawn",
+    "kurz": "Ein manueller Respawn bei Bewusstlosigkeit ist standardmäßig deaktiviert.",
+    "text": "Laut Client-Konfiguration ist der manuelle Respawn bei Bewusstlosigkeit standardmäßig ausgeschaltet. Ein Server kann ihn freischalten.",
+    "sources": [
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-cmd-tasten",
+    "script": "are",
+    "category": "befehl",
+    "titel": "Tastenbelegung",
+    "kurz": "Die Tasten sind laut Doku konfigurierbar; Standardtasten nennt die Doku nicht.",
+    "text": "Laut Client-Konfiguration lassen sich die Tasten von ARE einstellen. Welche Tasten standardmäßig belegt sind, steht nicht in der Doku, sondern nur im Release-Thread. Frag im Zweifel auf deinem Server nach.",
+    "sources": [
+      "are-cc"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "v2"
+  },
+  {
+    "id": "are-cmd-standardtasten-thread",
+    "script": "are",
+    "category": "befehl",
+    "titel": "Standardtasten laut Release-Thread",
+    "kurz": "G Notruf, Y Selbst-Menü, H Menü für andere, X Abbrechen, K Respawn – nur im Forum genannt.",
+    "text": "Der Release-Thread nennt diese Standardtasten: G für den Notruf, Y für das Menü am eigenen Charakter, H für das Menü an anderen Spielern, X zum Abbrechen einer Interaktion und K für den manuellen Respawn. Laut Thread lassen sich Menüzugriff und medizinische Aktionen außerdem auf den Job ambulance beschränken (standardmäßig aus). Die Doku bestätigt die Belegung nicht, und Server können sie ändern.",
+    "sources": [
+      "are-cfx"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "v2"
+  }
+]
