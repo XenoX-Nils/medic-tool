@@ -72,11 +72,11 @@ describe('App-Rahmen', () => {
     const { store, utils } = setup({ script: 'are', path: '/test' })
     await utils
     await user.click(await screen.findByRole('button', { name: 'Test starten' }))
-    expect(screen.getByText('Test läuft')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /^Frage 1 von/ })).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
     await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
     expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
-    expect(screen.queryByText('Test läuft')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /^Frage 1 von/ })).not.toBeInTheDocument()
     expect(screen.getByText(/Sky-Systems Ambulance Job/)).toBeInTheDocument()
     expect(screen.queryByText(/Advanced Roleplay/)).not.toBeInTheDocument()
     expect(within(nav).getByText('SKY')).toBeInTheDocument()
@@ -85,11 +85,18 @@ describe('App-Rahmen', () => {
 
     await user.click(within(nav).getByRole('link', { name: 'Test' }))
     await user.click(screen.getByRole('button', { name: 'Test starten' }))
-    await user.click(screen.getByRole('button', { name: 'Test beenden' }))
-    await screen.findByRole('button', { name: 'Test starten' })
+    // Ein vollständiger Lauf im neuen Script (erste Option je Frage; richtig oder falsch ist hier egal)
+    for (;;) {
+      await user.click(document.querySelector('fieldset input') as HTMLElement)
+      await user.click(screen.getByRole('button', { name: 'Antwort prüfen' }))
+      const weiter = screen.queryByRole('button', { name: 'Weiter' })
+      if (weiter) await user.click(weiter)
+      else { await user.click(screen.getByRole('button', { name: 'Zum Ergebnis' })); break }
+    }
+    await screen.findByRole('heading', { name: 'Ergebnis' })
     expect((await loadProgress(store, 'sky')).tests).toHaveLength(1)
     expect((await loadProgress(store, 'are')).tests).toHaveLength(0)
-  })
+  }, 30000)
 
   it('Fortschritt zurücksetzen verlangt Bestätigung und betrifft nur das aktive Script', async () => {
     const user = userEvent.setup()

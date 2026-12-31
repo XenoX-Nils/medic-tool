@@ -9,7 +9,8 @@ import { SettingsPage } from '../features/settings/SettingsPage'
 import { ReferenceEntry, ReferenceIndex, ReferencePage } from '../features/reference/ReferencePage'
 import { MedicationPage } from '../features/reference/MedicationPage'
 import { GlossaryPage } from '../features/reference/GlossaryPage'
-import { TestPage, TrainingPage } from '../features/placeholders/Placeholders'
+import { TrainingPage } from '../features/placeholders/Placeholders'
+import { QuizPage } from '../features/quiz/QuizPage'
 
 const Icon = ({ d }: { d: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -83,7 +84,7 @@ export function AppRoutes() {
         </Route>
         <Route path="medikamente/:id?" element={<MedicationPage />} />
         <Route path="glossar" element={<GlossaryPage />} />
-        <Route path="test" element={<TestPage />} />
+        <Route path="test" element={<QuizPage />} />
         <Route path="einstellungen" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
