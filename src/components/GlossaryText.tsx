@@ -40,12 +40,13 @@ function Term({ term, children }: { term: GlossaryTerm; children: string }) {
 }
 
 /** Rendert Text und markiert Glossarbegriffe des aktiven Scripts mit Tooltip (Hover, Klick, Fokus). */
-export function GlossaryText({ text }: { text: string }) {
+/** `interactive={false}`: Begriffe nur markieren (ohne Button/Tooltip), z. B. innerhalb von Buttons. */
+export function GlossaryText({ text, interactive = true }: { text: string; interactive?: boolean }) {
   const { glossary } = useContent()
   const segs = useMemo(() => segmentGlossary(text, glossary), [text, glossary])
   return (
     <>
-      {segs.map((s, i) => 'term' in s ? <Term key={i} term={s.term}>{s.text}</Term> : <span key={i}>{s.text}</span>)}
+      {segs.map((s, i) => 'term' in s ? (interactive ? <Term key={i} term={s.term}>{s.text}</Term> : <span key={i} className="gl-plain">{s.text}</span>) : <span key={i}>{s.text}</span>)}
     </>
   )
 }

@@ -103,6 +103,21 @@ describe('Training', { timeout: 20000 }, () => {
     expect(screen.getByText('Schritt 2/4')).toBeInTheDocument()
   })
 
+  it('Glossarbegriff in einer Option ist nicht klickbar verschachtelt; Klick wählt genau einmal', async () => {
+    const term = sky.glossary[0].begriff
+    const sc: Scenario = { ...FIX, schritte: [{ kind: 'decision', frage: 'F?', optionen: [
+      { id: 'a', text: `Nimm ${term} sofort`, richtig: false, kritisch: true, feedback: 'Nein.' },
+      { id: 'b', text: 'Warte ab', richtig: true, feedback: 'Ja.' },
+    ] }, FIX.schritte[3]] }
+    await mount(<ScenarioPlayer scenario={sc} />)
+    await screen.findByText(/Schritt 1[/]2/)
+    const opt = btn(new RegExp(esc(term)))
+    expect(within(opt).queryAllByRole('button')).toHaveLength(0)
+    fireEvent.click(within(opt).getByText(term))
+    expect(screen.getByRole('region', { name: 'Rückmeldung' })).toHaveTextContent('Nein.')
+    expect(screen.getAllByText('Kritischer Fehler')).toHaveLength(1)
+  })
+
   it('Zifferntasten wählen Optionen', async () => {
     await player()
     fireEvent.keyDown(document.body, { key: '2' })
@@ -160,6 +175,10 @@ describe('Training', { timeout: 20000 }, () => {
     expect(screen.getByRole('link', { name: new RegExp(esc(E1.titel)) })).toHaveAttribute('href', `/nachschlagen/${E1.id}`)
     expect(screen.getByRole('link', { name: 'Zur Liste' })).toHaveAttribute('href', '/training')
     await waitFor(async () => expect((await loadProgress(store, 'sky')).szenarien.fix).toEqual({ abgeschlossen: true, besteFehler: 1 }))
+    expect(within(screen.getByRole('group', { name: 'Nochmal ansehen' })).getByText(/Das ist falsch./)).toBeInTheDocument()
+    expect(within(screen.getByRole('group', { name: 'Werte am Ende' })).getByText(/102 bpm · 108[/]80 mmHg · SpO₂ 97 %/)).toBeInTheDocument()
+    expect(screen.getByText(E1.kurz.slice(0, 20), { exact: false })).toBeInTheDocument()
+    expect(screen.getByText('Kann auf deinem Server abweichen')).toBeInTheDocument()
     // „Nochmal“ startet neu, ohne dass der Fortschritt verschlechtert wird
     fireEvent.click(btn('Nochmal'))
     expect(screen.getByText('Schritt 1/4')).toBeInTheDocument()
@@ -180,6 +199,21 @@ describe('Training', { timeout: 20000 }, () => {
     await screen.findByText(/Schritt 1\//)
     expect(screen.queryByRole('group', { name: 'SpO₂' })).not.toBeInTheDocument()
     expect(tile('Puls')).toBeInTheDocument()
+  })
+})
+
+describe('Abschluss: Nächster Fall', { timeout: 20000 }, () => {
+  it('zeigt „Nächster Fall“ nur, solange es einen offenen Fall gibt', async () => {
+    const sc = { ...FIX, schritte: [FIX.schritte[3]] }
+    const { store } = await mount(<ScenarioPlayer scenario={sc} />)
+    await screen.findByText(/Schritt 1[/]1/)
+    fireEvent.click(btn('Transportieren')); fireEvent.click(btn('Zum Ergebnis'))
+    const next = await screen.findByRole('link', { name: 'Nächster Fall' })
+    expect(next).toHaveAttribute('href', `/training/${sky.scenarios[0].id}`)
+    for (const s of sky.scenarios) await recordScenario(store, 'sky', s.id, 0)
+    fireEvent.click(btn('Nochmal')); fireEvent.click(btn('Transportieren')); fireEvent.click(btn('Zum Ergebnis'))
+    await screen.findByRole('heading', { name: 'Fall abgeschlossen' })
+    await waitFor(() => expect(screen.queryByRole('link', { name: 'Nächster Fall' })).not.toBeInTheDocument())
   })
 })
 

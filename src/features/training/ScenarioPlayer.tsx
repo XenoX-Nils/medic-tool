@@ -10,7 +10,7 @@ import { aktuellerSchritt, choose, examine, start, type ScenarioState } from '..
 import { DecisionStep } from './DecisionStep'
 import { ExamineStep } from './ExamineStep'
 import { FeedbackPanel, type FeedbackView } from './FeedbackPanel'
-import { ScenarioResult } from './ScenarioResult'
+import { ScenarioResult, type Wrong } from './ScenarioResult'
 import { TreatStep } from './TreatStep'
 import './training.css'
 
@@ -33,6 +33,7 @@ function Run({ scenario, onRestart }: { scenario: Scenario; onRestart(): void })
   const { store } = useSettings()
   const { entries } = useContent()
   const [view, setView] = useState<View>(() => ({ st: start(scenario), diff: {} }))
+  const [wrongs, setWrongs] = useState<Wrong[]>([])
   const [showResult, setShowResult] = useState(false)
   const seq = useRef(0)
   const recorded = useRef(false)
@@ -56,6 +57,7 @@ function Run({ scenario, onRestart }: { scenario: Scenario; onRestart(): void })
     if (next === prev || !next.letztesFeedback) return false
     const f = next.letztesFeedback
     const ref = step?.kind === 'treat' ? step.optionen.find(o => o.id === optionId)?.entryRef : undefined
+    if (!f.richtig && step) setWrongs(w => [...w, { nr: prev.schritt + 1, frage: step.frage, text: f.text }])
     setView({
       st: next,
       diff: diffVitals(prev.vitals, next.vitals),
@@ -92,7 +94,7 @@ function Run({ scenario, onRestart }: { scenario: Scenario; onRestart(): void })
     }
   }
 
-  if (st.fertig && showResult) return <ScenarioResult scenario={scenario} state={st} onRestart={onRestart} />
+  if (st.fertig && showResult) return <ScenarioResult scenario={scenario} state={st} wrongs={wrongs} onRestart={onRestart} />
 
   const highlighted: BodyPart[] = step?.kind === 'examine' ? [...st.geloest] as BodyPart[] : step?.kind === 'treat' && view.picked ? [view.picked] : []
   const interactive = step?.kind === 'examine' || step?.kind === 'treat'

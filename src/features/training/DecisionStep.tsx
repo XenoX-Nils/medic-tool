@@ -44,7 +44,7 @@ export function DecisionStep({ frage, options, onChoose }: { frage: string; opti
   return (
     <div className="stack">
       <h2 className="q"><GlossaryText text={frage} /></h2>
-      <OptionList options={options.map(o => ({ id: o.id, label: <GlossaryText text={o.text} /> }))} tried={tried}
+      <OptionList options={options.map(o => ({ id: o.id, label: <GlossaryText text={o.text} interactive={false} /> }))} tried={tried}
         onPick={id => { if (!onChoose(id)) setTried(t => new Set(t).add(id)) }} />
     </div>
   )

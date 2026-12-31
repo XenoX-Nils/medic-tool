@@ -43,9 +43,14 @@ export function diffVitals(a: Vitals, b: Vitals): VitalsDiff {
 
 const fmt = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n)}`
 
-function Delta({ n, suffix }: { n: number | undefined; suffix?: string }) {
+type Trend = 'good' | 'bad' | 'neutral'
+/** Richtung relativ zum Normalbereich: Status besser = good, schlechter = bad, sonst neutral. */
+const trend = (before: VitalStatus, after: VitalStatus): Trend => (RANK[after] < RANK[before] ? 'good' : RANK[after] > RANK[before] ? 'bad' : 'neutral')
+const TREND_TEXT: Record<Trend, string> = { good: 'besser', bad: 'schlechter', neutral: 'unverändert im Status' }
+
+function Delta({ n, suffix, t }: { n: number | undefined; suffix?: string; t: Trend }) {
   if (!n) return null
-  return <span className="vt-delta mono" aria-label={`Änderung ${fmt(n)}${suffix ? ` ${suffix}` : ''}`}>{fmt(n)}{suffix && <span className="vt-delta-s"> {suffix}</span>}</span>
+  return <span className={`vt-delta vt-delta-${t} mono`} aria-label={`Änderung ${fmt(n)}${suffix ? ` ${suffix}` : ''}, ${TREND_TEXT[t]}`}>{fmt(n)}{suffix && <span className="vt-delta-s"> {suffix}</span>}</span>
 }
 
 function Tile({ name, status, unit, children, delta }: { name: string; status: VitalStatus; unit?: string; children: React.ReactNode; delta?: React.ReactNode }) {
@@ -59,15 +64,17 @@ function Tile({ name, status, unit, children, delta }: { name: string; status: V
 
 /** Monitor mit Vitalwerten. SpO₂ und Blutzucker erscheinen nur, wenn das Szenario sie definiert. */
 export function VitalsMonitor({ vitals, diff = {} }: { vitals: Vitals; diff?: VitalsDiff }) {
+  const was = (k: 'puls' | 'sys' | 'dia' | 'spo2' | 'blutzucker') => (vitals[k] ?? 0) - (diff[k] ?? 0)
+  const bpWas = bpStatus(was('sys'), was('dia'))
   return (
     <div className="vitals" role="group" aria-label="Vitalwerte">
-      <Tile name="Puls" status={pulsStatus(vitals.puls)} unit="/min" delta={<Delta n={diff.puls} />}>{vitals.puls}</Tile>
+      <Tile name="Puls" status={pulsStatus(vitals.puls)} unit="/min" delta={<Delta n={diff.puls} t={trend(pulsStatus(was('puls')), pulsStatus(vitals.puls))} />}>{vitals.puls}</Tile>
       <Tile name="Blutdruck" status={bpStatus(vitals.sys, vitals.dia)} unit="mmHg"
-        delta={<><Delta n={diff.sys} suffix="sys" /><Delta n={diff.dia} suffix="dia" /></>}>{vitals.sys}/{vitals.dia}</Tile>
-      {vitals.spo2 !== undefined && <Tile name="SpO₂" status={spo2Status(vitals.spo2)} unit="%" delta={<Delta n={diff.spo2} />}>{vitals.spo2}</Tile>}
-      {vitals.blutzucker !== undefined && <Tile name="Blutzucker" status={glucoseStatus(vitals.blutzucker)} unit="mg/dL" delta={<Delta n={diff.blutzucker} />}>{vitals.blutzucker}</Tile>}
+        delta={<><Delta n={diff.sys} suffix="sys" t={trend(bpWas, bpStatus(vitals.sys, vitals.dia))} /><Delta n={diff.dia} suffix="dia" t={trend(bpWas, bpStatus(vitals.sys, vitals.dia))} /></>}>{vitals.sys}/{vitals.dia}</Tile>
+      {vitals.spo2 !== undefined && <Tile name="SpO₂" status={spo2Status(vitals.spo2)} unit="%" delta={<Delta n={diff.spo2} t={trend(spo2Status(was('spo2')), spo2Status(vitals.spo2))} />}>{vitals.spo2}</Tile>}
+      {vitals.blutzucker !== undefined && <Tile name="Blutzucker" status={glucoseStatus(vitals.blutzucker)} unit="mg/dL" delta={<Delta n={diff.blutzucker} t={trend(glucoseStatus(was('blutzucker')), glucoseStatus(vitals.blutzucker))} />}>{vitals.blutzucker}</Tile>}
       <Tile name="Bewusstsein" status={consciousnessStatus(vitals.bewusstsein)}
-        delta={diff.bewusstsein ? <span className="vt-delta mono">geändert</span> : null}>
+        delta={diff.bewusstsein ? <span className="vt-delta vt-delta-neutral mono">geändert</span> : null}>
         <span className="vt-val-text">{BEWUSSTSEIN_TEXT[vitals.bewusstsein]}</span>
       </Tile>
     </div>
