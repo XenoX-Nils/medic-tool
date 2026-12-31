@@ -1,0 +1,50 @@
+.ref{display:flex;gap:var(--space-6);padding:var(--space-6) var(--space-7);align-items:flex-start}
+.ref-side{width:330px;flex:none;display:flex;flex-direction:column;gap:var(--space-3)}
+.ref-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-4)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:var(--touch);padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg-control);color:var(--text-nav);font:inherit;font-size:var(--fs-small);cursor:pointer}
+.chip.on{border-color:var(--accent);color:var(--accent);background:var(--bg-accent-soft)}
+.results{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden}
+.results li+li{border-top:1px solid var(--line)}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0 14px;color:var(--text-body);text-decoration:none;background:var(--bg-panel)}
+.li:hover{color:var(--text)}
+.li.on{background:var(--bg-selected);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+.cat{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);flex:none}
+.ref-links a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.bodycard{padding:14px;display:flex;flex-direction:column;gap:var(--space-3)}
+.bodycard-btn{display:flex;gap:14px;align-items:center;min-height:var(--touch);background:none;border:0;padding:0;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.bodyschema{display:flex;gap:var(--space-4);align-items:flex-start;flex-wrap:wrap}
+.bodyschema svg{flex:none}
+.parts{flex:1;min-width:120px;display:grid;grid-template-columns:1fr;gap:var(--space-2)}
+.part{min-height:var(--touch);padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--bg-control);color:var(--text-body);font:inherit;font-size:var(--fs-small);cursor:pointer;text-align:left}
+.part.on{border-color:var(--crit);color:var(--crit-light);background:var(--crit-bg);font-weight:600}
+.entry{gap:14px;display:flex;flex-direction:column;padding:26px}
+.entry-title{font-size:28px}
+.entry-kurz{font-size:16px;color:var(--text)}
+.entry-text{font-size:15px}
+.status{font-size:12px}
+.status.unverified{color:var(--warn);border:1px solid var(--warn-line);border-radius:4px;padding:2px 8px}
+.fields{gap:10px}
+.fld{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-inset);border:1px solid var(--line)}
+.fld.wide{grid-column:span 2}
+.gapf{border:1px dashed var(--line-strong);border-radius:var(--radius-sm)}
+.gapf p,.gapf dd{font-style:italic;color:var(--text-muted)}
+.item-name{color:var(--accent-light)}
+.note{background:var(--bg-inset);border-radius:var(--radius-sm);padding:12px 14px;color:var(--text-body)}
+.server-hint{display:flex;gap:8px;align-items:center;color:var(--text-muted)}
+.sources{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.src-list{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:var(--fs-small)}
+.src{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.1em;padding:2px 6px;border-radius:3px;background:var(--bg-accent-soft);color:var(--accent-light)}
+.gl-wrap{position:relative}
+.gl{background:none;border:0;padding:0 2px;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted var(--accent);text-underline-offset:4px;border-radius:3px}
+.gl:hover,.gl[aria-expanded="true"]{background:var(--bg-accent-soft)}
+.gl-tip{position:absolute;left:0;top:100%;z-index:20;margin-top:6px;width:340px;max-width:80vw;background:var(--bg-tooltip);border:1px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 12px 32px rgba(0,0,0,.5);font-size:var(--fs-small);font-weight:400;font-style:normal;text-align:left;line-height:1.5}
+.gl-tip-label{color:var(--accent-light)}
+.gl-tip-text{color:var(--text)}
+.gl-tip-meta{color:var(--text-muted);font-size:12px}
+.gl-tip .sources{border-top:0;padding-top:0}
+.gaps{margin:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.gap-item{padding:10px 14px}
+.gap-item dt{font-weight:600;color:var(--text)}
+.gap-item dd{margin:4px 0 0}
+.glossar{max-width:900px}

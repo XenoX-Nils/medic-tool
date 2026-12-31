@@ -1,12 +1,15 @@
 import { useEffect, useRef } from 'react'
-import { NavLink, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router'
+import { NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { useContent, useSettings } from './settings'
 import { bundleVersion, formatHotkey } from './scriptMeta'
 import { ScriptTag } from '../components/ScriptTag'
 import { FirstRun } from '../features/first-run/FirstRun'
 import { HomePage } from '../features/home/HomePage'
 import { SettingsPage } from '../features/settings/SettingsPage'
-import { LookupPage, TestPage, TrainingPage } from '../features/placeholders/Placeholders'
+import { ReferenceEntry, ReferenceIndex, ReferencePage } from '../features/reference/ReferencePage'
+import { MedicationPage } from '../features/reference/MedicationPage'
+import { GlossaryPage } from '../features/reference/GlossaryPage'
+import { TestPage, TrainingPage } from '../features/placeholders/Placeholders'
 
 const Icon = ({ d }: { d: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -24,6 +27,7 @@ function Shell() {
   const bundle = useContent()
   const script = settings.script!
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const prev = useRef(script)
   // Script-Wechsel: laufende Zustände verwerfen (Outlet wird per key neu gemountet) und zur Startseite.
   useEffect(() => {
@@ -38,7 +42,7 @@ function Shell() {
           MEDIC TOOL
         </div>
         {NAV.map(n => (
-          <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `nav${isActive ? ' on' : ''}`}>
+          <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `nav${isActive || (n.to === '/nachschlagen' && /^[/](medikamente|glossar)/.test(pathname)) ? ' on' : ''}`}>
             <Icon d={n.d} />{n.label}
           </NavLink>
         ))}
@@ -73,7 +77,12 @@ export function AppRoutes() {
       <Route element={<Shell />}>
         <Route index element={<HomePage />} />
         <Route path="training" element={<TrainingPage />} />
-        <Route path="nachschlagen" element={<LookupPage />} />
+        <Route path="nachschlagen" element={<ReferencePage />}>
+          <Route index element={<ReferenceIndex />} />
+          <Route path=":id" element={<ReferenceEntry />} />
+        </Route>
+        <Route path="medikamente/:id?" element={<MedicationPage />} />
+        <Route path="glossar" element={<GlossaryPage />} />
         <Route path="test" element={<TestPage />} />
         <Route path="einstellungen" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

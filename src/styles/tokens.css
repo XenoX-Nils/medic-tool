@@ -27,6 +27,9 @@
   /* Akzent */
   --accent: #22d3ee;
   --accent-light: #67e8f9;
+  --bg-tooltip: #0a1621;
+  --bg-body-part: #13202c;
+  --crit-fill: rgba(248, 113, 113, 0.22);
   --on-accent: #04202a;
 
   /* Vitalstatus */

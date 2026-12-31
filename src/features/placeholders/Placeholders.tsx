@@ -6,7 +6,6 @@ function Placeholder({ title }: { title: string }) {
   return <div className="page"><h1>{title}</h1><p className="muted">Folgt in einer späteren Version.</p></div>
 }
 export const TrainingPage = () => <Placeholder title="Training" />
-export const LookupPage = () => <Placeholder title="Nachschlagen" />
 
 /** Platzhalter bis der echte Test kommt: hält den Lauf im Komponenten-State. */
 export function TestPage() {
