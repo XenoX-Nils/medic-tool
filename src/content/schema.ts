@@ -10,7 +10,7 @@ export const SourceSchema = z.object({
   id: z.string().min(1),
   typ: z.enum(['doku', 'forum', 'shop', 'video', 'guide']),
   titel: z.string(),
-  url: z.string(),
+  url: z.string().refine((u) => /^https?:\/\/\S+$/.test(u) && URL.canParse(u), 'url muss eine gültige http(s)-URL sein'),
 })
 export type Source = z.infer<typeof SourceSchema>
 
@@ -24,7 +24,7 @@ export const EntrySchema = z.object({
   id: z.string().min(1),
   script: ScriptIdSchema,
   category: CategorySchema,
-  titel: z.string(),
+  titel: z.string().min(1),
   kurz: z.string(),
   text: z.string(),
   bodyParts: z.array(BodyPartSchema).optional(),
@@ -41,13 +41,13 @@ export const EntrySchema = z.object({
     .optional(),
   sources: z.array(z.string()),
   status: StatusSchema,
-  scriptVersion: z.string(),
+  scriptVersion: z.string().min(1),
 })
 export type Entry = z.infer<typeof EntrySchema>
 
 export const GlossaryTermSchema = z.object({
   id: z.string().min(1),
-  begriff: z.string(),
+  begriff: z.string().min(1),
   aliase: z.array(z.string()),
   script: z.union([ScriptIdSchema, z.literal('allgemein')]),
   erklaerung: z.string(),
@@ -60,7 +60,7 @@ export const QuestionSchema = z.object({
   id: z.string().min(1),
   script: ScriptIdSchema,
   thema: CategorySchema,
-  frage: z.string(),
+  frage: z.string().min(1),
   optionen: z.array(z.object({ id: z.string(), text: z.string() })),
   richtig: z.array(z.string()),
   erklaerung: z.string(),
@@ -114,7 +114,7 @@ export type Step = z.infer<typeof StepSchema>
 export const ScenarioSchema = z.object({
   id: z.string().min(1),
   script: ScriptIdSchema,
-  titel: z.string(),
+  titel: z.string().min(1),
   lage: z.string(),
   startVitals: VitalsSchema,
   schritte: z.array(StepSchema),

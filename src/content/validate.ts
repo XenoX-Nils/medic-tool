@@ -36,12 +36,15 @@ export function validateBundle(b: ContentBundle, opts: ValidateOptions = {}): st
       errors.push(`${label}: keine Quelle angegeben`)
       return
     }
-    for (const id of sources) {
+    const distinct = [...new Set(sources)]
+    if (distinct.length !== sources.length) errors.push(`${label}: doppelte Quelle in der Quellenliste`)
+    for (const id of distinct) {
       if (!sourceById.has(id)) errors.push(`${label}: unbekannte Quelle "${id}"`)
     }
     if (status === 'verifiziert') {
-      const resolved = sources.map((id) => sourceById.get(id)).filter((s): s is Source => !!s)
-      const ok = resolved.some((s) => s.typ === 'doku') || sources.length >= 2
+      const resolved = distinct.map((id) => sourceById.get(id)).filter((s): s is Source => !!s)
+      const distinctUrls = new Set(resolved.map((s) => s.url))
+      const ok = resolved.some((s) => s.typ === 'doku') || distinctUrls.size >= 2
       if (!ok) errors.push(`${label}: nicht als verifiziert belegbar (braucht eine doku-Quelle oder mindestens 2 Quellen)`)
     }
   }

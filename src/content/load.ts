@@ -8,16 +8,17 @@ function pick<T>(files: Record<string, unknown>, path: string): T[] {
   return (hit ? hit[1] : []) as T[]
 }
 
-/** Lädt das Inhaltsbundle eines Scripts (Glossar inkl. content/common/glossary.json). */
+/** Lädt das Inhaltsbundle eines Scripts (inkl. optionaler content/common/glossary.json und sources.json). */
 export function loadBundle(script: ScriptId): ContentBundle {
   const f = (name: string) => pick<never>(scriptFiles, `/${script}/${name}.json`)
+  const c = (name: string) => pick<never>(commonFiles, `/common/${name}.json`)
   return {
     script,
     entries: f('entries'),
-    glossary: [...f('glossary'), ...pick<never>(commonFiles, '/common/glossary.json')],
+    glossary: [...f('glossary'), ...c('glossary')],
     questions: f('questions'),
     scenarios: f('scenarios'),
-    sources: f('sources'),
+    sources: [...f('sources'), ...c('sources')],
     gaps: f('gaps'),
   }
 }

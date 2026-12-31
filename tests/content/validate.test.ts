@@ -16,6 +16,25 @@ describe('validateBundle', () => {
   it('verifiziert mit einer doku-Quelle ist ok', () =>
     expect(validateBundle(makeBundle({ sources: [src('s1', 'doku')] }))).toEqual([]))
 
+  it('dieselbe Quell-ID doppelt zählt nicht als zwei Quellen', () => {
+    const errs = validateBundle(makeBundle({ entry: { sources: ['s1', 's1'] }, sources: [src('s1', 'forum')] }))
+    has(errs, /nicht als verifiziert belegbar/)
+    has(errs, /doppelte Quelle/)
+  })
+
+  it('zwei Quellen mit gleicher URL zählen als eine', () => {
+    const b = makeBundle({ entry: { sources: ['s1', 's2'] }, sources: [src('s1', 'forum'), { ...src('s2', 'forum'), url: src('s1').url }] })
+    has(validateBundle(b), /nicht als verifiziert belegbar/)
+  })
+
+  it('leere Pflichtstrings und ungültige URL sind Schemafehler', () => {
+    has(validateBundle(makeBundle({ entry: { scriptVersion: '' } })), /Schemafehler/)
+    has(validateBundle(makeBundle({ entry: { titel: '' } })), /Schemafehler/)
+    has(validateBundle(makeBundle({ question: { frage: '' } })), /Schemafehler/)
+    has(validateBundle(makeBundle({ sources: [{ ...src('s1'), url: 'kein-link' }] })), /Schemafehler/)
+    has(validateBundle(makeBundle({ sources: [{ ...src('s1'), url: '' }] })), /Schemafehler/)
+  })
+
   it('verifiziert mit zwei forum-Quellen ist ok', () =>
     expect(validateBundle(makeBundle({
       entry: { sources: ['s1', 's2'] }, sources: [src('s1', 'forum'), src('s2', 'forum')],

@@ -4,52 +4,80 @@ import { fileURLToPath } from 'node:url'
 import { validateBundle } from '../src/content/validate'
 import type { ContentBundle, ScriptId } from '../src/content/schema'
 
-/** Node-Pendant zu loadBundle (import.meta.glob gibt es außerhalb von Vite nicht). */
-export function readBundleFromDisk(rootDir: string, script: ScriptId): ContentBundle {
-  const read = (file: string): unknown[] => {
-    const p = join(rootDir, file)
-    return existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as unknown[]) : []
+const REQUIRED = ['entries', 'questions', 'scenarios', 'sources', 'gaps'] as const
+
+function readJsonArray(root: string, rel: string, required: boolean, errors: string[]): unknown[] {
+  const p = join(root, rel)
+  if (!existsSync(p)) {
+    if (required) errors.push(`${rel} fehlt`)
+    return []
   }
-  const f = (name: string) => read(`content/${script}/${name}.json`)
-  return {
-    script,
-    entries: f('entries'),
-    glossary: [...f('glossary'), ...read('content/common/glossary.json')],
-    questions: f('questions'),
-    scenarios: f('scenarios'),
-    sources: f('sources'),
-    gaps: f('gaps'),
-  } as ContentBundle
+  try {
+    const data: unknown = JSON.parse(readFileSync(p, 'utf8'))
+    if (!Array.isArray(data)) {
+      errors.push(`${rel}: muss ein JSON-Array sein`)
+      return []
+    }
+    return data
+  } catch (e) {
+    errors.push(`${rel}: ungültiges JSON (${e instanceof Error ? e.message : String(e)})`)
+    return []
+  }
 }
 
-function main(argv: string[]): number {
+/** Node-Pendant zu loadBundle (import.meta.glob gibt es außerhalb von Vite nicht). */
+export function readBundleFromDisk(rootDir: string, script: ScriptId): { bundle: ContentBundle; errors: string[] } {
+  const errors: string[] = []
+  if (!existsSync(join(rootDir, 'content', script))) {
+    return { bundle: { script, entries: [], glossary: [], questions: [], scenarios: [], sources: [], gaps: [] }, errors: [`content/${script}/ fehlt`] }
+  }
+  const f = (name: string) => readJsonArray(rootDir, `content/${script}/${name}.json`, (REQUIRED as readonly string[]).includes(name), errors)
+  const c = (name: string) => readJsonArray(rootDir, `content/common/${name}.json`, false, errors)
+  const bundle = {
+    script,
+    entries: f('entries'),
+    glossary: [...f('glossary'), ...c('glossary')],
+    questions: f('questions'),
+    scenarios: f('scenarios'),
+    sources: [...f('sources'), ...c('sources')],
+    gaps: f('gaps'),
+  } as ContentBundle
+  return { bundle, errors }
+}
+
+export interface CheckResult { code: number; out: string[]; err: string[] }
+
+export function runCheck(argv: string[], root: string): CheckResult {
+  const res: CheckResult = { code: 0, out: [], err: [] }
   const release = argv.includes('--release')
   const i = argv.indexOf('--script')
   const explicit = i >= 0 ? argv[i + 1] : undefined
-  if (explicit !== undefined && explicit !== 'are' && explicit !== 'sky') {
-    console.error(`Ungültiges Script "${explicit}" (erlaubt: are, sky)`)
-    return 1
+  if (i >= 0 && explicit !== 'are' && explicit !== 'sky') {
+    res.err.push(`Ungültiges Script "${explicit ?? ''}" (erlaubt: are, sky)`)
+    res.code = 1
+    return res
   }
-  const root = resolve(process.cwd())
   const scripts: ScriptId[] = explicit ? [explicit] : ['are', 'sky']
-  let failed = false
   for (const s of scripts) {
     if (!explicit && !existsSync(join(root, 'content', s))) {
-      console.log(`[${s}] content/${s}/ fehlt noch – übersprungen`)
+      res.out.push(`[${s}] content/${s}/ fehlt noch – übersprungen`)
       continue
     }
-    const errors = validateBundle(readBundleFromDisk(root, s), { release })
-    if (errors.length === 0) console.log(`[${s}] OK`)
+    const { bundle, errors: readErrors } = readBundleFromDisk(root, s)
+    const errors = readErrors.length > 0 ? readErrors : validateBundle(bundle, { release })
+    if (errors.length === 0) res.out.push(`[${s}] OK`)
     else {
-      failed = true
-      console.error(`[${s}] ${errors.length} Fehler:`)
-      errors.forEach((e) => console.error(`  - ${e}`))
+      res.code = 1
+      res.err.push(`[${s}] ${errors.length} Fehler:`, ...errors.map((e) => `  - ${e}`))
     }
   }
-  return failed ? 1 : 0
+  return res
 }
 
 // Nur ausführen, wenn direkt gestartet
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exit(main(process.argv.slice(2)))
+  const r = runCheck(process.argv.slice(2), resolve(process.cwd()))
+  r.out.forEach((l) => console.log(l))
+  r.err.forEach((l) => console.error(l))
+  process.exit(r.code)
 }
