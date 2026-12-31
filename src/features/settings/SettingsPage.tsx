@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ScriptIdSchema } from '../../content/schema'
-import { SCRIPT_META } from '../../app/scriptMeta'
+import { SCRIPT_META, formatHotkey } from '../../app/scriptMeta'
 import { useSettings } from '../../app/settings'
 import { resetProgress } from '../../engine/progress'
+import { useDesktop } from '../../desktop/context'
+import { captureAccelerator, changeHotkey } from '../../desktop/shortcut'
+import { useCompact } from '../../desktop/useCompact'
 
 const cap = (t: string) => t[0] + t.slice(1).toLowerCase()
 
@@ -10,9 +13,30 @@ export function SettingsPage() {
   const { settings, setScript, update, store } = useSettings()
   const script = settings.script!
   const name = cap(SCRIPT_META[script].tag)
-  const [hotkey, setHotkey] = useState(settings.hotkey)
+  const desktop = useDesktop()
+  const setCompact = useCompact()
+  const [recording, setRecording] = useState(false)
+  const [hkError, setHkError] = useState<'belegt' | 'ungueltig' | null>(null)
   const [confirm, setConfirm] = useState(false)
   const other = ScriptIdSchema.options.find(s => s !== script)!
+
+  // Aufnahme: nächste Kombination mit Modifikator + Taste; Escape bricht ab. Gespeichert wird nur bei erfolgreichem Registrieren.
+  useEffect(() => {
+    if (!recording) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); setRecording(false); return }
+      const accel = captureAccelerator(e)
+      e.preventDefault()
+      if (accel === null) return
+      setRecording(false)
+      void changeHotkey(desktop.shortcut, settings.hotkey, accel, desktop.toggle).then(r => {
+        if (r.ok) { setHkError(null); update({ hotkey: accel }) } else setHkError(r.grund)
+      })
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [recording, desktop, settings.hotkey, update])
+  const shown = formatHotkey(settings.hotkey)
 
   return (
     <div className="page">
@@ -33,8 +57,25 @@ export function SettingsPage() {
         <section className="panel stack" aria-labelledby="h-hk">
           <span className="label" id="h-hk">Globaler Hotkey</span>
           <label htmlFor="hk" className="small">Globaler Hotkey: öffnet oder versteckt das Fenster, auch während FiveM läuft.</label>
-          <input id="hk" className="mono input" value={hotkey}
-            onChange={e => { setHotkey(e.target.value); if (e.target.value.trim()) update({ hotkey: e.target.value }) }} />
+          <div className="row-gap hk-row">
+            <input id="hk" className="mono input" readOnly value={recording ? 'Drücke die Tastenkombination …' : shown}
+              aria-invalid={hkError ? true : undefined} aria-describedby={hkError ? 'hkerr' : undefined} />
+            <button type="button" className="btn" onClick={() => { setHkError(null); setRecording(r => !r) }}>{recording ? 'Abbrechen' : 'Aufnehmen'}</button>
+          </div>
+          {recording && <p className="small muted" role="status">Drücke Strg, Alt oder Umschalt zusammen mit einer Taste. Escape bricht ab.</p>}
+          {hkError && (
+            <div id="hkerr" role="alert" className="hk-err">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 17h.01" /></svg>
+              <span>
+                <b>Tastenkombination nicht verfügbar.</b>{' '}
+                {hkError === 'belegt'
+                  ? 'Diese Tastenkombination ist schon von einem anderen Programm belegt. '
+                  : 'Sie braucht mindestens eine Modifikatortaste (Strg, Alt oder Umschalt) und eine weitere Taste. '}
+                Der bisherige Hotkey {shown} bleibt aktiv.{' '}
+                Läuft FiveM im exklusiven Vollbild, kann der Hotkey nicht wirken. Nutze den Fenster- oder randlosen Vollbildmodus.
+              </span>
+            </div>
+          )}
         </section>
 
         <section className="panel" aria-labelledby="h-win">
@@ -43,6 +84,10 @@ export function SettingsPage() {
             <span id="aot-l">Immer im Vordergrund</span>
             <button className={`sw${settings.alwaysOnTop ? ' on' : ''}`} role="switch" aria-checked={settings.alwaysOnTop}
               aria-label="Immer im Vordergrund" onClick={() => update({ alwaysOnTop: !settings.alwaysOnTop })}><span /></button>
+          </div>
+          <div className="row">
+            <div className="stack-sm"><span>Kompaktmodus</span><span className="small muted">Schmales Fenster 420 × 640 neben dem Spiel</span></div>
+            <button className="sw" role="switch" aria-checked={false} aria-label="Kompaktmodus" onClick={() => setCompact(true)}><span /></button>
           </div>
         </section>
 

@@ -9,7 +9,7 @@ export const CATEGORY_LABEL: Record<Entry['category'], string> = {
 }
 export const GAP_TEXT = 'noch nicht abgedeckt'
 
-const MED_FIELDS = [
+export const MED_FIELDS = [
   ['wirkung', 'Wirkung', true],
   ['vitalEffekte', 'Vitalwirkung', false],
   ['einsatz', 'Einsatz', false],
@@ -18,7 +18,7 @@ const MED_FIELDS = [
   ['anwendung', 'Anwendung', false],
 ] as const
 
-function MedField({ label, value, wide, mono }: { label: string; value: string; wide?: boolean; mono?: boolean }) {
+export function MedField({ label, value, wide, mono }: { label: string; value: string; wide?: boolean; mono?: boolean }) {
   const gap = value.trim().toLowerCase() === GAP_TEXT
   return (
     <div className={`fld${gap ? ' gapf' : ''}${wide ? ' wide' : ''}`}>

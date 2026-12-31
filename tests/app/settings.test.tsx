@@ -114,16 +114,13 @@ describe('App-Rahmen', () => {
     expect(Object.keys((await loadProgress(store, 'are')).szenarien)).toEqual(['b'])
   })
 
-  it('Hotkey und „Immer im Vordergrund“ werden gespeichert', async () => {
+  it('„Immer im Vordergrund“ wird gespeichert; der Hotkey bleibt unverändert', async () => {
     const user = userEvent.setup()
     const { store, utils } = setup({ script: 'sky', path: '/einstellungen' })
     await utils
-    const input = await screen.findByRole('textbox', { name: /Globaler Hotkey/ })
-    await user.clear(input)
-    await user.type(input, 'Alt+F2')
-    await user.click(screen.getByRole('switch', { name: 'Immer im Vordergrund' }))
+    await user.click(await screen.findByRole('switch', { name: 'Immer im Vordergrund' }))
     const s = await loadSettings(store)
-    expect(s.hotkey).toBe('Alt+F2')
+    expect(s.hotkey).toBe('CommandOrControl+Shift+M')
     expect(s.alwaysOnTop).toBe(true)
   })
 })

@@ -12,6 +12,8 @@ import { MedicationPage } from '../features/reference/MedicationPage'
 import { GlossaryPage } from '../features/reference/GlossaryPage'
 import { TrainingList, TrainingScenario } from '../features/training/TrainingPage'
 import { QuizPage } from '../features/quiz/QuizPage'
+import { CompactView } from '../features/compact/CompactView'
+import { useCompact } from '../desktop/useCompact'
 
 const Icon = ({ d }: { d: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
@@ -30,6 +32,7 @@ function Shell() {
   const script = settings.script!
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const setCompact = useCompact()
   const prev = useRef(script)
   // Script-Wechsel: laufende Zustände verwerfen (Outlet wird per key neu gemountet) und zur Startseite.
   useEffect(() => {
@@ -63,6 +66,9 @@ function Shell() {
               onClick={() => update({ alwaysOnTop: !settings.alwaysOnTop })}>
               <Icon d="M9 4h6l-1 6 4 4H6l4-4zM12 14v7" />
             </button>
+            <button className="ibtn" aria-label="Kompaktmodus" onClick={() => setCompact(true)}>
+              <Icon d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+            </button>
           </div>
         </header>
         <div className="content"><Outlet key={script} /></div>
@@ -76,6 +82,7 @@ export function AppRoutes() {
   if (!settings.script) return <FirstRun />
   return (
     <Routes>
+      <Route path="kompakt" element={<CompactView />} />
       <Route element={<Shell />}>
         <Route index element={<HomePage />} />
         <Route path="training">

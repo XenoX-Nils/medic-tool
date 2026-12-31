@@ -62,3 +62,8 @@ p{margin:0;line-height:1.55;color:var(--text-body)}
 .card-name{font-size:var(--fs-h2);font-weight:600}
 .link-btn{min-height:var(--touch);background:none;border:0;padding:0;color:var(--accent);font:inherit;text-align:left;cursor:pointer;text-decoration:underline}
 .link-btn:hover{color:var(--accent-light)}
+.hk-row{flex-wrap:nowrap}
+.hk-row .input{flex:1}
+.hk-err{display:flex;gap:8px;align-items:flex-start;color:var(--crit-light);font-size:var(--fs-small);line-height:1.5}
+.hk-err svg{flex:none;margin-top:2px}
+.input[aria-invalid="true"]{border-color:var(--crit);background:var(--crit-bg)}
