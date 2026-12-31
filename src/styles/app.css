@@ -60,3 +60,5 @@ p{margin:0;line-height:1.55;color:var(--text-body)}
 .card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 32px rgba(34,211,238,.12)}
 .card-top{display:flex;justify-content:space-between;align-items:center;width:100%}
 .card-name{font-size:var(--fs-h2);font-weight:600}
+.link-btn{min-height:var(--touch);background:none;border:0;padding:0;color:var(--accent);font:inherit;text-align:left;cursor:pointer;text-decoration:underline}
+.link-btn:hover{color:var(--accent-light)}

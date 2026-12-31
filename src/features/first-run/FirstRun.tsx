@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ScriptIdSchema, type ScriptId } from '../../content/schema'
-import { SCRIPT_META } from '../../app/scriptMeta'
+import { loadBundle } from '../../content/load'
+import { SCRIPT_META, bundleVersion } from '../../app/scriptMeta'
 import { ScriptTag } from '../../components/ScriptTag'
 import { useSettings } from '../../app/settings'
 
@@ -17,7 +18,7 @@ export function FirstRun() {
       <div className="cards">
         {ScriptIdSchema.options.map(id => (
           <button key={id} className={`card${sel === id ? ' on' : ''}`} aria-pressed={sel === id} onClick={() => setSel(id)}>
-            <div className="card-top"><ScriptTag script={id} large /><span className="mono muted">{SCRIPT_META[id].version}</span></div>
+            <div className="card-top"><ScriptTag script={id} large /><span className="mono muted">{bundleVersion(loadBundle(id))}</span></div>
             <span className="card-name">{SCRIPT_META[id].name}</span>
             <p>{SCRIPT_META[id].text}</p>
           </button>

@@ -59,18 +59,36 @@ describe('App-Rahmen', () => {
 
   it('Script-Wechsel in den Einstellungen während eines Tests verwirft den Lauf und navigiert zur Startseite', async () => {
     const user = userEvent.setup()
+    const { store, utils } = setup({ script: 'are', path: '/einstellungen' })
+    await utils
+    const group = await screen.findByRole('group', { name: 'Script' })
+    await user.click(within(group).getByRole('button', { name: 'SKY' }))
+    expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
+    expect((await loadSettings(store)).script).toBe('sky')
+  })
+
+  it('Script-Wechsel über die Seitenleiste bei laufendem Test: Lauf weg, Startseite des neuen Scripts, Ergebnis landet beim neuen Script', async () => {
+    const user = userEvent.setup()
     const { store, utils } = setup({ script: 'are', path: '/test' })
     await utils
     await user.click(await screen.findByRole('button', { name: 'Test starten' }))
     expect(screen.getByText('Test läuft')).toBeInTheDocument()
-    await user.click(screen.getByRole('link', { name: 'Einstellungen' }))
-    const group = screen.getByRole('group', { name: 'Script' })
-    await user.click(within(group).getByRole('button', { name: 'SKY' }))
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
+    await user.click(within(nav).getByRole('button', { name: 'Script wechseln' }))
     expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
-    expect((await loadSettings(store)).script).toBe('sky')
-    await user.click(screen.getByRole('link', { name: 'Test' }))
     expect(screen.queryByText('Test läuft')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Test starten' })).toBeInTheDocument()
+    expect(screen.getByText(/Sky-Systems Ambulance Job/)).toBeInTheDocument()
+    expect(screen.queryByText(/Advanced Roleplay/)).not.toBeInTheDocument()
+    expect(within(nav).getByText('SKY')).toBeInTheDocument()
+    expect(within(nav).getByText('v2.56.0')).toBeInTheDocument()
+    expect((await loadSettings(store)).script).toBe('sky')
+
+    await user.click(within(nav).getByRole('link', { name: 'Test' }))
+    await user.click(screen.getByRole('button', { name: 'Test starten' }))
+    await user.click(screen.getByRole('button', { name: 'Test beenden' }))
+    await screen.findByRole('button', { name: 'Test starten' })
+    expect((await loadProgress(store, 'sky')).tests).toHaveLength(1)
+    expect((await loadProgress(store, 'are')).tests).toHaveLength(0)
   })
 
   it('Fortschritt zurücksetzen verlangt Bestätigung und betrifft nur das aktive Script', async () => {

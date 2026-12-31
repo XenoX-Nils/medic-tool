@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { NavLink, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router'
-import { useSettings } from './settings'
-import { SCRIPT_META, formatHotkey } from './scriptMeta'
+import { useContent, useSettings } from './settings'
+import { bundleVersion, formatHotkey } from './scriptMeta'
 import { ScriptTag } from '../components/ScriptTag'
 import { FirstRun } from '../features/first-run/FirstRun'
 import { HomePage } from '../features/home/HomePage'
@@ -20,7 +20,8 @@ const NAV = [
 ]
 
 function Shell() {
-  const { settings, update } = useSettings()
+  const { settings, update, setScript } = useSettings()
+  const bundle = useContent()
   const script = settings.script!
   const navigate = useNavigate()
   const prev = useRef(script)
@@ -43,8 +44,8 @@ function Shell() {
         ))}
         <div style={{ flex: 1 }} />
         <div className="scriptbox">
-          <div className="row-between"><ScriptTag script={script} /><span className="mono muted tiny">{SCRIPT_META[script].version}</span></div>
-          <NavLink to="/einstellungen" className="link small">Script wechseln</NavLink>
+          <div className="row-between"><ScriptTag script={script} /><span className="mono muted tiny">{bundleVersion(bundle)}</span></div>
+          <button className="link-btn small" onClick={() => setScript(script === 'are' ? 'sky' : 'are')}>Script wechseln</button>
         </div>
         <div className="mono muted tiny hk">{formatHotkey(settings.hotkey)}</div>
       </nav>
