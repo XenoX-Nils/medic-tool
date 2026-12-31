@@ -1,0 +1,82 @@
+import { useEffect, useRef } from 'react'
+import { NavLink, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router'
+import { useSettings } from './settings'
+import { SCRIPT_META, formatHotkey } from './scriptMeta'
+import { ScriptTag } from '../components/ScriptTag'
+import { FirstRun } from '../features/first-run/FirstRun'
+import { HomePage } from '../features/home/HomePage'
+import { SettingsPage } from '../features/settings/SettingsPage'
+import { LookupPage, TestPage, TrainingPage } from '../features/placeholders/Placeholders'
+
+const Icon = ({ d }: { d: string }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+)
+const NAV = [
+  { to: '/', label: 'Übersicht', end: true, d: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z' },
+  { to: '/training', label: 'Training', d: 'M2 12h4l3-8 4 16 3-8h6' },
+  { to: '/nachschlagen', label: 'Nachschlagen', d: 'M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z' },
+  { to: '/test', label: 'Test', d: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 12l3 3 5-6' },
+  { to: '/einstellungen', label: 'Einstellungen', d: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z' },
+]
+
+function Shell() {
+  const { settings, update } = useSettings()
+  const script = settings.script!
+  const navigate = useNavigate()
+  const prev = useRef(script)
+  // Script-Wechsel: laufende Zustände verwerfen (Outlet wird per key neu gemountet) und zur Startseite.
+  useEffect(() => {
+    if (prev.current !== script) { prev.current = script; navigate('/', { replace: true }) }
+  }, [script, navigate])
+
+  return (
+    <div className="app">
+      <nav className="side" aria-label="Hauptnavigation">
+        <div className="logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" stroke="var(--line-accent)" /><path d="M4 15h5l2-5 3 9 3-11 2 7h5" /></svg>
+          MEDIC TOOL
+        </div>
+        {NAV.map(n => (
+          <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `nav${isActive ? ' on' : ''}`}>
+            <Icon d={n.d} />{n.label}
+          </NavLink>
+        ))}
+        <div style={{ flex: 1 }} />
+        <div className="scriptbox">
+          <div className="row-between"><ScriptTag script={script} /><span className="mono muted tiny">{SCRIPT_META[script].version}</span></div>
+          <NavLink to="/einstellungen" className="link small">Script wechseln</NavLink>
+        </div>
+        <div className="mono muted tiny hk">{formatHotkey(settings.hotkey)}</div>
+      </nav>
+      <main className="main">
+        <header className="top">
+          <span className="crumb">Medic Tool</span>
+          <div className="row-gap">
+            <button className={`ibtn${settings.alwaysOnTop ? ' on' : ''}`} aria-label="Immer im Vordergrund" aria-pressed={settings.alwaysOnTop}
+              onClick={() => update({ alwaysOnTop: !settings.alwaysOnTop })}>
+              <Icon d="M9 4h6l-1 6 4 4H6l4-4zM12 14v7" />
+            </button>
+          </div>
+        </header>
+        <div className="content"><Outlet key={script} /></div>
+      </main>
+    </div>
+  )
+}
+
+export function AppRoutes() {
+  const { settings } = useSettings()
+  if (!settings.script) return <FirstRun />
+  return (
+    <Routes>
+      <Route element={<Shell />}>
+        <Route index element={<HomePage />} />
+        <Route path="training" element={<TrainingPage />} />
+        <Route path="nachschlagen" element={<LookupPage />} />
+        <Route path="test" element={<TestPage />} />
+        <Route path="einstellungen" element={<SettingsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  )
+}

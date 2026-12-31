@@ -1,0 +1,104 @@
+import { describe, it, expect } from 'vitest'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { memoryStore } from '../../src/engine/storage'
+import { loadSettings, loadProgress, recordScenario } from '../../src/engine/progress'
+import { SettingsProvider } from '../../src/app/settings'
+import { AppRoutes } from '../../src/app/routes'
+
+function setup(opts: { script?: 'are' | 'sky' | null; path?: string } = {}) {
+  const store = memoryStore()
+  const ready = opts.script ? store.set('settings', { script: opts.script, hotkey: 'CommandOrControl+Shift+M', alwaysOnTop: false }) : Promise.resolve()
+  const utils = ready.then(() => render(
+    <SettingsProvider store={store}>
+      <MemoryRouter initialEntries={[opts.path ?? '/']}><AppRoutes /></MemoryRouter>
+    </SettingsProvider>,
+  ))
+  return { store, utils }
+}
+
+describe('App-Rahmen', () => {
+  it('ohne gewähltes Script erscheint die Script-Wahl', async () => {
+    const { utils } = setup()
+    await utils
+    expect(await screen.findByRole('heading', { name: /Welches Medic-Script/ })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Hauptnavigation' })).not.toBeInTheDocument()
+  })
+
+  it('nach Wahl „Sky“ zeigt der Kopf den Tag SKY und nur Sky-Inhalte', async () => {
+    const user = userEvent.setup()
+    const { store, utils } = setup()
+    await utils
+    await user.click(await screen.findByRole('button', { name: /Sky-Systems/ }))
+    await user.click(screen.getByRole('button', { name: 'Mit Sky starten' }))
+    const nav = await screen.findByRole('navigation', { name: 'Hauptnavigation' })
+    expect(within(nav).getByText('SKY')).toBeInTheDocument()
+    expect(within(nav).queryByText('ARE')).not.toBeInTheDocument()
+    expect((await loadSettings(store)).script).toBe('sky')
+    expect(await screen.findByText(/Sky-Systems Ambulance Job/)).toBeInTheDocument()
+    expect(screen.queryByText(/Advanced Roleplay/)).not.toBeInTheDocument()
+  })
+
+  it('Home zeigt echte Zahlen aus Fortschritt und Bundle', async () => {
+    const { store, utils } = setup({ script: 'sky' })
+    await recordScenario(store, 'sky', 'sky-nonexistent', 0)
+    await utils
+    const card = (await screen.findByText('Szenarien')).closest('.panel') as HTMLElement
+    expect(within(card).getByText(/\/\s*\d+/)).toBeInTheDocument()
+    expect(screen.getByText('Noch kein Test')).toBeInTheDocument()
+  })
+
+  it('aktive Route trägt aria-current', async () => {
+    const { utils } = setup({ script: 'are', path: '/nachschlagen' })
+    await utils
+    const nav = await screen.findByRole('navigation', { name: 'Hauptnavigation' })
+    expect(within(nav).getByRole('link', { name: 'Nachschlagen' })).toHaveAttribute('aria-current', 'page')
+    expect(within(nav).getByRole('link', { name: 'Übersicht' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('Script-Wechsel in den Einstellungen während eines Tests verwirft den Lauf und navigiert zur Startseite', async () => {
+    const user = userEvent.setup()
+    const { store, utils } = setup({ script: 'are', path: '/test' })
+    await utils
+    await user.click(await screen.findByRole('button', { name: 'Test starten' }))
+    expect(screen.getByText('Test läuft')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: 'Einstellungen' }))
+    const group = screen.getByRole('group', { name: 'Script' })
+    await user.click(within(group).getByRole('button', { name: 'SKY' }))
+    expect(await screen.findByRole('heading', { name: 'Dein Lernstand' })).toBeInTheDocument()
+    expect((await loadSettings(store)).script).toBe('sky')
+    await user.click(screen.getByRole('link', { name: 'Test' }))
+    expect(screen.queryByText('Test läuft')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Test starten' })).toBeInTheDocument()
+  })
+
+  it('Fortschritt zurücksetzen verlangt Bestätigung und betrifft nur das aktive Script', async () => {
+    const user = userEvent.setup()
+    const { store, utils } = setup({ script: 'sky', path: '/einstellungen' })
+    await recordScenario(store, 'sky', 'a', 0)
+    await recordScenario(store, 'are', 'b', 0)
+    await utils
+    await user.click(await screen.findByRole('button', { name: 'Fortschritt für Sky zurücksetzen' }))
+    expect(Object.keys((await loadProgress(store, 'sky')).szenarien)).toEqual(['a'])
+    await user.click(screen.getByRole('button', { name: 'Abbrechen' }))
+    expect(Object.keys((await loadProgress(store, 'sky')).szenarien)).toEqual(['a'])
+    await user.click(screen.getByRole('button', { name: 'Fortschritt für Sky zurücksetzen' }))
+    await user.click(screen.getByRole('button', { name: 'Ja, zurücksetzen' }))
+    expect((await loadProgress(store, 'sky')).szenarien).toEqual({})
+    expect(Object.keys((await loadProgress(store, 'are')).szenarien)).toEqual(['b'])
+  })
+
+  it('Hotkey und „Immer im Vordergrund“ werden gespeichert', async () => {
+    const user = userEvent.setup()
+    const { store, utils } = setup({ script: 'sky', path: '/einstellungen' })
+    await utils
+    const input = await screen.findByRole('textbox', { name: /Globaler Hotkey/ })
+    await user.clear(input)
+    await user.type(input, 'Alt+F2')
+    await user.click(screen.getByRole('switch', { name: 'Immer im Vordergrund' }))
+    const s = await loadSettings(store)
+    expect(s.hotkey).toBe('Alt+F2')
+    expect(s.alwaysOnTop).toBe(true)
+  })
+})

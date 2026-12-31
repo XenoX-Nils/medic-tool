@@ -1,9 +1,12 @@
-function App() {
-  return (
-    <main className="app">
-      <h1>Medic Tool</h1>
-    </main>
-  );
-}
+import { HashRouter } from 'react-router'
+import type { KeyValueStore } from './engine/storage'
+import { SettingsProvider } from './app/settings'
+import { AppRoutes } from './app/routes'
 
-export default App;
+export default function App({ store }: { store: KeyValueStore }) {
+  return (
+    <SettingsProvider store={store}>
+      <HashRouter><AppRoutes /></HashRouter>
+    </SettingsProvider>
+  )
+}
