@@ -33,8 +33,8 @@
     "script": "sky",
     "category": "vitalwert",
     "titel": "Blutdruck (blood_pressure)",
-    "kurz": "Systolisch 0–260 mmHg, diastolisch 0–160 mmHg; fällt nur durch Blutverlust.",
-    "text": "Der Blutdruck (intern blood_pressure) wird als „systolisch / diastolisch mmHg“ angezeigt. Zulässig sind systolisch 0 bis 260 und diastolisch 0 bis 160. Entweder sind beide Werte 0 (Herzstillstand) oder der systolische Wert liegt über dem diastolischen. Laut FAQ sinkt der Blutdruck in Sky nur durch Blutverlust. Bei Herzstillstand werden Puls und Blutdruck auf 0 gesetzt. Nach Blutverlust bringt eine Blutinfusion den Blutdruck wieder hoch.",
+    "kurz": "Systolisch 0–260 mmHg, diastolisch 0–160 mmHg; durch Verletzungen sinkt er nur über Blutverlust.",
+    "text": "Der Blutdruck (intern blood_pressure) wird als „systolisch / diastolisch mmHg“ angezeigt. Zulässig sind systolisch 0 bis 260 und diastolisch 0 bis 160. Entweder sind beide Werte 0 (Herzstillstand) oder der systolische Wert liegt über dem diastolischen. Laut FAQ fällt der Blutdruck bei Verletzungen nur durch Blutverlust, also über eine blutende Wunde. Davon zu unterscheiden ist das Blutdruckmedikament (bp_medication), das laut Item-Beschreibung einen zu hohen Blutdruck senken soll. Bei Herzstillstand werden Puls und Blutdruck auf 0 gesetzt. Nach Blutverlust bringt eine Blutinfusion den Blutdruck wieder hoch.",
     "sources": [
       "sky-pvd",
       "sky-faq",
@@ -120,7 +120,7 @@
     "category": "verletzung",
     "titel": "Starke Blutung",
     "kurz": "Blutung in mehreren Stärken: kostet über die Zeit Blut und senkt den Blutdruck.",
-    "text": "Blutungen gibt es in mehreren Intensitäten. Sie führen zu Blutverlust über die Zeit und können den Patienten bewusstlos machen. Blutverlust senkt den Blutdruck; laut FAQ ist er sogar der einzige Weg, wie der Blutdruck fällt. Dokumentiert sind zwei passende Behandlungen: Ein Verband stoppt die Blutung einer offenen Wunde, und eine Blutinfusion stellt den Blutdruck nach Blutverlust wieder her. Die Blutung lässt sich per /jobconfig an- und ausschalten.",
+    "text": "Blutungen gibt es in mehreren Intensitäten. Sie führen zu Blutverlust über die Zeit und können den Patienten bewusstlos machen. Blutverlust senkt den Blutdruck; laut FAQ ist er bei Verletzungen der einzige Weg, wie der Blutdruck fällt. Dokumentiert sind zwei passende Behandlungen: Ein Verband stoppt die Blutung einer offenen Wunde, und eine Blutinfusion stellt den Blutdruck nach Blutverlust wieder her. Die Blutung lässt sich per /jobconfig an- und ausschalten.",
     "sources": [
       "sky-shop",
       "sky-faq",
@@ -470,7 +470,7 @@
     "category": "behandlung",
     "titel": "Öffentliche Ersthilfe",
     "kurz": "Auch Nicht-Medics können den Bleedout-Timer einmal pro Patient verlängern.",
-    "text": "Normale Spieler können einem Verletzten Erste Hilfe leisten. Das verlängert den Bleedout-Timer (Standard: 5 Minuten) und ist einmal pro Patient möglich. Der Server kann dafür ein Erste-Hilfe-Lizenz-Item verlangen.",
+    "text": "Normale Spieler können einem Verletzten Erste Hilfe leisten. Das verlängert den Bleedout-Timer um standardmäßig 5 Minuten und ist einmal pro Patient möglich. Der Server kann dafür ein Erste-Hilfe-Lizenz-Item verlangen.",
     "sources": [
       "sky-shop",
       "sky-cfx"
@@ -527,8 +527,8 @@
     "script": "sky",
     "category": "behandlung",
     "titel": "NPC-Arzt und KI-Sanitäter",
-    "kurz": "Springen ein, wenn keine Medics im Dienst sind.",
-    "text": "Sind keine Spieler-Medics verfügbar, können ein NPC-Arzt und KI-Sanitäter die Versorgung übernehmen.",
+    "kurz": "NPC-Arzt im Krankenhaus bei zu wenigen Medics; KI-Sanitäter gegen Gebühr vom Deathscreen.",
+    "text": "Spieler können sich in der Notaufnahme melden und werden dort von einem NPC-Arzt behandelt oder wiederbelebt, sobald die Zahl aktiver Medics unter einer vom Server eingestellten Schwelle liegt. Außerdem kann ein Spieler vom Deathscreen aus gegen eine Gebühr einen KI-Sanitäter rufen: Er kommt im Rettungswagen, belebt den Spieler wieder und fährt danach weg.",
     "sources": [
       "sky-shop"
     ],
@@ -1047,7 +1047,7 @@
     "category": "befehl",
     "titel": "/jobconfig und /jobconfigimport",
     "kurz": "Admin-Konfigurator (Bereich „Ambulance Jobs“) und Import der Standardkonfiguration.",
-    "text": "/jobconfig öffnet den Konfigurator; dort den Bereich „Ambulance Jobs“ wählen. Hier lassen sich unter anderem Blutung, Schmerz, Frakturen, K.o., Todes-Timeout und der bewusste Blutdruck an- und ausschalten. /jobconfigimport sky_ambulancejob importiert die Konfiguration. Beide Befehle sind Admin-Befehle.",
+    "text": "/jobconfig öffnet den gemeinsamen Job-Konfigurator; dort den Bereich „Ambulance Jobs“ wählen. Hier lassen sich unter anderem Blutung, Schmerz, Frakturen, K.o., Todes-Timeout und der bewusste Blutdruck an- und ausschalten. /jobconfigimport sky_ambulancejob übernimmt lokale Jobs, Fahrzeuge, Einstellungen, Features und Interaktionen in die laufende Runtime. Beide Befehle sind Admin-Befehle.",
     "sources": [
       "sky-cmd",
       "sky-cfg"
@@ -1060,8 +1060,8 @@
     "script": "sky",
     "category": "befehl",
     "titel": "/revive, /kill, /stopdeathtimeout",
-    "kurz": "Admin-Befehle für Wiederbelebung, Töten und das Anhalten des Todes-Timeouts.",
-    "text": "/revive [id] belebt einen Spieler wieder, /kill [id] tötet ihn, /stopdeathtimeout [id] hält den Todes-Timeout an. Das sind Admin-Werkzeuge, keine Medic-Behandlung im Rollenspiel. Berechtigt sind standardmäßig die Gruppen god, superadmin und admin (Config.CommandPermissions).",
+    "kurz": "Admin-Befehle: wiederbeleben, töten, Todes-Timeout entfernen.",
+    "text": "/revive [id] belebt den Spieler mit dieser ID wieder; ohne ID belebt man sich selbst. /kill [id] tötet einen anderen Spieler (dafür braucht es die Berechtigung) oder ohne ID sich selbst. /stopdeathtimeout [id] entfernt den Todes-Timeout eines Spielers. Das sind Admin-Werkzeuge, keine Medic-Behandlung im Rollenspiel. Die Berechtigungen stehen in config/config.lua unter Config.CommandPermissions; Standardgruppen sind god, superadmin und admin.",
     "sources": [
       "sky-cmd"
     ],
@@ -1073,8 +1073,8 @@
     "script": "sky",
     "category": "befehl",
     "titel": "/removemobilityaid, /removemedicalprop, /stretchereditor",
-    "kurz": "Admin-Befehle für Mobilitätshilfen, medizinische Props und Tragen.",
-    "text": "/removemobilityaid id entfernt eine Mobilitätshilfe (Krücke, Rollstuhl). /removemedicalprop id [typ|all] entfernt medizinische Props eines Spielers, wahlweise nach Typ oder alle. /stretchereditor [modell] ist der Admin-Befehl für die Trage, optional mit Modellangabe.",
+    "kurz": "Admin-Befehle für Krücke/Rollstuhl, medizinische Props und den Tragen-Editor.",
+    "text": "/removemobilityaid id nimmt einem Spieler Krücke oder Rollstuhl ab. /removemedicalprop id [typ|all] entfernt ein einzelnes medizinisches Wearable oder alle aktiven medizinischen Props eines Spielers. /stretchereditor [modell] öffnet den Tragen-Editor für ein unterstütztes Fahrzeugmodell. Alle drei sind Admin-Befehle.",
     "sources": [
       "sky-cmd"
     ],
@@ -1087,7 +1087,7 @@
     "category": "befehl",
     "titel": "/insurance, /refunds, /setboss und Legacy-Befehle",
     "kurz": "/insurance ist ein Spielerbefehl; der Rest ist Admin.",
-    "text": "/insurance ist der einzige dokumentierte Spielerbefehl. Admin-Befehle sind /refunds und /setboss [job] [grade]. Aus älteren Versionen stammen /hospitalcreator und /hospitalbeds (Legacy).",
+    "text": "/insurance öffnet das Krankenversicherungs-Menü und ist der einzige dokumentierte Spielerbefehl. Admin-Befehle sind /refunds (Menü zur Verwaltung von Rückerstattungen) und /setboss [job] [grade] (gibt einem Job-Rang alle Chef-Rechte wie Chefmenü, Großhandel und Fahrzeughändler). Die Legacy-Befehle /hospitalcreator (Krankenhäuser platzieren) und /hospitalbeds (Betten einrichten) gibt es nur, wenn Config.UseJobConfigurator deaktiviert ist; standardmäßig läuft das über /jobconfig.",
     "sources": [
       "sky-cmd"
     ],

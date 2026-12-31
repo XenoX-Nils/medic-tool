@@ -78,7 +78,7 @@ Jede Aussage nennt ihre eigene Quelle.
 - **Gips entfernen**: Medic braucht `cast_saw` (nicht verbraucht), Minigame `bullet_extraction` (doku, [WEAR]).
 - **Öffentliche Ersthilfe**: verlängert den Bleedout-Timer (Standard 5 Min), einmal pro Patient (doku, [SHOP]); optional Erste-Hilfe-Lizenz-Item erforderlich (doku, [SHOP], Abschnitt "License-Gated Training"; ebenso forum, [CFX]).
 - **Patient während der Behandlung einfrieren oder beweglich lassen** (bis die Behandlungsdistanz überschritten wird): im Release-Thread der Version 2.40.0 zugeschrieben (forum, [CFX]). Der Changelog [CL] nennt für 2.40.0 nur Datum 19. Sept, keine Inhalte.
-- Krücken/Rollstuhl, vom Medic mit Dauer vergeben (doku, [SHOP]); Trage aus Fahrzeug-Kofferraum oder Inventar-Item (doku, [SHOP], forum, [CFX]); Leichensack und Morgue-Lieferung (doku, [SHOP]); NPC-Arzt und KI-Sanitäter bei fehlenden Medics (doku, [SHOP]); Bildgebung Röntgen/MRT/CT (doku, [SHOP]); Krankenhausbetten und Respawn im Bett (doku, [OV]).
+- Krücken/Rollstuhl, vom Medic mit Dauer vergeben (doku, [SHOP]); Trage aus Fahrzeug-Kofferraum oder Inventar-Item (doku, [SHOP], forum, [CFX]); Leichensack und Morgue-Lieferung (doku, [SHOP]); NPC-Arzt im Krankenhaus behandelt oder belebt Spieler, die sich in der Notaufnahme melden, sobald die Zahl aktiver Medics unter einer einstellbaren Schwelle liegt; KI-Sanitäter kann gegen Gebühr vom Deathscreen aus gerufen werden, kommt im Rettungswagen, belebt den Spieler wieder und fährt weg (doku, [SHOP], Abschnitte "Hospital NPC Doctors", "NPC Medic Callouts"); Bildgebung Röntgen/MRT/CT (doku, [SHOP]); Krankenhausbetten und Respawn im Bett (doku, [OV]).
 - Gips-Dauern (Minuten): 30, 60, 120, 240, 480, 1440, 4320, 10080, oder bis zur Entfernung (Standard) (doku, [WEAR]). Gips am Bein: Bewegung 0.75, kein Sprinten/Springen; Gips am Arm: keine Waffen/Nahkampf (doku, [WEAR]).
 
 ## 5. Medikamente
@@ -119,7 +119,23 @@ Weitere erwähnte Items: Erste-Hilfe-Lizenz (optional), Mitarbeiterausweis fürs
 ## 7. Befehle, Tasten, Menüpfade
 
 Befehle (Admin, sofern nicht anders; Berechtigungen in `Config.CommandPermissions`, Standardgruppen god/superadmin/admin) (doku, [CMD]):
-`/jobconfig` (Konfigurator, dann "Ambulance Jobs"), `/jobconfigimport sky_ambulancejob`, `/revive [id]`, `/stopdeathtimeout [id]`, `/removemobilityaid id`, `/removemedicalprop id [typ|all]`, `/kill [id]`, `/stretchereditor [modell]`, `/refunds`, `/insurance` (Spieler), `/setboss [job] [grade]`. Legacy: `/hospitalcreator`, `/hospitalbeds`. Diagnose-Befehl `sky_deathdebug` (Deathscreen-/Charakter-Diagnose), im Release-Thread der Version 2.42.0 zugeschrieben (forum, [CFX]); in Doku-Befehlsliste [CMD] und Shop-Seite nicht enthalten.
+
+Beschreibungen je Befehl, eigene Worte (doku, [CMD], erneut abgerufen 2026-12-31):
+- `/jobconfig`: öffnet den gemeinsamen Job-Konfigurator; danach "Ambulance Jobs" wählen (Admin).
+- `/jobconfigimport sky_ambulancejob`: übernimmt lokale Jobs, Fahrzeuge, Einstellungen, Features und Interaktionen in die laufende Runtime (Admin).
+- `/revive [id]`: belebt den Spieler mit der ID wieder, ohne ID sich selbst (Admin).
+- `/stopdeathtimeout [id]`: entfernt den Todes-Timeout eines Spielers (Admin).
+- `/removemobilityaid id`: nimmt einem Spieler Krücke oder Rollstuhl ab (Admin).
+- `/removemedicalprop id [typ|all]`: entfernt ein medizinisches Wearable oder alle aktiven medizinischen Props eines Spielers (Admin).
+- `/kill [id]`: tötet sich selbst oder, mit Berechtigung, einen anderen Spieler (Admin).
+- `/stretchereditor [modell]`: öffnet den Tragen-Editor für ein unterstütztes Fahrzeugmodell (Admin).
+- `/refunds`: öffnet das Menü zur Verwaltung von Rückerstattungen (Admin).
+- `/insurance`: öffnet das Krankenversicherungs-Menü (Spieler).
+- `/setboss [job] [grade]`: gibt einem Job-Rang alle Chef-Rechte (Chefmenü, Großhandel, Fahrzeughändler usw.) (Admin).
+- Legacy, nur wenn `Config.UseJobConfigurator` deaktiviert ist: `/hospitalcreator` (eigenständiger Editor zum Platzieren von Krankenhäusern), `/hospitalbeds` (Krankenhausbetten im eigenständigen Editor einrichten). Mit aktivem Job-Konfigurator (Standard) läuft das über `/jobconfig`.
+- Berechtigungen in `config/config.lua` unter `Config.CommandPermissions`.
+
+Diagnose-Befehl `sky_deathdebug` (Deathscreen-/Charakter-Diagnose), im Release-Thread der Version 2.42.0 zugeschrieben (forum, [CFX]); in Doku-Befehlsliste [CMD] und Shop-Seite nicht enthalten.
 
 Tasten: CPR-Kompression per Leertaste oder Mausklick (doku, [SHOP]). Weitere Tastenbelegungen nicht dokumentiert. Menüpfade: Behandlungsmenü nach Diagnose eines nahen Patienten (doku, [WEAR]); Medikament per Inventar (Selbstnutzung) oder Behandlungsmenü (Patient).
 

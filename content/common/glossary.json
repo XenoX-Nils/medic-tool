@@ -2,244 +2,419 @@
   {
     "id": "allg-spo2",
     "begriff": "SpO₂",
-    "aliase": ["SpO2", "Sauerstoffsättigung", "Sättigung", "Pulsoxymetrie"],
+    "aliase": [
+      "SpO2",
+      "Sauerstoffsättigung",
+      "Sättigung",
+      "Pulsoxymetrie"
+    ],
     "script": "allgemein",
     "erklaerung": "Anteil des roten Blutfarbstoffs, der mit Sauerstoff beladen ist, angegeben in Prozent. Gemessen wird er meist unblutig mit einem Clip am Finger (Pulsoxymeter). Ein niedriger Wert zeigt, dass der Körper zu wenig Sauerstoff bekommt.",
-    "sources": ["wp-pulsoxymetrie", "wp-sauerstoffsaettigung"],
+    "sources": [
+      "wp-pulsoxymetrie",
+      "wp-sauerstoffsaettigung"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-tourniquet",
     "begriff": "Tourniquet",
-    "aliase": ["Abbinder", "Abbindung"],
+    "aliase": [
+      "Abbinder",
+      "Abbindung"
+    ],
     "script": "allgemein",
     "erklaerung": "Band oder Manschette, die oberhalb einer stark blutenden Wunde an Arm oder Bein festgezogen wird, um den Blutfluss zur Wunde zu unterbrechen. Es ist eine Notlösung bei lebensbedrohlicher Blutung, bis eine endgültige Versorgung möglich ist.",
-    "sources": ["wp-tourniquet", "wp-blutung"],
+    "sources": [
+      "wp-tourniquet",
+      "wp-blutung"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-hlw",
     "begriff": "HLW",
-    "aliase": ["CPR", "Herz-Lungen-Wiederbelebung", "Reanimation", "Wiederbelebung"],
+    "aliase": [
+      "CPR",
+      "Herz-Lungen-Wiederbelebung",
+      "Reanimation"
+    ],
     "script": "allgemein",
     "erklaerung": "Notfallmaßnahme bei Herzstillstand: Brustkorbkompressionen halten einen Minimalkreislauf aufrecht, Beatmungen bringen Sauerstoff in die Lunge. Sie wird fortgeführt, bis der Kreislauf wieder einsetzt oder weitere Hilfe übernimmt.",
-    "sources": ["wp-hlw", "wp-herzstillstand"],
+    "sources": [
+      "wp-hlw",
+      "wp-herzstillstand"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-herzstillstand",
     "begriff": "Herzstillstand",
-    "aliase": ["Kreislaufstillstand", "Herz-Kreislauf-Stillstand"],
+    "aliase": [
+      "Kreislaufstillstand",
+      "Herz-Kreislauf-Stillstand"
+    ],
     "script": "allgemein",
     "erklaerung": "Das Herz pumpt kein Blut mehr, es ist kein Puls tastbar und der Blutdruck bricht zusammen. Ohne sofortige Wiederbelebung führt er innerhalb weniger Minuten zum Tod.",
-    "sources": ["wp-herzstillstand", "wp-hlw"],
+    "sources": [
+      "wp-herzstillstand",
+      "wp-hlw"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-asystolie",
     "begriff": "Asystolie",
-    "aliase": ["Nulllinie", "Flatline"],
+    "aliase": [
+      "Nulllinie",
+      "Flatline"
+    ],
     "script": "allgemein",
     "erklaerung": "Form des Herzstillstands, bei der das Herz keinerlei elektrische Aktivität mehr zeigt; auf dem Monitor erscheint eine flache Linie.",
-    "sources": ["wp-asystolie", "wp-herzstillstand"],
+    "sources": [
+      "wp-asystolie",
+      "wp-herzstillstand"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-schock",
     "begriff": "Schock",
-    "aliase": ["Kreislaufschock", "Volumenmangelschock", "hypovolämischer Schock"],
+    "aliase": [
+      "Kreislaufschock",
+      "Volumenmangelschock",
+      "hypovolämischer Schock"
+    ],
     "script": "allgemein",
     "erklaerung": "Lebensbedrohliches Kreislaufversagen, bei dem die Organe nicht mehr ausreichend durchblutet werden. Eine häufige Form ist der Volumenmangelschock nach großem Blutverlust: Der Blutdruck fällt, der Puls steigt zunächst an.",
-    "sources": ["wp-schock", "wp-hypovolaemischer-schock"],
+    "sources": [
+      "wp-schock",
+      "wp-hypovolaemischer-schock"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-bewusstseinsstufen",
     "begriff": "Bewusstseinsstufen",
-    "aliase": ["Bewusstseinslage", "Bewusstsein", "AVPU", "Bewusstlosigkeit", "GCS"],
+    "aliase": [
+      "Bewusstseinslage",
+      "Bewusstsein",
+      "AVPU",
+      "Bewusstlosigkeit",
+      "GCS"
+    ],
     "script": "allgemein",
     "erklaerung": "Abstufung, wie wach ein Patient ist: wach und orientiert, nur auf Ansprache reagierend, nur auf Schmerzreiz reagierend oder bewusstlos ohne Reaktion. Für eine genauere Einstufung gibt es Punkteskalen wie die Glasgow-Koma-Skala.",
-    "sources": ["wp-bewusstseinsstoerung", "wp-gcs"],
+    "sources": [
+      "wp-bewusstseinsstoerung",
+      "wp-gcs"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-puls",
     "begriff": "Puls",
-    "aliase": ["Herzfrequenz", "Herzschlag", "bpm", "Schläge pro Minute"],
+    "aliase": [
+      "Herzfrequenz",
+      "Herzschlag",
+      "bpm",
+      "Schläge pro Minute"
+    ],
     "script": "allgemein",
     "erklaerung": "Die Zahl der Herzschläge pro Minute (bpm), tastbar als Druckwelle in den Schlagadern. Ein zu schneller, zu langsamer oder fehlender Puls ist ein Warnzeichen.",
-    "sources": ["wp-puls", "wp-herzfrequenz"],
+    "sources": [
+      "wp-puls",
+      "wp-herzfrequenz"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-blutdruck",
     "begriff": "Blutdruck",
-    "aliase": ["RR", "systolisch", "diastolisch", "mmHg"],
+    "aliase": [
+      "RR",
+      "systolisch",
+      "diastolisch",
+      "mmHg"
+    ],
     "script": "allgemein",
     "erklaerung": "Druck des Blutes in den Schlagadern, angegeben als zwei Werte in mmHg: der obere (systolische) Wert während der Herzaktion und der untere (diastolische) Wert in der Erschlaffungsphase, zum Beispiel 120/80.",
-    "sources": ["wp-blutdruck", "wp-hypotonie"],
+    "sources": [
+      "wp-blutdruck",
+      "wp-hypotonie"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-hypotonie",
     "begriff": "Hypotonie",
-    "aliase": ["niedriger Blutdruck"],
+    "aliase": [
+      "niedriger Blutdruck"
+    ],
     "script": "allgemein",
     "erklaerung": "Zu niedriger Blutdruck. Ein starker Abfall, etwa nach großem Blutverlust, gefährdet die Durchblutung von Gehirn und Organen.",
-    "sources": ["wp-hypotonie", "wp-blutdruck"],
+    "sources": [
+      "wp-hypotonie",
+      "wp-blutdruck"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-hypertonie",
     "begriff": "Hypertonie",
-    "aliase": ["Bluthochdruck", "hoher Blutdruck"],
+    "aliase": [
+      "Bluthochdruck",
+      "hoher Blutdruck"
+    ],
     "script": "allgemein",
     "erklaerung": "Dauerhaft oder akut zu hoher Blutdruck.",
-    "sources": ["wp-hypertonie", "wp-blutdruck"],
+    "sources": [
+      "wp-hypertonie",
+      "wp-blutdruck"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-fraktur",
     "begriff": "Fraktur",
-    "aliase": ["Knochenbruch", "Bruch"],
+    "aliase": [
+      "Knochenbruch",
+      "Bruch"
+    ],
     "script": "allgemein",
     "erklaerung": "Bruch eines Knochens, etwa durch Sturz oder Aufprall. Typische Zeichen sind Schmerz, Schwellung und Fehlstellung; gesichert wird die Diagnose mit Bildgebung. Behandelt wird meist durch Ruhigstellung, zum Beispiel mit Gips oder Schiene.",
-    "sources": ["wp-knochenbruch", "wp-gipsverband"],
+    "sources": [
+      "wp-knochenbruch",
+      "wp-gipsverband"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-gips",
     "begriff": "Gips",
-    "aliase": ["Gipsverband", "Cast"],
+    "aliase": [
+      "Gipsverband",
+      "Cast"
+    ],
     "script": "allgemein",
     "erklaerung": "Fester Verband, der einen gebrochenen Knochen ruhigstellt, damit er heilen kann.",
-    "sources": ["wp-gipsverband", "wp-knochenbruch"],
+    "sources": [
+      "wp-gipsverband",
+      "wp-knochenbruch"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-halskrause",
     "begriff": "Halskrause",
-    "aliase": ["Zervikalstütze", "Stiffneck", "Neck Brace"],
+    "aliase": [
+      "Zervikalstütze",
+      "Stiffneck",
+      "Neck Brace"
+    ],
     "script": "allgemein",
     "erklaerung": "Stütze um den Hals, die die Halswirbelsäule ruhigstellt, etwa nach einem Unfall mit Verdacht auf Verletzung der Wirbelsäule.",
-    "sources": ["wp-zervikalstuetze", "wp-rettungsdienst"],
+    "sources": [
+      "wp-zervikalstuetze",
+      "wp-rettungsdienst"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-triage",
     "begriff": "Triage",
-    "aliase": ["Sichtung"],
+    "aliase": [
+      "Sichtung"
+    ],
     "script": "allgemein",
     "erklaerung": "Einteilung mehrerer Verletzter nach Dringlichkeit, wenn nicht alle gleichzeitig versorgt werden können. Wer akut lebensbedrohlich verletzt ist, wird zuerst behandelt.",
-    "sources": ["wp-triage", "wp-rettungsdienst"],
+    "sources": [
+      "wp-triage",
+      "wp-rettungsdienst"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-blutzucker",
     "begriff": "Blutzucker",
-    "aliase": ["Glukosespiegel", "BZ", "mg/dL"],
+    "aliase": [
+      "Glukosespiegel",
+      "BZ",
+      "mg/dL"
+    ],
     "script": "allgemein",
     "erklaerung": "Menge an Traubenzucker (Glukose) im Blut, oft in mg/dL angegeben. Glukose ist der wichtigste Energielieferant für Gehirn und Muskeln.",
-    "sources": ["wp-blutzucker", "wp-hypoglykaemie"],
+    "sources": [
+      "wp-blutzucker",
+      "wp-hypoglykaemie"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-hypoglykaemie",
     "begriff": "Hypoglykämie",
-    "aliase": ["Unterzuckerung"],
+    "aliase": [
+      "Unterzuckerung"
+    ],
     "script": "allgemein",
     "erklaerung": "Zu niedriger Blutzucker. Schwere Formen führen zu Verwirrtheit und Bewusstlosigkeit; behandelt wird durch Zufuhr von Glukose.",
-    "sources": ["wp-hypoglykaemie", "wp-blutzucker"],
+    "sources": [
+      "wp-hypoglykaemie",
+      "wp-blutzucker"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-infusion",
     "begriff": "Infusion",
-    "aliase": ["Tropf", "Infusionstherapie"],
+    "aliase": [
+      "Tropf",
+      "Infusionstherapie"
+    ],
     "script": "allgemein",
     "erklaerung": "Langsame Gabe einer Flüssigkeit, zum Beispiel Kochsalzlösung, Blut oder ein Medikament, direkt in eine Vene.",
-    "sources": ["wp-infusion", "wp-infusionstherapie"],
+    "sources": [
+      "wp-infusion",
+      "wp-infusionstherapie"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-defibrillator",
     "begriff": "Defibrillator",
-    "aliase": ["Defi", "AED"],
+    "aliase": [
+      "Defi",
+      "AED"
+    ],
     "script": "allgemein",
     "erklaerung": "Gerät, das mit einem Stromstoß bestimmte Herzrhythmusstörungen beenden soll, damit das Herz wieder geordnet schlägt.",
-    "sources": ["wp-defibrillator", "wp-hlw"],
+    "sources": [
+      "wp-defibrillator",
+      "wp-hlw"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-beatmungsbeutel",
     "begriff": "Beatmungsbeutel",
-    "aliase": ["Bag Valve Mask", "BVM", "Ambu-Beutel"],
+    "aliase": [
+      "Bag Valve Mask",
+      "BVM",
+      "Ambu-Beutel"
+    ],
     "script": "allgemein",
     "erklaerung": "Handbetätigter Beutel mit Maske, mit dem Luft oder Sauerstoff in die Lunge eines Patienten gedrückt wird, der nicht ausreichend selbst atmet.",
-    "sources": ["wp-beatmungsbeutel", "wp-atemspende"],
+    "sources": [
+      "wp-beatmungsbeutel",
+      "wp-atemspende"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-naloxon",
     "begriff": "Naloxon",
-    "aliase": ["Narcan"],
+    "aliase": [
+      "Narcan"
+    ],
     "script": "allgemein",
     "erklaerung": "Gegenmittel, das die Wirkung von Opioiden aufhebt. Es wird bei einer Opioid-Vergiftung eingesetzt, etwa wenn die Atmung stark nachlässt. Narcan ist ein bekannter Handelsname.",
-    "sources": ["wp-naloxon", "wp-opioid"],
+    "sources": [
+      "wp-naloxon",
+      "wp-opioid"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-opioid",
     "begriff": "Opioid",
-    "aliase": ["Opiat", "Opioide"],
+    "aliase": [
+      "Opiat",
+      "Opioide"
+    ],
     "script": "allgemein",
     "erklaerung": "Gruppe stark wirksamer Schmerzmittel wie Morphin, Oxycodon oder Fentanyl. In zu hoher Dosis können sie die Atmung lebensgefährlich dämpfen.",
-    "sources": ["wp-opioid", "wp-analgetikum"],
+    "sources": [
+      "wp-opioid",
+      "wp-analgetikum"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-analgetikum",
     "begriff": "Analgetikum",
-    "aliase": ["Schmerzmittel"],
+    "aliase": [
+      "Schmerzmittel"
+    ],
     "script": "allgemein",
     "erklaerung": "Arzneimittel gegen Schmerzen. Es gibt leichtere Mittel wie Ibuprofen und stärkere wie die Opioide.",
-    "sources": ["wp-analgetikum", "wp-schmerz"],
+    "sources": [
+      "wp-analgetikum",
+      "wp-schmerz"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-druckverband",
     "begriff": "Druckverband",
-    "aliase": ["Pressure Bandage"],
+    "aliase": [
+      "Pressure Bandage"
+    ],
     "script": "allgemein",
     "erklaerung": "Verband, der mit gezieltem Druck auf eine stark blutende Wunde die Blutung stillen soll.",
-    "sources": ["wp-druckverband", "wp-blutung"],
+    "sources": [
+      "wp-druckverband",
+      "wp-blutung"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-gaze",
     "begriff": "Gaze",
-    "aliase": ["Mull", "Verbandmull", "Gauze"],
+    "aliase": [
+      "Mull",
+      "Verbandmull",
+      "Gauze"
+    ],
     "script": "allgemein",
     "erklaerung": "Lockeres, saugfähiges Gewebe, das zum Abdecken und Verbinden von Wunden genutzt wird.",
-    "sources": ["wp-gaze", "wp-wunde"],
+    "sources": [
+      "wp-gaze",
+      "wp-wunde"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-schussverletzung",
     "begriff": "Schussverletzung",
-    "aliase": ["Schusswunde", "Projektil"],
+    "aliase": [
+      "Schusswunde",
+      "Projektil"
+    ],
     "script": "allgemein",
     "erklaerung": "Wunde durch ein Geschoss. Bleibt das Projektil im Körper stecken, muss es unter Umständen entfernt werden.",
-    "sources": ["wp-schussverletzung", "wp-wunde"],
+    "sources": [
+      "wp-schussverletzung",
+      "wp-wunde"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "allg-bildgebung",
     "begriff": "Bildgebung",
-    "aliase": ["Röntgen", "CT", "MRT", "Computertomographie", "Magnetresonanztomographie"],
+    "aliase": [
+      "Röntgen",
+      "CT",
+      "MRT",
+      "Computertomographie",
+      "Magnetresonanztomographie"
+    ],
     "script": "allgemein",
     "erklaerung": "Verfahren, die das Körperinnere sichtbar machen: Röntgen und Computertomographie (CT) arbeiten mit Röntgenstrahlen, die Magnetresonanztomographie (MRT) mit Magnetfeldern. Damit lassen sich etwa Knochenbrüche nachweisen.",
-    "sources": ["wp-roentgen", "wp-ct", "wp-mrt"],
+    "sources": [
+      "wp-roentgen",
+      "wp-ct",
+      "wp-mrt"
+    ],
     "status": "verifiziert"
   }
 ]

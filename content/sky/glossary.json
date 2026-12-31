@@ -2,100 +2,214 @@
   {
     "id": "sky-g-bleedout",
     "begriff": "Bleedout-Timer",
-    "aliase": ["Bleedout", "Todes-Timeout", "Death Timeout"],
+    "aliase": [
+      "Bleedout",
+      "Todes-Timeout",
+      "Death Timeout"
+    ],
     "script": "sky",
-    "erklaerung": "Zeit, die einem schwer verletzten Spieler bleibt, bevor er stirbt. Öffentliche Ersthilfe verlängert ihn einmal pro Patient (Standard: 5 Minuten). Der Todes-Timeout lässt sich per /jobconfig schalten; Admins können ihn mit /stopdeathtimeout anhalten.",
-    "sources": ["sky-shop", "sky-cfg", "sky-cmd"],
+    "erklaerung": "Zeit, die einem schwer verletzten Spieler bleibt, bevor er stirbt. Öffentliche Ersthilfe verlängert ihn einmal pro Patient um standardmäßig 5 Minuten. Davon getrennt ist der Todes-Timeout, der sich per /jobconfig schalten lässt; Admins können ihn mit /stopdeathtimeout bei einem Spieler entfernen.",
+    "sources": [
+      "sky-shop",
+      "sky-cfg",
+      "sky-cmd"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-behandlungsmenue",
     "begriff": "Behandlungsmenü",
-    "aliase": ["Treatment-Menü", "Diagnose-Menü"],
+    "aliase": [
+      "Treatment-Menü",
+      "Diagnose-Menü"
+    ],
     "script": "sky",
     "erklaerung": "Menü, das der Medic nach der Diagnose eines Patienten in seiner Nähe öffnet. Darüber werden Wearables angelegt und Medikamente am Patienten angewendet; Narcan wird über das Diagnose-Menü gegeben.",
-    "sources": ["sky-wear", "sky-ins"],
+    "sources": [
+      "sky-wear",
+      "sky-ins"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-wearable",
     "begriff": "Wearable",
-    "aliase": ["Medical Wearable", "medizinisches Wearable"],
+    "aliase": [
+      "Medical Wearable",
+      "medizinisches Wearable"
+    ],
     "script": "sky",
     "erklaerung": "Sichtbares medizinisches Hilfsmittel am Patienten: Gips, Schlinge/Schiene, Kopfverband, Halskrause, Torsoverband oder Sauerstoffmaske. Wird über Behandlungsmenü und Minigame angelegt; ein Item wird verbraucht.",
-    "sources": ["sky-wear"],
+    "sources": [
+      "sky-wear"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-minigame",
     "begriff": "Minigame",
-    "aliase": ["bandage_wrap", "bullet_extraction"],
+    "aliase": [
+      "bandage_wrap",
+      "bullet_extraction",
+      "bag_valve_mask"
+    ],
     "script": "sky",
-    "erklaerung": "Kleines Geschicklichkeitsspiel, mit dem eine Behandlung ausgeführt wird, etwa Vitals messen, Bandagieren, Kugel entfernen oder CPR. Bekannte Minigame-IDs sind bandage_wrap (Wearable-Verbände und Gips) und bullet_extraction (auch beim Gips entfernen).",
-    "sources": ["sky-shop", "sky-wear"],
+    "erklaerung": "Kleines Geschicklichkeitsspiel, mit dem eine Behandlung ausgeführt wird, etwa Vitals messen, Bandagieren oder Kugel entfernen. Bekannte Minigame-IDs: bandage_wrap (Gips, Schiene, Kopf-, Hals- und Torsoverband), bullet_extraction (Projektil entfernen, auch beim Gips abnehmen) und bag_valve_mask (Beatmungsbeutel, auch beim Anlegen der Sauerstoffmaske).",
+    "sources": [
+      "sky-shop",
+      "sky-wear"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-vitals-tablet",
     "begriff": "Vitals-Tablet",
-    "aliase": ["Tablet", "Monitor"],
+    "aliase": [
+      "Vitals Tablet",
+      "Vitalwerte-Tablet"
+    ],
     "script": "sky",
     "erklaerung": "Tablet, mit dem der Medic die Vitalwerte eines Patienten überwacht.",
-    "sources": ["sky-vit"],
+    "sources": [
+      "sky-vit"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-quickclot",
     "begriff": "Quick-Clot",
-    "aliase": ["quickclot", "QuickClot"],
+    "aliase": [
+      "quickclot",
+      "QuickClot"
+    ],
     "script": "sky",
     "erklaerung": "Blutstillender Verband, im Script als Item quickclot neben Gaze, Druckverband und Tourniquet.",
-    "sources": ["sky-shop", "sky-inv"],
+    "sources": [
+      "sky-shop",
+      "sky-inv"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-custom-medication",
     "begriff": "Custom-Medikament",
-    "aliase": ["Custom Medication", "custom_medications.lua", "lockAccess"],
+    "aliase": [
+      "Custom Medication",
+      "custom_medications.lua",
+      "lockAccess"
+    ],
     "script": "sky",
     "erklaerung": "Vom Server selbst definiertes Medikament in config/custom_medications.lua, vom Typ medication, infusion oder custom. lockAccess legt fest, ob nur Medics im Dienst es nutzen dürfen.",
-    "sources": ["sky-med", "sky-inv"],
+    "sources": [
+      "sky-med",
+      "sky-inv"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-aktivitaet",
     "begriff": "Aktivitätsmodus",
-    "aliase": ["Activity", "rest", "sprint"],
+    "aliase": [
+      "Aktivitätsmodi",
+      "Aktivitätsmodus rest",
+      "Aktivitätsmodus sprint"
+    ],
     "script": "sky",
     "erklaerung": "Was der Spieler gerade tut (zum Beispiel Ruhe, Gehen, Rennen, Sprinten, Schwimmen, Tauchen, Klettern, Kampf), mit einer Belastung von 0.0 bis 1.0. Beeinflusst die Vitalwerte.",
-    "sources": ["sky-pvd"],
+    "sources": [
+      "sky-pvd"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-crime-system",
     "begriff": "Sky Crime System",
-    "aliase": ["Crimesystem", "Crime System"],
+    "aliase": [
+      "Crimesystem",
+      "Crime System"
+    ],
     "script": "sky",
     "erklaerung": "Separates Script desselben Herstellers. Daraus stammen Drogenüberdosen, die ab Ambulance Job 2.40.0 und Crime System 0.4.0 mit Narcan behandelt werden können.",
-    "sources": ["sky-ins"],
+    "sources": [
+      "sky-ins"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-ersthilfe",
     "begriff": "Öffentliche Ersthilfe",
-    "aliase": ["Public First Aid", "Erste-Hilfe-Lizenz"],
+    "aliase": [
+      "Public First Aid",
+      "Erste-Hilfe-Lizenz"
+    ],
     "script": "sky",
-    "erklaerung": "Erste Hilfe durch normale Spieler, die den Bleedout-Timer einmal pro Patient verlängert. Der Server kann dafür eine Erste-Hilfe-Lizenz verlangen.",
-    "sources": ["sky-shop"],
+    "erklaerung": "Erste Hilfe durch normale Spieler, die den Bleedout-Timer einmal pro Patient um standardmäßig 5 Minuten verlängert. Der Server kann dafür eine Erste-Hilfe-Lizenz verlangen.",
+    "sources": [
+      "sky-shop"
+    ],
     "status": "verifiziert"
   },
   {
     "id": "sky-g-jobconfig",
     "begriff": "/jobconfig",
-    "aliase": ["Konfigurator", "Jobconfig"],
+    "aliase": [
+      "Konfigurator",
+      "Jobconfig"
+    ],
     "script": "sky",
     "erklaerung": "Admin-Befehl, der den Konfigurator öffnet; dort den Bereich „Ambulance Jobs“ wählen.",
-    "sources": ["sky-cmd", "sky-cfg"],
+    "sources": [
+      "sky-cmd",
+      "sky-cfg"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-revive",
+    "begriff": "Wiederbelebung (Revive)",
+    "aliase": [
+      "Revive",
+      "/revive"
+    ],
+    "script": "sky",
+    "erklaerung": "In Sky heißt Revive, dass ein bewusstloser oder toter Spieler wieder zurück ins Spiel kommt. Das ist nicht dasselbe wie CPR: CPR ist nur ein möglicher Weg dorthin (nach Blutverlust und Asystolie, nach der Blutinfusion). Nach einem Pulsabfall durch Durst wird ohne CPR wiederbelebt. Weitere Wege sind der NPC-Arzt, der KI-Sanitäter, der Beispiel-Defibrillator und der Admin-Befehl /revive.",
+    "sources": [
+      "sky-vit",
+      "sky-shop",
+      "sky-med",
+      "sky-cmd"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-schiene",
+    "begriff": "Schlinge/Schiene",
+    "aliase": [
+      "splint",
+      "Armschlinge",
+      "schiene (alter Item-Name)"
+    ],
+    "script": "sky",
+    "erklaerung": "Wearable für den gebrochenen Arm (Item splint, bis 2.34.x schiene), als Alternative zum Gips. Wird über Behandlungsmenü und Minigame bandage_wrap angelegt; ein Item wird verbraucht.",
+    "sources": [
+      "sky-wear",
+      "sky-inv"
+    ],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-defibrillator-item",
+    "begriff": "defibrillator (Custom-Item)",
+    "aliase": [
+      "Beispiel-Defibrillator",
+      "Custom-Defibrillator"
+    ],
+    "script": "sky",
+    "erklaerung": "Beispiel-Custom-Item aus config/custom_medications.lua (Typ custom): nur für Medics, Anwendung 8 Sekunden, belebt das Ziel nach 6 Sekunden wieder und wird nicht verbraucht. Gibt es nur, wenn der Server es konfiguriert hat.",
+    "sources": [
+      "sky-med",
+      "sky-inv"
+    ],
     "status": "verifiziert"
   }
 ]

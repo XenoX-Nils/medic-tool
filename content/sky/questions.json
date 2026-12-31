@@ -1,498 +1,1992 @@
 [
   {
-    "id": "sky-q-01", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-01",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "In welchem Bereich kann der Puls (heart_rate) in Sky liegen?",
-    "optionen": [{ "id": "a", "text": "0 bis 220 bpm" }, { "id": "b", "text": "40 bis 180 bpm" }, { "id": "c", "text": "0 bis 300 bpm" }, { "id": "d", "text": "20 bis 600 bpm" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "0 bis 220 bpm"
+      },
+      {
+        "id": "b",
+        "text": "40 bis 180 bpm"
+      },
+      {
+        "id": "c",
+        "text": "0 bis 300 bpm"
+      },
+      {
+        "id": "d",
+        "text": "20 bis 600 bpm"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Das System lässt für den Puls Werte von 0 bis 220 bpm zu. 20 bis 600 ist der Bereich des Blutzuckers in mg/dL.",
-    "entryRefs": ["sky-vital-puls"]
+    "entryRefs": [
+      "sky-vital-puls"
+    ]
   },
   {
-    "id": "sky-q-02", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-02",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "Welchen Blutdruck zeigt Sky bei einem Herzstillstand an?",
-    "optionen": [{ "id": "a", "text": "60/40 mmHg" }, { "id": "b", "text": "0/0 mmHg" }, { "id": "c", "text": "Der letzte gemessene Wert bleibt stehen" }, { "id": "d", "text": "40/0 mmHg" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "60/40 mmHg"
+      },
+      {
+        "id": "b",
+        "text": "0/0 mmHg"
+      },
+      {
+        "id": "c",
+        "text": "Der letzte gemessene Wert bleibt stehen"
+      },
+      {
+        "id": "d",
+        "text": "40/0 mmHg"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Bei Herzstillstand setzt Sky Puls und Blutdruck auf 0; der Blutdruck steht dann bei 0/0.",
-    "entryRefs": ["sky-vital-blutdruck", "sky-verl-herzstillstand"]
+    "entryRefs": [
+      "sky-vital-blutdruck",
+      "sky-verl-herzstillstand"
+    ]
   },
   {
-    "id": "sky-q-03", "script": "sky", "thema": "vitalwert",
-    "frage": "Wodurch kann der Blutdruck in Sky laut FAQ sinken?",
-    "optionen": [{ "id": "a", "text": "Durch Hunger" }, { "id": "b", "text": "Durch Durst" }, { "id": "c", "text": "Nur durch Blutverlust" }, { "id": "d", "text": "Durch Sauerstoffmangel" }],
-    "richtig": ["c"],
-    "erklaerung": "Die FAQ stellt klar: Der Blutdruck fällt nur durch Blutverlust. Hunger senkt den Blutzucker, Durst den Puls.",
-    "entryRefs": ["sky-vital-blutdruck", "sky-verl-blutung"]
+    "id": "sky-q-03",
+    "script": "sky",
+    "thema": "vitalwert",
+    "frage": "Wodurch fällt der Blutdruck bei Verletzungen in Sky laut FAQ?",
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Durch Hunger"
+      },
+      {
+        "id": "b",
+        "text": "Durch Durst"
+      },
+      {
+        "id": "c",
+        "text": "Nur durch Blutverlust (blutende Wunde)"
+      },
+      {
+        "id": "d",
+        "text": "Durch Sauerstoffmangel"
+      }
+    ],
+    "richtig": [
+      "c"
+    ],
+    "erklaerung": "Laut FAQ senken Verletzungen den Blutdruck nur über Blutverlust. Hunger senkt den Blutzucker, Durst den Puls. Getrennt davon soll bp_medication einen zu hohen Blutdruck senken.",
+    "entryRefs": [
+      "sky-vital-blutdruck",
+      "sky-verl-blutung",
+      "sky-med-bp-medication"
+    ]
   },
   {
-    "id": "sky-q-04", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-04",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "In welcher Einheit und welchem Bereich wird der Blutzucker in Sky geführt?",
-    "optionen": [{ "id": "a", "text": "mmol/L, 2 bis 30" }, { "id": "b", "text": "mg/dL, 20 bis 600" }, { "id": "c", "text": "Prozent, 0 bis 100" }, { "id": "d", "text": "mg/dL, 0 bis 220" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "mmol/L, 2 bis 30"
+      },
+      {
+        "id": "b",
+        "text": "mg/dL, 20 bis 600"
+      },
+      {
+        "id": "c",
+        "text": "Prozent, 0 bis 100"
+      },
+      {
+        "id": "d",
+        "text": "mg/dL, 0 bis 220"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Der Blutzucker (blood_sugar) wird in mg/dL angezeigt und liegt im System zwischen 20 und 600.",
-    "entryRefs": ["sky-vital-blutzucker"]
+    "entryRefs": [
+      "sky-vital-blutzucker"
+    ]
   },
   {
-    "id": "sky-q-05", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-05",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "Welche Vitalwerte simuliert Sky live? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "Puls" }, { "id": "b", "text": "Blutdruck" }, { "id": "c", "text": "Sauerstoffsättigung (SpO₂)" }, { "id": "d", "text": "Blutzucker" }, { "id": "e", "text": "Körpertemperatur" }, { "id": "f", "text": "Atemfrequenz" }],
-    "richtig": ["a", "b", "c", "d"],
-    "erklaerung": "Sky simuliert genau vier Werte: Puls, Blutdruck, SpO₂ und Blutzucker. Temperatur und Atemfrequenz gehören nicht dazu.",
-    "entryRefs": ["sky-vital-uebersicht"]
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Puls"
+      },
+      {
+        "id": "b",
+        "text": "Blutdruck"
+      },
+      {
+        "id": "c",
+        "text": "Sauerstoffsättigung (SpO₂)"
+      },
+      {
+        "id": "d",
+        "text": "Blutzucker"
+      },
+      {
+        "id": "e",
+        "text": "Körpertemperatur"
+      },
+      {
+        "id": "f",
+        "text": "Körpergröße"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "erklaerung": "Sky simuliert vier Werte live: Puls, Blutdruck, SpO₂ und Blutzucker. Körpertemperatur und Körpergröße gehören nicht dazu.",
+    "entryRefs": [
+      "sky-vital-uebersicht"
+    ]
   },
   {
-    "id": "sky-q-06", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-06",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "Welche Werte zeigt das Beispielprofil der Doku in Ruhe?",
-    "optionen": [{ "id": "a", "text": "78 bpm, 118/76 mmHg, 98 % SpO₂, 100 mg/dL" }, { "id": "b", "text": "117 bpm, 135/76 mmHg, 98 % SpO₂, 100 mg/dL" }, { "id": "c", "text": "60 bpm, 120/80 mmHg, 100 % SpO₂, 90 mg/dL" }, { "id": "d", "text": "170 bpm, 70/40 mmHg, 84 % SpO₂" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "78 bpm, 118/76 mmHg, 98 % SpO₂, 100 mg/dL"
+      },
+      {
+        "id": "b",
+        "text": "117 bpm, 135/76 mmHg, 98 % SpO₂, 100 mg/dL"
+      },
+      {
+        "id": "c",
+        "text": "60 bpm, 120/80 mmHg, 100 % SpO₂, 90 mg/dL"
+      },
+      {
+        "id": "d",
+        "text": "170 bpm, 70/40 mmHg, 84 % SpO₂"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "In Ruhe: 78 bpm, 118/76, 98 % und 100 mg/dL. 117 bpm und 135/76 sind die Laufwerte, 170 bpm mit 70/40 und 84 % ist das Explosionsbeispiel.",
-    "entryRefs": ["sky-vital-aktivitaet", "sky-verl-explosion"]
+    "entryRefs": [
+      "sky-vital-aktivitaet",
+      "sky-verl-explosion"
+    ]
   },
   {
-    "id": "sky-q-07", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-07",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "Ein Spieler ist gerade gesprintet und hat einen erhöhten Puls. Was steckt laut Doku dahinter?",
-    "optionen": [{ "id": "a", "text": "Ein beginnender Herzstillstand" }, { "id": "b", "text": "Der Aktivitätsmodus beeinflusst die Vitalwerte" }, { "id": "c", "text": "Ein Bug, Puls ist immer konstant" }, { "id": "d", "text": "Unterzuckerung" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Ein beginnender Herzstillstand"
+      },
+      {
+        "id": "b",
+        "text": "Der Aktivitätsmodus beeinflusst die Vitalwerte"
+      },
+      {
+        "id": "c",
+        "text": "Ein Bug, Puls ist immer konstant"
+      },
+      {
+        "id": "d",
+        "text": "Unterzuckerung"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Sky kennt Aktivitätsmodi wie rest, run oder sprint mit einer Belastung von 0.0 bis 1.0. Sie verändern die Vitalwerte; im Lauf steigt der Puls im Beispiel von 78 auf 117 bpm.",
-    "entryRefs": ["sky-vital-aktivitaet"]
+    "entryRefs": [
+      "sky-vital-aktivitaet"
+    ]
   },
   {
-    "id": "sky-q-08", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-08",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "Welcher Vitalwert sinkt in Sky, wenn ein Spieler hungert?",
-    "optionen": [{ "id": "a", "text": "Puls" }, { "id": "b", "text": "Blutdruck" }, { "id": "c", "text": "Blutzucker" }, { "id": "d", "text": "SpO₂" }],
-    "richtig": ["c"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Puls"
+      },
+      {
+        "id": "b",
+        "text": "Blutdruck"
+      },
+      {
+        "id": "c",
+        "text": "Blutzucker"
+      },
+      {
+        "id": "d",
+        "text": "SpO₂"
+      }
+    ],
+    "richtig": [
+      "c"
+    ],
     "erklaerung": "Hunger senkt den Blutzucker; kritisch niedriger Blutzucker ist eine eigene Todesursache.",
-    "entryRefs": ["sky-vital-blutzucker", "sky-tod-blutzucker"]
+    "entryRefs": [
+      "sky-vital-blutzucker",
+      "sky-tod-blutzucker"
+    ]
   },
   {
-    "id": "sky-q-09", "script": "sky", "thema": "vitalwert",
+    "id": "sky-q-09",
+    "script": "sky",
+    "thema": "vitalwert",
     "frage": "Welche Blutdruckwerte sind in Sky gültig? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "120/80 mmHg" }, { "id": "b", "text": "0/0 mmHg" }, { "id": "c", "text": "80/120 mmHg" }, { "id": "d", "text": "300/100 mmHg" }],
-    "richtig": ["a", "b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "120/80 mmHg"
+      },
+      {
+        "id": "b",
+        "text": "0/0 mmHg"
+      },
+      {
+        "id": "c",
+        "text": "80/120 mmHg"
+      },
+      {
+        "id": "d",
+        "text": "300/100 mmHg"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b"
+    ],
     "erklaerung": "Systolisch 0–260, diastolisch 0–160, und entweder 0/0 (Herzstillstand) oder systolisch über diastolisch. 80/120 verletzt die Reihenfolge, 300 liegt über 260.",
-    "entryRefs": ["sky-vital-blutdruck"]
+    "entryRefs": [
+      "sky-vital-blutdruck"
+    ]
   },
   {
-    "id": "sky-q-10", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-10",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Wie misst und überwacht der Medic in Sky die Vitalwerte?",
-    "optionen": [{ "id": "a", "text": "Messen per Minigame, überwachen mit dem Vitals-Tablet" }, { "id": "b", "text": "Nur per Admin-Befehl /revive" }, { "id": "c", "text": "Die Werte stehen dauerhaft über dem Kopf des Patienten" }, { "id": "d", "text": "Über den Befehl /insurance" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Messen per Minigame, überwachen mit dem Vitals-Tablet"
+      },
+      {
+        "id": "b",
+        "text": "Nur per Admin-Befehl /revive"
+      },
+      {
+        "id": "c",
+        "text": "Die Werte stehen dauerhaft über dem Kopf des Patienten"
+      },
+      {
+        "id": "d",
+        "text": "Über den Befehl /insurance"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Die Messung läuft als Minigame, für die laufende Überwachung gibt es das Vitals-Tablet.",
-    "entryRefs": ["sky-beh-vitals-tablet"]
+    "entryRefs": [
+      "sky-beh-vitals-tablet"
+    ]
   },
   {
-    "id": "sky-q-11", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-11",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Ein Spieler wurde aus dem Wasser gezogen. Zu welcher Todesursachen-Gruppe gehört Ertrinken?",
-    "optionen": [{ "id": "a", "text": "Starke Blutung / Blutdruckabfall" }, { "id": "b", "text": "Kritisch niedriger Sauerstoff" }, { "id": "c", "text": "Kritisch niedriger Blutzucker" }, { "id": "d", "text": "Kritischer Pulsabfall" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Starke Blutung / Blutdruckabfall"
+      },
+      {
+        "id": "b",
+        "text": "Kritisch niedriger Sauerstoff"
+      },
+      {
+        "id": "c",
+        "text": "Kritisch niedriger Blutzucker"
+      },
+      {
+        "id": "d",
+        "text": "Kritischer Pulsabfall"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Ertrinken gehört wie Gas, Rauch und Lungenverletzung durch Explosion zum kritisch niedrigen Sauerstoff.",
-    "entryRefs": ["sky-tod-sauerstoff"]
+    "entryRefs": [
+      "sky-tod-sauerstoff"
+    ]
   },
   {
-    "id": "sky-q-12", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-12",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Womit behandelst du in Sky kritisch niedrigen Sauerstoff, etwa nach Rauchvergiftung?",
-    "optionen": [{ "id": "a", "text": "Blutinfusion" }, { "id": "b", "text": "Glukose" }, { "id": "c", "text": "Beatmungsbeutel (bag_valve_mask)" }, { "id": "d", "text": "Kochsalzinfusion" }],
-    "richtig": ["c"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Blutinfusion"
+      },
+      {
+        "id": "b",
+        "text": "Glukose"
+      },
+      {
+        "id": "c",
+        "text": "Beatmungsbeutel (bag_valve_mask)"
+      },
+      {
+        "id": "d",
+        "text": "Kochsalzinfusion"
+      }
+    ],
+    "richtig": [
+      "c"
+    ],
     "erklaerung": "Der Beatmungsbeutel stellt die Beatmung wieder her und hebt die Atemwerte an.",
-    "entryRefs": ["sky-beh-beatmung", "sky-tod-sauerstoff"]
+    "entryRefs": [
+      "sky-beh-beatmung",
+      "sky-tod-sauerstoff"
+    ]
   },
   {
-    "id": "sky-q-13", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-13",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Ein Spieler hat lange nichts getrunken und sein Puls fällt kritisch ab. Was ist die Behandlung?",
-    "optionen": [{ "id": "a", "text": "Kochsalzinfusion (saline_infusion)" }, { "id": "b", "text": "Blutinfusion (blood_infusion)" }, { "id": "c", "text": "Adrenalin (epinephrine)" }, { "id": "d", "text": "Glukose (glucose)" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Kochsalzinfusion (saline_infusion)"
+      },
+      {
+        "id": "b",
+        "text": "Blutinfusion (blood_infusion)"
+      },
+      {
+        "id": "c",
+        "text": "Gips (cast_bandage)"
+      },
+      {
+        "id": "d",
+        "text": "Glukose (glucose)"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Durst führt in Sky zum kritischen Pulsabfall; die dokumentierte Behandlung ist die Kochsalzinfusion.",
-    "entryRefs": ["sky-tod-puls", "sky-beh-kochsalz"]
+    "entryRefs": [
+      "sky-tod-puls",
+      "sky-beh-kochsalz"
+    ]
   },
   {
-    "id": "sky-q-14", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-14",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Der Patient mit Pulsabfall durch Durst ist nach der Kochsalzinfusion stabil. Wie geht es weiter?",
-    "optionen": [{ "id": "a", "text": "Sofort CPR beginnen" }, { "id": "b", "text": "Wiederbelebung ohne CPR" }, { "id": "c", "text": "Zusätzlich eine Blutinfusion geben" }, { "id": "d", "text": "Gips anlegen" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sofort CPR beginnen"
+      },
+      {
+        "id": "b",
+        "text": "Wiederbelebung ohne CPR"
+      },
+      {
+        "id": "c",
+        "text": "Zusätzlich eine Blutinfusion geben"
+      },
+      {
+        "id": "d",
+        "text": "Gips anlegen"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Nach der Stabilisierung mit Kochsalz wird der Patient ohne CPR wiederbelebt. CPR ist für Asystolie nach Blutverlust vorgesehen.",
-    "entryRefs": ["sky-tod-puls", "sky-beh-cpr"]
+    "entryRefs": [
+      "sky-tod-puls",
+      "sky-beh-cpr"
+    ]
   },
   {
-    "id": "sky-q-15", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-15",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Was hilft bei kritisch niedrigem Blutzucker durch Hunger?",
-    "optionen": [{ "id": "a", "text": "Blutdruckmedikament" }, { "id": "b", "text": "Glukose" }, { "id": "c", "text": "Narcan" }, { "id": "d", "text": "Beatmungsbeutel" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Blutdruckmedikament"
+      },
+      {
+        "id": "b",
+        "text": "Glukose"
+      },
+      {
+        "id": "c",
+        "text": "Narcan"
+      },
+      {
+        "id": "d",
+        "text": "Beatmungsbeutel"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Für kritisch niedrigen Blutzucker sieht Sky Glukose vor.",
-    "entryRefs": ["sky-tod-blutzucker", "sky-beh-glukose"]
+    "entryRefs": [
+      "sky-tod-blutzucker",
+      "sky-beh-glukose"
+    ]
   },
   {
-    "id": "sky-q-16", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-16",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Ein Opfer eines Messerangriffs hat viel Blut verloren, der Blutdruck ist abgestürzt. Was stellt den Blutdruck wieder her?",
-    "optionen": [{ "id": "a", "text": "Blutinfusion" }, { "id": "b", "text": "Blutdruckmedikament (bp_medication)" }, { "id": "c", "text": "Kochsalzinfusion" }, { "id": "d", "text": "Ibuprofen" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Blutinfusion"
+      },
+      {
+        "id": "b",
+        "text": "Blutdruckmedikament (bp_medication)"
+      },
+      {
+        "id": "c",
+        "text": "Kochsalzinfusion"
+      },
+      {
+        "id": "d",
+        "text": "Ibuprofen"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Messer gehört zur Gruppe Blutung/Blutdruckabfall. Die Blutinfusion stellt den Blutdruck nach Blutverlust wieder her. bp_medication senkt dagegen einen zu hohen Blutdruck.",
-    "entryRefs": ["sky-tod-blutverlust", "sky-beh-blutinfusion", "sky-med-bp-medication"]
+    "entryRefs": [
+      "sky-tod-blutverlust",
+      "sky-beh-blutinfusion",
+      "sky-med-bp-medication"
+    ]
   },
   {
-    "id": "sky-q-17", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-17",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Welche Ursachen zählen in Sky zur Gruppe „starke Blutung / kritischer Blutdruckabfall“? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "Sturz" }, { "id": "b", "text": "Tierangriff" }, { "id": "c", "text": "Schuss" }, { "id": "d", "text": "Gas" }, { "id": "e", "text": "Hunger" }],
-    "richtig": ["a", "b", "c"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sturz"
+      },
+      {
+        "id": "b",
+        "text": "Tierangriff"
+      },
+      {
+        "id": "c",
+        "text": "Schuss"
+      },
+      {
+        "id": "d",
+        "text": "Gas"
+      },
+      {
+        "id": "e",
+        "text": "Hunger"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b",
+      "c"
+    ],
     "erklaerung": "Zur Blutungsgruppe gehören Explosion, Überfahren/Rammen, Sturz, Tier, Messer und Schuss. Gas führt zu Sauerstoffmangel, Hunger zu Unterzuckerung.",
-    "entryRefs": ["sky-tod-blutverlust"]
+    "entryRefs": [
+      "sky-tod-blutverlust"
+    ]
   },
   {
-    "id": "sky-q-18", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-18",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Zu welchen Todesursachen-Gruppen zählt eine Explosion? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "Starke Blutung / Blutdruckabfall" }, { "id": "b", "text": "Kritisch niedriger Sauerstoff (Lungenverletzung)" }, { "id": "c", "text": "Kritisch niedriger Blutzucker" }, { "id": "d", "text": "Kritischer Pulsabfall" }],
-    "richtig": ["a", "b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Starke Blutung / Blutdruckabfall"
+      },
+      {
+        "id": "b",
+        "text": "Kritisch niedriger Sauerstoff (Lungenverletzung)"
+      },
+      {
+        "id": "c",
+        "text": "Kritisch niedriger Blutzucker"
+      },
+      {
+        "id": "d",
+        "text": "Kritischer Pulsabfall"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b"
+    ],
     "erklaerung": "Die Explosion steht in beiden Gruppen: bei Blutung/Blutdruckabfall und, wegen der Lungenverletzung, beim Sauerstoffmangel.",
-    "entryRefs": ["sky-verl-explosion", "sky-tod-blutverlust", "sky-tod-sauerstoff"]
+    "entryRefs": [
+      "sky-verl-explosion",
+      "sky-tod-blutverlust",
+      "sky-tod-sauerstoff"
+    ]
   },
   {
-    "id": "sky-q-19", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-19",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Ein Spieler wurde im Faustkampf k.o. geschlagen. Was musst du als Medic tun?",
-    "optionen": [{ "id": "a", "text": "Sofort CPR" }, { "id": "b", "text": "Nichts Besonderes, der K.o. klingt von selbst ab" }, { "id": "c", "text": "Narcan geben" }, { "id": "d", "text": "Röntgen und Gips" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sofort CPR"
+      },
+      {
+        "id": "b",
+        "text": "Nichts Besonderes, der K.o. klingt von selbst ab"
+      },
+      {
+        "id": "c",
+        "text": "Narcan geben"
+      },
+      {
+        "id": "d",
+        "text": "Röntgen und Gips"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Ein Faustkampf-K.o. vergeht in Sky von alleine.",
-    "entryRefs": ["sky-verl-ko"]
+    "entryRefs": [
+      "sky-verl-ko"
+    ]
   },
   {
-    "id": "sky-q-20", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-20",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Worauf wirkt sich Schmerz beim verletzten Spieler aus?",
-    "optionen": [{ "id": "a", "text": "Auf Bild und Kamera" }, { "id": "b", "text": "Auf den Blutzucker" }, { "id": "c", "text": "Auf die Sauerstoffsättigung" }, { "id": "d", "text": "Gar nicht, er ist nur ein Anzeigewert" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Auf Bild und Kamera"
+      },
+      {
+        "id": "b",
+        "text": "Auf den Blutzucker"
+      },
+      {
+        "id": "c",
+        "text": "Auf die Sauerstoffsättigung"
+      },
+      {
+        "id": "d",
+        "text": "Gar nicht, er ist nur ein Anzeigewert"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Schmerz gibt es in mehreren Stufen; er beeinflusst die Bilddarstellung und die Kamera.",
-    "entryRefs": ["sky-verl-schmerz"]
+    "entryRefs": [
+      "sky-verl-schmerz"
+    ]
   },
   {
-    "id": "sky-q-21", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-21",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Bei einer Schusswunde steckt noch ein Projektil. Was ist der passende Schritt?",
-    "optionen": [{ "id": "a", "text": "Kugel per Minigame entfernen" }, { "id": "b", "text": "Gips anlegen" }, { "id": "c", "text": "Kochsalzinfusion" }, { "id": "d", "text": "Nichts, das Projektil löst sich auf" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Kugel per Minigame entfernen"
+      },
+      {
+        "id": "b",
+        "text": "Gips anlegen"
+      },
+      {
+        "id": "c",
+        "text": "Kochsalzinfusion"
+      },
+      {
+        "id": "d",
+        "text": "Nichts, das Projektil löst sich auf"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Verletzungen können einen Fremdkörper haben, der extrahiert werden muss. Dafür gibt es ein Minigame zur Projektilentfernung.",
-    "entryRefs": ["sky-verl-schusswunde", "sky-beh-kugel"]
+    "entryRefs": [
+      "sky-verl-schusswunde",
+      "sky-beh-kugel"
+    ]
   },
   {
-    "id": "sky-q-22", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-22",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Welche Körperzonen sind in der Sky-Doku für Wunden dokumentiert?",
-    "optionen": [{ "id": "a", "text": "Kopf, Torso, Arme, Beine einzeln" }, { "id": "b", "text": "Oberkörper (upper_body) und Unterkörper (lower_body)" }, { "id": "c", "text": "Nur der Kopf" }, { "id": "d", "text": "Hand und Fuß" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Kopf, Torso, Arme, Beine einzeln"
+      },
+      {
+        "id": "b",
+        "text": "Oberkörper (upper_body) und Unterkörper (lower_body)"
+      },
+      {
+        "id": "c",
+        "text": "Nur der Kopf"
+      },
+      {
+        "id": "d",
+        "text": "Hand und Fuß"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "In der Konfiguration erscheinen für Wunden nur upper_body und lower_body. Eine genauere Liste je Körperteil gibt es nicht.",
-    "entryRefs": ["sky-verl-wunde"]
+    "entryRefs": [
+      "sky-verl-wunde"
+    ]
   },
   {
-    "id": "sky-q-23", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-23",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Wie führst du in Sky die Brustkompressionen bei der CPR aus?",
-    "optionen": [{ "id": "a", "text": "Im Rhythmus mit Leertaste oder Mausklick" }, { "id": "b", "text": "Mit dem Befehl /revive" }, { "id": "c", "text": "Automatisch, man muss nichts drücken" }, { "id": "d", "text": "Mit der Taste E gedrückt halten" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Im Rhythmus mit Leertaste oder Mausklick"
+      },
+      {
+        "id": "b",
+        "text": "Mit dem Befehl /revive"
+      },
+      {
+        "id": "c",
+        "text": "Automatisch, man muss nichts drücken"
+      },
+      {
+        "id": "d",
+        "text": "Mit der Taste E gedrückt halten"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Die CPR ist rhythmusbasiert: Kompressionen per Leertaste oder Mausklick, dazu Beatmungen. Andere Tasten sind nicht dokumentiert.",
-    "entryRefs": ["sky-beh-cpr", "sky-cmd-cpr-taste"]
+    "entryRefs": [
+      "sky-beh-cpr",
+      "sky-cmd-cpr-taste"
+    ]
   },
   {
-    "id": "sky-q-24", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-24",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Nach starkem Blutverlust geht ein Patient in die Asystolie, bevor sich der Blutdruck erholt. Welche Reihenfolge sieht Sky vor?",
-    "optionen": [{ "id": "a", "text": "Erst CPR, dann nie eine Infusion" }, { "id": "b", "text": "Blutinfusion, danach CPR" }, { "id": "c", "text": "Kochsalzinfusion, danach Wiederbelebung ohne CPR" }, { "id": "d", "text": "Glukose, danach Beatmungsbeutel" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Erst CPR, dann nie eine Infusion"
+      },
+      {
+        "id": "b",
+        "text": "Blutinfusion, danach CPR"
+      },
+      {
+        "id": "c",
+        "text": "Kochsalzinfusion, danach Wiederbelebung ohne CPR"
+      },
+      {
+        "id": "d",
+        "text": "Glukose, danach Beatmungsbeutel"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Die Blutinfusion stellt den Blutdruck wieder her; flatlined der Patient vorher, folgt danach die CPR.",
-    "entryRefs": ["sky-beh-blutinfusion", "sky-beh-cpr", "sky-tod-blutverlust"]
+    "entryRefs": [
+      "sky-beh-blutinfusion",
+      "sky-beh-cpr",
+      "sky-tod-blutverlust"
+    ]
   },
   {
-    "id": "sky-q-25", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-25",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was gehört bei Sky zur CPR außer den Kompressionen?",
-    "optionen": [{ "id": "a", "text": "Beatmungen" }, { "id": "b", "text": "Eine Narcan-Gabe" }, { "id": "c", "text": "Ein Röntgenbild" }, { "id": "d", "text": "Ein Gips" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Beatmungen"
+      },
+      {
+        "id": "b",
+        "text": "Eine Narcan-Gabe"
+      },
+      {
+        "id": "c",
+        "text": "Ein Röntgenbild"
+      },
+      {
+        "id": "d",
+        "text": "Ein Gips"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Die CPR kombiniert rhythmische Kompressionen mit Beatmung.",
-    "entryRefs": ["sky-beh-cpr"]
+    "entryRefs": [
+      "sky-beh-cpr"
+    ]
   },
   {
-    "id": "sky-q-26", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-26",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Wie viele CPR-Zyklen sind in Sky nötig?",
-    "optionen": [{ "id": "a", "text": "Immer genau 3" }, { "id": "b", "text": "Immer genau 30" }, { "id": "c", "text": "Das stellt der Server ein" }, { "id": "d", "text": "Es gibt keine Zyklen" }],
-    "richtig": ["c"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Immer genau 3"
+      },
+      {
+        "id": "b",
+        "text": "Immer genau 30"
+      },
+      {
+        "id": "c",
+        "text": "Das stellt der Server ein"
+      },
+      {
+        "id": "d",
+        "text": "Es gibt keine Zyklen"
+      }
+    ],
+    "richtig": [
+      "c"
+    ],
     "erklaerung": "Die Zyklenzahl ist konfigurierbar; eine feste Zahl nennt die Doku nicht.",
-    "entryRefs": ["sky-beh-cpr"]
+    "entryRefs": [
+      "sky-beh-cpr"
+    ]
   },
   {
-    "id": "sky-q-27", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-27",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was bewirkt ein Verband an einer offenen Wunde?",
-    "optionen": [{ "id": "a", "text": "Er stoppt die Blutung dieser Wunde" }, { "id": "b", "text": "Er hebt den Blutzucker" }, { "id": "c", "text": "Er heilt eine Fraktur" }, { "id": "d", "text": "Er stellt sofort den Blutdruck wieder her" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Er stoppt die Blutung dieser Wunde"
+      },
+      {
+        "id": "b",
+        "text": "Er hebt den Blutzucker"
+      },
+      {
+        "id": "c",
+        "text": "Er heilt eine Fraktur"
+      },
+      {
+        "id": "d",
+        "text": "Er stellt sofort den Blutdruck wieder her"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Je offener Wunde stoppt ein Verband die Blutung; das Bandagieren läuft als Minigame. Den Blutdruck stellt erst die Blutinfusion wieder her.",
-    "entryRefs": ["sky-beh-verband", "sky-beh-blutinfusion"]
+    "entryRefs": [
+      "sky-beh-verband",
+      "sky-beh-blutinfusion"
+    ]
   },
   {
-    "id": "sky-q-28", "script": "sky", "thema": "item",
+    "id": "sky-q-28",
+    "script": "sky",
+    "thema": "item",
     "frage": "Wie beschreibt der Hersteller das Tourniquet in Sky?",
-    "optionen": [{ "id": "a", "text": "Als vorübergehende Lösung bei Blutungen" }, { "id": "b", "text": "Als Mittel gegen Unterzuckerung" }, { "id": "c", "text": "Als Ersatz für die Blutinfusion" }, { "id": "d", "text": "Als Werkzeug zum Gips entfernen" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Als vorübergehende Lösung bei Blutungen"
+      },
+      {
+        "id": "b",
+        "text": "Als Mittel gegen Unterzuckerung"
+      },
+      {
+        "id": "c",
+        "text": "Als Ersatz für die Blutinfusion"
+      },
+      {
+        "id": "d",
+        "text": "Als Werkzeug zum Gips entfernen"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Das Tourniquet (Item tourniquet) gilt als vorübergehende Lösung; daneben gibt es Gaze- und Quick-Clot-Verbände.",
-    "entryRefs": ["sky-item-tourniquet"]
+    "entryRefs": [
+      "sky-item-tourniquet"
+    ]
   },
   {
-    "id": "sky-q-29", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-29",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was bewirkt die öffentliche Ersthilfe durch normale Spieler?",
-    "optionen": [{ "id": "a", "text": "Sie belebt den Patienten vollständig wieder" }, { "id": "b", "text": "Sie verlängert den Bleedout-Timer, einmal pro Patient" }, { "id": "c", "text": "Sie stoppt alle Blutungen" }, { "id": "d", "text": "Sie lässt sich beliebig oft wiederholen" }],
-    "richtig": ["b"],
-    "erklaerung": "Öffentliche Ersthilfe verlängert den Bleedout-Timer und ist pro Patient nur einmal möglich. Der Server kann eine Erste-Hilfe-Lizenz verlangen.",
-    "entryRefs": ["sky-beh-ersthilfe"]
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sie belebt den Patienten vollständig wieder"
+      },
+      {
+        "id": "b",
+        "text": "Sie verlängert den Bleedout-Timer, einmal pro Patient"
+      },
+      {
+        "id": "c",
+        "text": "Sie entfernt einen Gips"
+      },
+      {
+        "id": "d",
+        "text": "Sie lässt sich beliebig oft wiederholen"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
+    "erklaerung": "Öffentliche Ersthilfe verlängert den Bleedout-Timer um standardmäßig 5 Minuten und ist pro Patient nur einmal möglich. Der Server kann eine Erste-Hilfe-Lizenz verlangen.",
+    "entryRefs": [
+      "sky-beh-ersthilfe"
+    ]
   },
   {
-    "id": "sky-q-30", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-30",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Um wie viel verlängert die öffentliche Ersthilfe den Bleedout-Timer standardmäßig?",
-    "optionen": [{ "id": "a", "text": "1 Minute" }, { "id": "b", "text": "5 Minuten" }, { "id": "c", "text": "15 Minuten" }, { "id": "d", "text": "Unbegrenzt" }],
-    "richtig": ["b"],
-    "erklaerung": "Standard sind 5 Minuten, einmal pro Patient.",
-    "entryRefs": ["sky-beh-ersthilfe"]
+    "optionen": [
+      {
+        "id": "a",
+        "text": "1 Minute"
+      },
+      {
+        "id": "b",
+        "text": "5 Minuten"
+      },
+      {
+        "id": "c",
+        "text": "15 Minuten"
+      },
+      {
+        "id": "d",
+        "text": "Unbegrenzt"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
+    "erklaerung": "Die Ersthilfe verlängert den Bleedout-Timer um standardmäßig 5 Minuten, einmal pro Patient.",
+    "entryRefs": [
+      "sky-beh-ersthilfe"
+    ]
   },
   {
-    "id": "sky-q-31", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-31",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was passiert in Sky beim Anlegen eines Wearables nach dem Minigame?",
-    "optionen": [{ "id": "a", "text": "Der Server prüft die Aktion und ein Item wird verbraucht" }, { "id": "b", "text": "Nichts, Wearables kosten kein Item" }, { "id": "c", "text": "Der Patient wird automatisch ins Krankenhaus teleportiert" }, { "id": "d", "text": "Ein Admin muss bestätigen" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Der Server prüft die Aktion und ein Item wird verbraucht"
+      },
+      {
+        "id": "b",
+        "text": "Nichts, Wearables kosten kein Item"
+      },
+      {
+        "id": "c",
+        "text": "Der Patient wird automatisch ins Krankenhaus teleportiert"
+      },
+      {
+        "id": "d",
+        "text": "Ein Admin muss bestätigen"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Ablauf: Diagnose, Behandlungsmenü, Wearable wählen (beim Gips mit Dauer), Minigame, Serverprüfung, ein Item wird verbraucht.",
-    "entryRefs": ["sky-beh-wearable-ablauf"]
+    "entryRefs": [
+      "sky-beh-wearable-ablauf"
+    ]
   },
   {
-    "id": "sky-q-32", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-32",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was passiert, wenn auf dem Server gerade keine Spieler-Medics im Dienst sind?",
-    "optionen": [{ "id": "a", "text": "Verletzte können gar nicht versorgt werden" }, { "id": "b", "text": "NPC-Arzt und KI-Sanitäter können einspringen" }, { "id": "c", "text": "Alle Spieler werden automatisch wiederbelebt" }, { "id": "d", "text": "Der Bleedout-Timer stoppt" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Verletzte können gar nicht versorgt werden"
+      },
+      {
+        "id": "b",
+        "text": "NPC-Arzt und KI-Sanitäter können einspringen"
+      },
+      {
+        "id": "c",
+        "text": "Alle Spieler werden automatisch wiederbelebt"
+      },
+      {
+        "id": "d",
+        "text": "Der Bleedout-Timer stoppt"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Sky bringt einen NPC-Arzt und KI-Sanitäter für den Fall mit, dass keine Medics verfügbar sind.",
-    "entryRefs": ["sky-beh-npc"]
+    "entryRefs": [
+      "sky-beh-npc"
+    ]
   },
   {
-    "id": "sky-q-33", "script": "sky", "thema": "verletzung",
+    "id": "sky-q-33",
+    "script": "sky",
+    "thema": "verletzung",
     "frage": "Wie stellst du in Sky eine Fraktur fest?",
-    "optionen": [{ "id": "a", "text": "Per Röntgen, MRT oder CT" }, { "id": "b", "text": "Am Blutzuckerwert" }, { "id": "c", "text": "Mit dem Befehl /jobconfig" }, { "id": "d", "text": "Gar nicht, Frakturen gibt es in Sky nicht" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Per Röntgen, MRT oder CT"
+      },
+      {
+        "id": "b",
+        "text": "Am Blutzuckerwert"
+      },
+      {
+        "id": "c",
+        "text": "Mit dem Befehl /jobconfig"
+      },
+      {
+        "id": "d",
+        "text": "Gar nicht, Frakturen gibt es in Sky nicht"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Frakturen werden über Bildgebung erkannt: Röntgen, MRT oder CT.",
-    "entryRefs": ["sky-verl-fraktur", "sky-beh-bildgebung"]
+    "entryRefs": [
+      "sky-verl-fraktur",
+      "sky-beh-bildgebung"
+    ]
   },
   {
-    "id": "sky-q-34", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-34",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was bedeutet ein Gips am Bein für den Spieler? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "Bewegung mit Faktor 0.75" }, { "id": "b", "text": "Kein Sprinten" }, { "id": "c", "text": "Kein Springen" }, { "id": "d", "text": "Keine Waffen" }],
-    "richtig": ["a", "b", "c"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Bewegung mit Faktor 0.75"
+      },
+      {
+        "id": "b",
+        "text": "Kein Sprinten"
+      },
+      {
+        "id": "c",
+        "text": "Kein Springen"
+      },
+      {
+        "id": "d",
+        "text": "Keine Waffen"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b",
+      "c"
+    ],
     "erklaerung": "Beingips: Bewegung 0.75, kein Sprinten und kein Springen. Die Waffensperre gilt beim Armgips.",
-    "entryRefs": ["sky-beh-gips"]
+    "entryRefs": [
+      "sky-beh-gips"
+    ]
   },
   {
-    "id": "sky-q-35", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-35",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was ist mit einem Gips am Arm gesperrt?",
-    "optionen": [{ "id": "a", "text": "Sprinten" }, { "id": "b", "text": "Waffen und Nahkampf" }, { "id": "c", "text": "Fahrzeuge fahren" }, { "id": "d", "text": "Sprechen" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sprinten"
+      },
+      {
+        "id": "b",
+        "text": "Waffen und Nahkampf"
+      },
+      {
+        "id": "c",
+        "text": "Fahrzeuge fahren"
+      },
+      {
+        "id": "d",
+        "text": "Sprechen"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Mit einem Armgips kann der Spieler keine Waffen benutzen und nicht in den Nahkampf gehen.",
-    "entryRefs": ["sky-beh-gips"]
+    "entryRefs": [
+      "sky-beh-gips"
+    ]
   },
   {
-    "id": "sky-q-36", "script": "sky", "thema": "item",
+    "id": "sky-q-36",
+    "script": "sky",
+    "thema": "item",
     "frage": "Was brauchst du, um einen Gips wieder abzunehmen, und was passiert mit dem Werkzeug?",
-    "optionen": [{ "id": "a", "text": "Die Gipssäge (cast_saw); sie wird nicht verbraucht" }, { "id": "b", "text": "Die Gipssäge (cast_saw); sie wird verbraucht" }, { "id": "c", "text": "Eine Schere aus dem Inventar" }, { "id": "d", "text": "Den Befehl /removemobilityaid" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Die Gipssäge (cast_saw); sie wird nicht verbraucht"
+      },
+      {
+        "id": "b",
+        "text": "Die Gipssäge (cast_saw); sie wird verbraucht"
+      },
+      {
+        "id": "c",
+        "text": "Eine Schere aus dem Inventar"
+      },
+      {
+        "id": "d",
+        "text": "Den Befehl /removemobilityaid"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Zum Entfernen braucht der Medic die Gipssäge cast_saw. Sie ist ein Werkzeug und wird nicht verbraucht.",
-    "entryRefs": ["sky-beh-gips-entfernen", "sky-item-cast-saw"]
+    "entryRefs": [
+      "sky-beh-gips-entfernen",
+      "sky-item-cast-saw"
+    ]
   },
   {
-    "id": "sky-q-37", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-37",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Welche Gipsdauer ist in Sky voreingestellt?",
-    "optionen": [{ "id": "a", "text": "30 Minuten" }, { "id": "b", "text": "1440 Minuten" }, { "id": "c", "text": "Bis zur Entfernung" }, { "id": "d", "text": "10080 Minuten" }],
-    "richtig": ["c"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "30 Minuten"
+      },
+      {
+        "id": "b",
+        "text": "1440 Minuten"
+      },
+      {
+        "id": "c",
+        "text": "Bis zur Entfernung"
+      },
+      {
+        "id": "d",
+        "text": "10080 Minuten"
+      }
+    ],
+    "richtig": [
+      "c"
+    ],
     "erklaerung": "Standard ist „bis zur Entfernung“. Wählbar sind außerdem 30, 60, 120, 240, 480, 1440, 4320 und 10080 Minuten.",
-    "entryRefs": ["sky-beh-gips"]
+    "entryRefs": [
+      "sky-beh-gips"
+    ]
   },
   {
-    "id": "sky-q-38", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-38",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Welche Alternative zum Gips gibt es bei einem gebrochenen Arm?",
-    "optionen": [{ "id": "a", "text": "Schlinge / Schiene (splint)" }, { "id": "b", "text": "Halskrause (neck_brace)" }, { "id": "c", "text": "Tourniquet" }, { "id": "d", "text": "Rollstuhl" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Schlinge / Schiene (splint)"
+      },
+      {
+        "id": "b",
+        "text": "Halskrause (neck_brace)"
+      },
+      {
+        "id": "c",
+        "text": "Tourniquet"
+      },
+      {
+        "id": "d",
+        "text": "Rollstuhl"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Für den Arm gibt es neben dem Gips die Schlinge bzw. Schiene (splint).",
-    "entryRefs": ["sky-beh-schiene"]
+    "entryRefs": [
+      "sky-beh-schiene"
+    ]
   },
   {
-    "id": "sky-q-39", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-39",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Was bewirkt die Option autoFromFractures beim Anlegen eines Gipses?",
-    "optionen": [{ "id": "a", "text": "Eine passende Fraktur gilt als behandelt und der Schmerz wird normal gelindert" }, { "id": "b", "text": "Der Gips wird automatisch nach 30 Minuten entfernt" }, { "id": "c", "text": "Der Patient bekommt automatisch Morphin" }, { "id": "d", "text": "Es wird kein Item verbraucht" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Eine passende Fraktur gilt als behandelt und der Schmerz wird normal gelindert"
+      },
+      {
+        "id": "b",
+        "text": "Der Gips wird automatisch nach 30 Minuten entfernt"
+      },
+      {
+        "id": "c",
+        "text": "Der Patient bekommt automatisch Morphin"
+      },
+      {
+        "id": "d",
+        "text": "Es wird kein Item verbraucht"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Mit autoFromFractures werden passende Arm-, Bein-, Hand- oder Fußfrakturen beim Anlegen als behandelt markiert, der Schmerz wird normal gelindert.",
-    "entryRefs": ["sky-beh-gips"]
+    "entryRefs": [
+      "sky-beh-gips"
+    ]
   },
   {
-    "id": "sky-q-40", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-40",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Welche dieser Gipsdauern gibt es in Sky NICHT zur Auswahl?",
-    "optionen": [{ "id": "a", "text": "30 Minuten" }, { "id": "b", "text": "45 Minuten" }, { "id": "c", "text": "4320 Minuten" }, { "id": "d", "text": "480 Minuten" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "30 Minuten"
+      },
+      {
+        "id": "b",
+        "text": "45 Minuten"
+      },
+      {
+        "id": "c",
+        "text": "4320 Minuten"
+      },
+      {
+        "id": "d",
+        "text": "480 Minuten"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Wählbar sind 30, 60, 120, 240, 480, 1440, 4320 und 10080 Minuten oder bis zur Entfernung. 45 Minuten gibt es nicht.",
-    "entryRefs": ["sky-beh-gips"]
+    "entryRefs": [
+      "sky-beh-gips"
+    ]
   },
   {
-    "id": "sky-q-41", "script": "sky", "thema": "item",
+    "id": "sky-q-41",
+    "script": "sky",
+    "thema": "item",
     "frage": "In einer alten Anleitung steht das Item „gipsverband“. Wie heißt es in Version 2.56.0?",
-    "optionen": [{ "id": "a", "text": "cast_bandage" }, { "id": "b", "text": "splint" }, { "id": "c", "text": "torso_bandage" }, { "id": "d", "text": "pressure_bandage" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "cast_bandage"
+      },
+      {
+        "id": "b",
+        "text": "splint"
+      },
+      {
+        "id": "c",
+        "text": "torso_bandage"
+      },
+      {
+        "id": "d",
+        "text": "pressure_bandage"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Seit dem Umbau nach 2.34.x heißt gipsverband jetzt cast_bandage. Aus schiene wurde splint, aus torsobandage torso_bandage.",
-    "entryRefs": ["sky-item-alte-namen", "sky-item-cast-bandage"]
+    "entryRefs": [
+      "sky-item-alte-namen",
+      "sky-item-cast-bandage"
+    ]
   },
   {
-    "id": "sky-q-42", "script": "sky", "thema": "item",
+    "id": "sky-q-42",
+    "script": "sky",
+    "thema": "item",
     "frage": "Welche Items gehören in Sky zur Wundversorgung? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "gauze" }, { "id": "b", "text": "pressure_bandage" }, { "id": "c", "text": "quickclot" }, { "id": "d", "text": "tourniquet" }, { "id": "e", "text": "splint" }, { "id": "f", "text": "saline_infusion" }],
-    "richtig": ["a", "b", "c", "d"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "gauze"
+      },
+      {
+        "id": "b",
+        "text": "pressure_bandage"
+      },
+      {
+        "id": "c",
+        "text": "quickclot"
+      },
+      {
+        "id": "d",
+        "text": "tourniquet"
+      },
+      {
+        "id": "e",
+        "text": "splint"
+      },
+      {
+        "id": "f",
+        "text": "saline_infusion"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
     "erklaerung": "Wundversorgung: gauze, pressure_bandage, quickclot und tourniquet. splint ist ein Wearable, saline_infusion eine Infusion.",
-    "entryRefs": ["sky-item-uebersicht"]
+    "entryRefs": [
+      "sky-item-uebersicht"
+    ]
   },
   {
-    "id": "sky-q-43", "script": "sky", "thema": "item",
+    "id": "sky-q-43",
+    "script": "sky",
+    "thema": "item",
     "frage": "Welches Minigame nutzt Sky beim Anlegen der Sauerstoffmaske (oxygen_mask)?",
-    "optionen": [{ "id": "a", "text": "bandage_wrap" }, { "id": "b", "text": "Das Beatmungsbeutel-Minigame" }, { "id": "c", "text": "bullet_extraction" }, { "id": "d", "text": "Gar keins" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "bandage_wrap"
+      },
+      {
+        "id": "b",
+        "text": "Das Beatmungsbeutel-Minigame"
+      },
+      {
+        "id": "c",
+        "text": "bullet_extraction"
+      },
+      {
+        "id": "d",
+        "text": "Gar keins"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Die Sauerstoffmaske verwendet das Minigame des Beatmungsbeutels. bandage_wrap gilt für Gips, Schiene, Kopf-, Hals- und Torsoverband.",
-    "entryRefs": ["sky-item-oxygen-mask", "sky-beh-wearable-ablauf"]
+    "entryRefs": [
+      "sky-item-oxygen-mask",
+      "sky-beh-wearable-ablauf"
+    ]
   },
   {
-    "id": "sky-q-44", "script": "sky", "thema": "medikament",
+    "id": "sky-q-44",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Wofür ist bp_medication laut Item-Beschreibung gedacht?",
-    "optionen": [{ "id": "a", "text": "Um einen zu hohen Blutdruck zu senken" }, { "id": "b", "text": "Um den Blutdruck nach Blutverlust anzuheben" }, { "id": "c", "text": "Gegen Unterzuckerung" }, { "id": "d", "text": "Gegen Überdosen" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Um einen zu hohen Blutdruck zu senken"
+      },
+      {
+        "id": "b",
+        "text": "Um den Blutdruck nach Blutverlust anzuheben"
+      },
+      {
+        "id": "c",
+        "text": "Gegen Unterzuckerung"
+      },
+      {
+        "id": "d",
+        "text": "Gegen Überdosen"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "bp_medication senkt einen zu hohen Blutdruck. Nach Blutverlust ist die Blutinfusion richtig. Dosis und genaue Wirkung sind nicht dokumentiert.",
-    "entryRefs": ["sky-med-bp-medication", "sky-beh-blutinfusion"]
+    "entryRefs": [
+      "sky-med-bp-medication",
+      "sky-beh-blutinfusion"
+    ]
   },
   {
-    "id": "sky-q-45", "script": "sky", "thema": "medikament",
+    "id": "sky-q-45",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Wie beschreibt die Item-Referenz Adrenalin (epinephrine)?",
-    "optionen": [{ "id": "a", "text": "Als Notfallmedikament für kritische Patienten" }, { "id": "b", "text": "Als leichtes Schmerzmittel" }, { "id": "c", "text": "Als Mittel gegen Unterzuckerung" }, { "id": "d", "text": "Als Kühl-Item" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Als Notfallmedikament für kritische Patienten"
+      },
+      {
+        "id": "b",
+        "text": "Als leichtes Schmerzmittel"
+      },
+      {
+        "id": "c",
+        "text": "Als Mittel gegen Unterzuckerung"
+      },
+      {
+        "id": "d",
+        "text": "Als Kühl-Item"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "epinephrine ist laut Item-Beschreibung ein Notfallmedikament für kritische Patienten. Wirkung auf die Vitalwerte und Dosis sind nicht dokumentiert.",
-    "entryRefs": ["sky-med-epinephrine"]
+    "entryRefs": [
+      "sky-med-epinephrine"
+    ]
   },
   {
-    "id": "sky-q-46", "script": "sky", "thema": "medikament",
+    "id": "sky-q-46",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Welches Standard-Schmerzmittel ist laut Item-Beschreibung für sehr starke Schmerzen gedacht?",
-    "optionen": [{ "id": "a", "text": "ibuprofen" }, { "id": "b", "text": "morphine" }, { "id": "c", "text": "glucose" }, { "id": "d", "text": "bp_medication" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "ibuprofen"
+      },
+      {
+        "id": "b",
+        "text": "morphine"
+      },
+      {
+        "id": "c",
+        "text": "glucose"
+      },
+      {
+        "id": "d",
+        "text": "bp_medication"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Morphin steht für sehr starke Schmerzlinderung, Oxycodon ist ein starkes Opioid, Ibuprofen lindert Schmerzen und hemmt Entzündungen. Schmerzmittel sollen zur Situation passen.",
-    "entryRefs": ["sky-med-morphine", "sky-med-oxycodon", "sky-med-ibuprofen"]
+    "entryRefs": [
+      "sky-med-morphine",
+      "sky-med-oxycodon",
+      "sky-med-ibuprofen"
+    ]
   },
   {
-    "id": "sky-q-47", "script": "sky", "thema": "item",
+    "id": "sky-q-47",
+    "script": "sky",
+    "thema": "item",
     "frage": "Woher bekommt der Medic in Sky eine Trage?",
-    "optionen": [{ "id": "a", "text": "Aus dem Kofferraum des Fahrzeugs oder als Inventar-Item" }, { "id": "b", "text": "Nur per Admin-Befehl" }, { "id": "c", "text": "Gar nicht, Tragen gibt es nicht" }, { "id": "d", "text": "Nur aus dem Krankenhausbett" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Aus dem Kofferraum des Fahrzeugs oder als Inventar-Item"
+      },
+      {
+        "id": "b",
+        "text": "Nur per Admin-Befehl"
+      },
+      {
+        "id": "c",
+        "text": "Gar nicht, Tragen gibt es nicht"
+      },
+      {
+        "id": "d",
+        "text": "Nur aus dem Krankenhausbett"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Die Trage gibt es aus dem Kofferraum des Einsatzfahrzeugs oder als Item stretcher.",
-    "entryRefs": ["sky-beh-transport", "sky-item-mobilitaet"]
+    "entryRefs": [
+      "sky-beh-transport",
+      "sky-item-mobilitaet"
+    ]
   },
   {
-    "id": "sky-q-48", "script": "sky", "thema": "medikament",
+    "id": "sky-q-48",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Wer darf die Beispiel-Infusion fentanyl benutzen und wie wird sie angewendet?",
-    "optionen": [{ "id": "a", "text": "Jeder, aus dem Inventar an sich selbst" }, { "id": "b", "text": "Nur Medics im Dienst, über das Behandlungsmenü am Patienten" }, { "id": "c", "text": "Nur Admins per Befehl" }, { "id": "d", "text": "Nur der Patient selbst" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Jeder, aus dem Inventar an sich selbst"
+      },
+      {
+        "id": "b",
+        "text": "Nur Medics im Dienst, über das Behandlungsmenü am Patienten"
+      },
+      {
+        "id": "c",
+        "text": "Nur Admins per Befehl"
+      },
+      {
+        "id": "d",
+        "text": "Nur der Patient selbst"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "fentanyl hat lockAccess an: nur Medics im Dienst, Anwendung über das Behandlungsmenü am Patienten.",
-    "entryRefs": ["sky-med-fentanyl"]
+    "entryRefs": [
+      "sky-med-fentanyl"
+    ]
   },
   {
-    "id": "sky-q-49", "script": "sky", "thema": "medikament",
+    "id": "sky-q-49",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Was gilt für das Beispiel-Medikament vomex?",
-    "optionen": [{ "id": "a", "text": "Schmerz −2, jeder darf es nutzen, Anwendung aus dem Inventar an sich selbst" }, { "id": "b", "text": "Schmerz −8, nur Medics, Infusion über 5 Minuten" }, { "id": "c", "text": "Belebt nach 6 Sekunden wieder" }, { "id": "d", "text": "Hebt den Blutzucker" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Schmerz −2, jeder darf es nutzen, Anwendung aus dem Inventar an sich selbst"
+      },
+      {
+        "id": "b",
+        "text": "Schmerz −8, nur Medics, Infusion über 5 Minuten"
+      },
+      {
+        "id": "c",
+        "text": "Belebt nach 6 Sekunden wieder"
+      },
+      {
+        "id": "d",
+        "text": "Hebt den Blutzucker"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "vomex ist eine Einmalgabe mit Schmerz −2, lockAccess aus, angewendet aus dem Inventar an sich selbst. Schmerz −8 und 5 Minuten gehören zu fentanyl.",
-    "entryRefs": ["sky-med-vomex", "sky-med-fentanyl"]
+    "entryRefs": [
+      "sky-med-vomex",
+      "sky-med-fentanyl"
+    ]
   },
   {
-    "id": "sky-q-50", "script": "sky", "thema": "medikament",
+    "id": "sky-q-50",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Was trifft auf den Beispiel-Defibrillator zu? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "Er wird nicht verbraucht" }, { "id": "b", "text": "Er belebt das Ziel nach 6 Sekunden wieder" }, { "id": "c", "text": "Jeder Spieler darf ihn nutzen" }, { "id": "d", "text": "Er hebt den Blutzucker" }],
-    "richtig": ["a", "b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Er wird nicht verbraucht"
+      },
+      {
+        "id": "b",
+        "text": "Er belebt das Ziel nach 6 Sekunden wieder"
+      },
+      {
+        "id": "c",
+        "text": "Jeder Spieler darf ihn nutzen"
+      },
+      {
+        "id": "d",
+        "text": "Er hebt den Blutzucker"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b"
+    ],
     "erklaerung": "Der Defibrillator (Typ custom) ist wiederverwendbar, nur für Medics, die Anwendung dauert 8 Sekunden und belebt nach 6 Sekunden wieder.",
-    "entryRefs": ["sky-med-defibrillator"]
+    "entryRefs": [
+      "sky-med-defibrillator"
+    ]
   },
   {
-    "id": "sky-q-51", "script": "sky", "thema": "medikament",
+    "id": "sky-q-51",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Wo legt ein Server eigene Medikamente für Sky an?",
-    "optionen": [{ "id": "a", "text": "In config/custom_medications.lua" }, { "id": "b", "text": "Mit dem Befehl /insurance" }, { "id": "c", "text": "Im Vitals-Tablet" }, { "id": "d", "text": "Gar nicht, die Liste ist fest" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "In config/custom_medications.lua"
+      },
+      {
+        "id": "b",
+        "text": "Mit dem Befehl /insurance"
+      },
+      {
+        "id": "c",
+        "text": "Im Vitals-Tablet"
+      },
+      {
+        "id": "d",
+        "text": "Gar nicht, die Liste ist fest"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Custom-Medikamente stehen in config/custom_medications.lua. Die Beispiele vomex, fentanyl, defibrillator und kuehlpack gibt es nur, solange sie dort konfiguriert sind.",
-    "entryRefs": ["sky-med-custom"]
+    "entryRefs": [
+      "sky-med-custom"
+    ]
   },
   {
-    "id": "sky-q-52", "script": "sky", "thema": "medikament",
+    "id": "sky-q-52",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Wie lange läuft die Beispiel-Infusion fentanyl?",
-    "optionen": [{ "id": "a", "text": "2 Sekunden" }, { "id": "b", "text": "5 Minuten, mit einem Tick pro Sekunde" }, { "id": "c", "text": "1 Stunde" }, { "id": "d", "text": "Bis zur Entfernung" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "2 Sekunden"
+      },
+      {
+        "id": "b",
+        "text": "5 Minuten, mit einem Tick pro Sekunde"
+      },
+      {
+        "id": "c",
+        "text": "1 Stunde"
+      },
+      {
+        "id": "d",
+        "text": "Bis zur Entfernung"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Die Infusion läuft 5 Minuten mit einem Tick pro Sekunde; die Wirkdauer beträgt 300 Sekunden.",
-    "entryRefs": ["sky-med-fentanyl"]
+    "entryRefs": [
+      "sky-med-fentanyl"
+    ]
   },
   {
-    "id": "sky-q-53", "script": "sky", "thema": "medikament",
+    "id": "sky-q-53",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Was steuert die Einstellung lockAccess bei einem Custom-Medikament?",
-    "optionen": [{ "id": "a", "text": "Ob nur Medics im Dienst es nutzen dürfen" }, { "id": "b", "text": "Wie viel Schmerz es lindert" }, { "id": "c", "text": "Ob es eine Überdosis gibt" }, { "id": "d", "text": "Den Preis im Shop" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Ob nur Medics im Dienst es nutzen dürfen"
+      },
+      {
+        "id": "b",
+        "text": "Wie viel Schmerz es lindert"
+      },
+      {
+        "id": "c",
+        "text": "Ob es eine Überdosis gibt"
+      },
+      {
+        "id": "d",
+        "text": "Den Preis im Shop"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "lockAccess an heißt: nur Medics im Dienst (wie bei fentanyl). Bei vomex ist es aus, deshalb darf jeder es nutzen.",
-    "entryRefs": ["sky-med-custom", "sky-med-vomex", "sky-med-fentanyl"]
+    "entryRefs": [
+      "sky-med-custom",
+      "sky-med-vomex",
+      "sky-med-fentanyl"
+    ]
   },
   {
-    "id": "sky-q-54", "script": "sky", "thema": "medikament",
+    "id": "sky-q-54",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Mit welchem Zusatz-Script funktioniert Narcan in Sky?",
-    "optionen": [{ "id": "a", "text": "Sky Crime System" }, { "id": "b", "text": "ESX Legacy allein" }, { "id": "c", "text": "Ohne Zusatz-Script" }, { "id": "d", "text": "Nur mit einem NPC-Arzt" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Sky Crime System"
+      },
+      {
+        "id": "b",
+        "text": "ESX Legacy allein"
+      },
+      {
+        "id": "c",
+        "text": "Ohne Zusatz-Script"
+      },
+      {
+        "id": "d",
+        "text": "Nur mit einem NPC-Arzt"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Narcan behandelt Überdosen aus dem Sky Crime System und funktioniert nur zusammen damit.",
-    "entryRefs": ["sky-med-narcan", "sky-verl-ueberdosis"]
+    "entryRefs": [
+      "sky-med-narcan",
+      "sky-verl-ueberdosis"
+    ]
   },
   {
-    "id": "sky-q-55", "script": "sky", "thema": "medikament",
+    "id": "sky-q-55",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Ab welchen Versionen ist die Narcan-Behandlung verfügbar?",
-    "optionen": [{ "id": "a", "text": "Ambulance Job 2.40.0 und Crime System 0.4.0" }, { "id": "b", "text": "Ambulance Job 2.19.0 und Crime System 0.1.0" }, { "id": "c", "text": "Ambulance Job 2.56.0 und Crime System 1.0.0" }, { "id": "d", "text": "In jeder Version" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Ambulance Job 2.40.0 und Crime System 0.4.0"
+      },
+      {
+        "id": "b",
+        "text": "Ambulance Job 2.19.0 und Crime System 0.1.0"
+      },
+      {
+        "id": "c",
+        "text": "Ambulance Job 2.56.0 und Crime System 1.0.0"
+      },
+      {
+        "id": "d",
+        "text": "In jeder Version"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "Laut Installationsseite braucht es Ambulance Job ab 2.40.0 und Crime System ab 0.4.0.",
-    "entryRefs": ["sky-med-narcan", "sky-beh-narcan"]
+    "entryRefs": [
+      "sky-med-narcan",
+      "sky-beh-narcan"
+    ]
   },
   {
-    "id": "sky-q-56", "script": "sky", "thema": "medikament",
+    "id": "sky-q-56",
+    "script": "sky",
+    "thema": "medikament",
     "frage": "Wie viel Narcan wird bei einer Überdosis-Behandlung verbraucht?",
-    "optionen": [{ "id": "a", "text": "Keins, Narcan ist wiederverwendbar" }, { "id": "b", "text": "Ein Narcan pro erfolgreicher Behandlung" }, { "id": "c", "text": "Drei Narcan pro Behandlung" }, { "id": "d", "text": "So viele, bis der Puls über 100 ist" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Keins, Narcan ist wiederverwendbar"
+      },
+      {
+        "id": "b",
+        "text": "Ein Narcan pro erfolgreicher Behandlung"
+      },
+      {
+        "id": "c",
+        "text": "Drei Narcan pro Behandlung"
+      },
+      {
+        "id": "d",
+        "text": "So viele, bis der Puls über 100 ist"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Pro erfolgreicher Behandlung wird ein Narcan verbraucht. Eine Überdosis-Wirkung von Narcan selbst ist nicht dokumentiert.",
-    "entryRefs": ["sky-med-narcan"]
+    "entryRefs": [
+      "sky-med-narcan"
+    ]
   },
   {
-    "id": "sky-q-57", "script": "sky", "thema": "behandlung",
+    "id": "sky-q-57",
+    "script": "sky",
+    "thema": "behandlung",
     "frage": "Wer gibt Narcan und über welchen Weg?",
-    "optionen": [{ "id": "a", "text": "Jeder Spieler aus dem Inventar" }, { "id": "b", "text": "Ein Medic im Dienst über das Diagnose-Menü" }, { "id": "c", "text": "Ein Admin per /revive" }, { "id": "d", "text": "Der NPC-Arzt automatisch" }],
-    "richtig": ["b"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Jeder Spieler aus dem Inventar"
+      },
+      {
+        "id": "b",
+        "text": "Ein Medic im Dienst über das Diagnose-Menü"
+      },
+      {
+        "id": "c",
+        "text": "Ein Admin per /revive"
+      },
+      {
+        "id": "d",
+        "text": "Der NPC-Arzt automatisch"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
     "erklaerung": "Narcan setzt ein Medic im Dienst über das Diagnose-Menü am Patienten ein.",
-    "entryRefs": ["sky-beh-narcan"]
+    "entryRefs": [
+      "sky-beh-narcan"
+    ]
   },
   {
-    "id": "sky-q-58", "script": "sky", "thema": "befehl",
+    "id": "sky-q-58",
+    "script": "sky",
+    "thema": "befehl",
     "frage": "Du öffnest als Admin /jobconfig. Welchen Bereich wählst du für das Ambulance-Script?",
-    "optionen": [{ "id": "a", "text": "„Ambulance Jobs“" }, { "id": "b", "text": "„Hospital Beds“" }, { "id": "c", "text": "„Crime System“" }, { "id": "d", "text": "„Insurance“" }],
-    "richtig": ["a"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "„Ambulance Jobs“"
+      },
+      {
+        "id": "b",
+        "text": "„Hospital Beds“"
+      },
+      {
+        "id": "c",
+        "text": "„Crime System“"
+      },
+      {
+        "id": "d",
+        "text": "„Insurance“"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
     "erklaerung": "/jobconfig öffnet den Konfigurator; dort ist „Ambulance Jobs“ der richtige Bereich.",
-    "entryRefs": ["sky-cmd-jobconfig"]
+    "entryRefs": [
+      "sky-cmd-jobconfig"
+    ]
   },
   {
-    "id": "sky-q-59", "script": "sky", "thema": "befehl",
+    "id": "sky-q-59",
+    "script": "sky",
+    "thema": "befehl",
     "frage": "Welcher dieser Befehle ist laut Doku ein Spielerbefehl und kein Admin-Befehl?",
-    "optionen": [{ "id": "a", "text": "/revive" }, { "id": "b", "text": "/insurance" }, { "id": "c", "text": "/setboss" }, { "id": "d", "text": "/refunds" }],
-    "richtig": ["b"],
-    "erklaerung": "/insurance ist als Spielerbefehl dokumentiert; die übrigen sind Admin-Befehle.",
-    "entryRefs": ["sky-cmd-sonstige", "sky-cmd-revive"]
+    "optionen": [
+      {
+        "id": "a",
+        "text": "/revive"
+      },
+      {
+        "id": "b",
+        "text": "/insurance"
+      },
+      {
+        "id": "c",
+        "text": "/setboss"
+      },
+      {
+        "id": "d",
+        "text": "/refunds"
+      }
+    ],
+    "richtig": [
+      "b"
+    ],
+    "erklaerung": "/insurance öffnet das Krankenversicherungs-Menü und ist als Spielerbefehl dokumentiert; /revive, /setboss und /refunds sind Admin-Befehle.",
+    "entryRefs": [
+      "sky-cmd-sonstige",
+      "sky-cmd-revive"
+    ]
   },
   {
-    "id": "sky-q-60", "script": "sky", "thema": "befehl",
+    "id": "sky-q-60",
+    "script": "sky",
+    "thema": "befehl",
     "frage": "Ein Spieler hängt im Rollstuhl fest. Mit welchem Admin-Befehl entfernst du die Mobilitätshilfe?",
-    "optionen": [{ "id": "a", "text": "/removemobilityaid id" }, { "id": "b", "text": "/kill id" }, { "id": "c", "text": "/stretchereditor" }, { "id": "d", "text": "/hospitalbeds" }],
-    "richtig": ["a"],
-    "erklaerung": "/removemobilityaid id entfernt eine Mobilitätshilfe wie Krücke oder Rollstuhl.",
-    "entryRefs": ["sky-cmd-props", "sky-beh-mobilitaet"]
+    "optionen": [
+      {
+        "id": "a",
+        "text": "/removemobilityaid id"
+      },
+      {
+        "id": "b",
+        "text": "/kill id"
+      },
+      {
+        "id": "c",
+        "text": "/stretchereditor (Tragen-Editor für ein Fahrzeugmodell)"
+      },
+      {
+        "id": "d",
+        "text": "/hospitalbeds"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "/removemobilityaid id nimmt einem Spieler Krücke oder Rollstuhl ab. /kill tötet, /stretchereditor öffnet den Tragen-Editor für ein Fahrzeugmodell, /hospitalbeds ist ein Legacy-Befehl für Krankenhausbetten.",
+    "entryRefs": [
+      "sky-cmd-props",
+      "sky-beh-mobilitaet"
+    ]
   },
   {
-    "id": "sky-q-61", "script": "sky", "thema": "befehl",
+    "id": "sky-q-61",
+    "script": "sky",
+    "thema": "befehl",
     "frage": "Welche Gruppen dürfen die Admin-Befehle standardmäßig nutzen?",
-    "optionen": [{ "id": "a", "text": "god, superadmin, admin" }, { "id": "b", "text": "Alle Spieler" }, { "id": "c", "text": "Nur Medics im Dienst" }, { "id": "d", "text": "Nur der Server-Owner" }],
-    "richtig": ["a"],
-    "erklaerung": "Die Berechtigungen stehen in Config.CommandPermissions; Standard sind god, superadmin und admin.",
-    "entryRefs": ["sky-cmd-revive"]
+    "optionen": [
+      {
+        "id": "a",
+        "text": "god, superadmin, admin"
+      },
+      {
+        "id": "b",
+        "text": "Alle Spieler"
+      },
+      {
+        "id": "c",
+        "text": "Nur Medics im Dienst"
+      },
+      {
+        "id": "d",
+        "text": "Nur der Server-Owner"
+      }
+    ],
+    "richtig": [
+      "a"
+    ],
+    "erklaerung": "Die Berechtigungen stehen in config/config.lua unter Config.CommandPermissions; Standardgruppen sind god, superadmin und admin. Nur /insurance ist ein Spielerbefehl.",
+    "entryRefs": [
+      "sky-cmd-revive"
+    ]
   },
   {
-    "id": "sky-q-62", "script": "sky", "thema": "befehl",
+    "id": "sky-q-62",
+    "script": "sky",
+    "thema": "befehl",
     "frage": "Was lässt sich über /jobconfig an- und ausschalten? (Mehrere Antworten)",
-    "optionen": [{ "id": "a", "text": "Blutung" }, { "id": "b", "text": "Frakturen" }, { "id": "c", "text": "Todes-Timeout" }, { "id": "d", "text": "Die Narcan-Dosis" }],
-    "richtig": ["a", "b", "c"],
+    "optionen": [
+      {
+        "id": "a",
+        "text": "Blutung"
+      },
+      {
+        "id": "b",
+        "text": "Frakturen"
+      },
+      {
+        "id": "c",
+        "text": "Todes-Timeout"
+      },
+      {
+        "id": "d",
+        "text": "Die Narcan-Dosis"
+      }
+    ],
+    "richtig": [
+      "a",
+      "b",
+      "c"
+    ],
     "erklaerung": "Schaltbar sind unter anderem Blutung, Schmerz, Frakturen, K.o., Todes-Timeout und der bewusste Blutdruck. Eine Narcan-Dosis ist dort nicht dokumentiert.",
-    "entryRefs": ["sky-cmd-jobconfig"]
+    "entryRefs": [
+      "sky-cmd-jobconfig"
+    ]
   }
 ]
