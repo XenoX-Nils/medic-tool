@@ -1,0 +1,352 @@
+[
+  {
+    "id": "sky-s-messer",
+    "script": "sky",
+    "titel": "Messerstich am Oberkörper",
+    "lage": "Nach einem Streit liegt ein Spieler mit einer Stichwunde am Oberkörper auf dem Gehweg. Er blutet stark, reagiert aber noch auf Ansprache.",
+    "startVitals": { "puls": 125, "sys": 92, "dia": 58, "spo2": 96, "bewusstsein": "ansprechbar" },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Du kommst an. Womit beginnst du?",
+        "optionen": [
+          { "id": "a", "text": "Patient diagnostizieren und Vitalwerte messen", "richtig": true, "feedback": "Richtig. Erst wissen, was los ist, dann behandeln.", "soImScript": "Patient in der Nähe diagnostizieren; die Vitalwerte misst du per Minigame, das Vitals-Tablet zeigt sie laufend an." },
+          { "id": "b", "text": "Einen Admin bitten, /revive zu nutzen", "richtig": false, "feedback": "/revive ist ein Admin-Werkzeug, keine Behandlung im Rollenspiel.", "delta": { "sys": -6, "dia": -4, "puls": 5 } },
+          { "id": "c", "text": "Glukose geben", "richtig": false, "feedback": "Glukose ist für kritisch niedrigen Blutzucker durch Hunger gedacht, nicht für eine Blutung.", "delta": { "sys": -6, "dia": -4, "puls": 5 } }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Wo ist die Verletzung?",
+        "befunde": [{ "part": "torso", "entryRef": "sky-verl-wunde" }]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die offene Wunde am Oberkörper blutet. Was tust du zuerst an der Wunde?",
+        "part": "torso",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-verband", "richtig": true, "feedback": "Richtig. Ein Verband stoppt die Blutung dieser Wunde.", "soImScript": "Verband an der Wunde anlegen; das Bandagieren läuft als Minigame. Zur Wundversorgung gibt es gauze, pressure_bandage und quickclot." },
+          { "id": "b", "entryRef": "sky-beh-glukose", "richtig": false, "feedback": "Glukose hilft bei Unterzuckerung, die Wunde blutet weiter.", "soImScript": "Glukose ist im Script für kritisch niedrigen Blutzucker vorgesehen.", "delta": { "sys": -6, "dia": -4, "puls": 5 } },
+          { "id": "c", "entryRef": "sky-beh-gips", "richtig": false, "feedback": "Ein Gips ist für Frakturen an Arm oder Bein, nicht für eine blutende Wunde.", "soImScript": "Der Gips wird über das Behandlungsmenü an Arm oder Bein angelegt.", "delta": { "sys": -6, "dia": -4, "puls": 5 } }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Blutung steht, aber der Blutdruck ist durch den Blutverlust niedrig. Was hilft jetzt?",
+        "part": "torso",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-blutinfusion", "richtig": true, "feedback": "Richtig. Die Blutinfusion stellt den Blutdruck nach Blutverlust wieder her.", "soImScript": "Blutinfusion mit dem Item blood_infusion geben." },
+          { "id": "b", "entryRef": "sky-med-bp-medication", "richtig": false, "kritisch": true, "feedback": "Gefährlich: bp_medication soll einen zu hohen Blutdruck senken. Hier ist er ohnehin zu niedrig.", "soImScript": "bp_medication ist laut Item-Beschreibung gegen zu hohen Blutdruck gedacht.", "delta": { "sys": -8, "dia": -5, "puls": 8 } },
+          { "id": "c", "entryRef": "sky-beh-kochsalz", "richtig": false, "feedback": "Die Kochsalzinfusion ist die Behandlung beim Pulsabfall durch Durst. Nach Blutverlust gehört Blut in die Vene.", "soImScript": "saline_infusion ist im Script für den Pulsabfall durch Durst vorgesehen.", "delta": { "sys": -6, "dia": -4 } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Die Infusion läuft. Wie behältst du den Zustand im Blick?",
+        "optionen": [
+          { "id": "a", "text": "Vitalwerte mit dem Vitals-Tablet überwachen", "richtig": true, "feedback": "Richtig. So siehst du, ob der Blutdruck wieder steigt.", "soImScript": "Vitals-Tablet zur Überwachung nutzen." },
+          { "id": "b", "text": "Nichts mehr tun, der Fall ist erledigt", "richtig": false, "feedback": "Ohne Kontrolle merkst du nicht, ob sich der Patient erholt.", "delta": { "sys": -4, "dia": -2 } }
+        ]
+      }
+    ],
+    "entryRefs": ["sky-verl-wunde", "sky-verl-blutung", "sky-beh-verband", "sky-beh-blutinfusion", "sky-beh-vitals-tablet"]
+  },
+  {
+    "id": "sky-s-ertrinken",
+    "script": "sky",
+    "titel": "Aus dem Wasser gezogen",
+    "lage": "Am Strand wurde ein Schwimmer bewusstlos aus dem Wasser geholt. Er atmet kaum, die Lippen sind bläulich.",
+    "startVitals": { "puls": 52, "sys": 98, "dia": 62, "spo2": 72, "bewusstsein": "bewusstlos" },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Zu welcher Todesursachen-Gruppe gehört dieser Fall?",
+        "optionen": [
+          { "id": "a", "text": "Kritisch niedriger Sauerstoff", "richtig": true, "feedback": "Richtig. Ertrinken führt zu Sauerstoffmangel." },
+          { "id": "b", "text": "Starke Blutung", "richtig": false, "feedback": "Es gibt keine Hinweise auf eine Blutung. Ertrinken gehört zum Sauerstoffmangel.", "delta": { "spo2": -4 } },
+          { "id": "c", "text": "Kritischer Pulsabfall durch Durst", "richtig": false, "feedback": "Durst passt nicht zur Lage. Ertrinken gehört zum Sauerstoffmangel.", "delta": { "spo2": -4 } }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Wo liegt das Problem?",
+        "befunde": [{ "part": "kopf", "entryRef": "sky-tod-sauerstoff" }]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Sättigung ist kritisch niedrig. Was setzt du ein?",
+        "part": "kopf",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-beatmung", "richtig": true, "feedback": "Richtig. Der Beatmungsbeutel stellt die Beatmung wieder her und hebt die Atemwerte.", "soImScript": "Beatmungsbeutel (bag_valve_mask) am Patienten einsetzen." },
+          { "id": "b", "entryRef": "sky-beh-blutinfusion", "richtig": false, "feedback": "Eine Blutinfusion ersetzt Blut, sie hilft nicht gegen Sauerstoffmangel.", "soImScript": "blood_infusion ist für Blutverlust vorgesehen.", "delta": { "spo2": -5, "puls": -4 } },
+          { "id": "c", "entryRef": "sky-beh-glukose", "richtig": false, "feedback": "Glukose ist für Unterzuckerung gedacht.", "soImScript": "Glukose ist für kritisch niedrigen Blutzucker vorgesehen.", "delta": { "spo2": -5, "puls": -4 } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Woran erkennst du auf dem Vitals-Tablet, dass die Behandlung wirkt?",
+        "optionen": [
+          { "id": "a", "text": "Die SpO₂ steigt wieder an", "richtig": true, "feedback": "Richtig. Der Beatmungsbeutel hebt die Atemwerte.", "soImScript": "Vitals-Tablet: Anzeige „x% SpO2“ beobachten." },
+          { "id": "b", "text": "Der Blutzucker steigt", "richtig": false, "feedback": "Der Blutzucker hat mit diesem Fall nichts zu tun.", "delta": { "spo2": -3 } },
+          { "id": "c", "text": "Der Blutdruck fällt auf 0/0", "richtig": false, "kritisch": true, "feedback": "0/0 bedeutet Herzstillstand, das wäre kein Erfolg.", "delta": { "spo2": -3 } }
+        ]
+      }
+    ],
+    "entryRefs": ["sky-tod-sauerstoff", "sky-beh-beatmung", "sky-vital-spo2", "sky-beh-vitals-tablet"]
+  },
+  {
+    "id": "sky-s-durst",
+    "script": "sky",
+    "titel": "Zusammenbruch nach Wüstenfahrt",
+    "lage": "Ein Trucker ist nach einer langen Fahrt durch die Wüste ohne Getränke an seiner Raststätte zusammengebrochen. Er ist nicht ansprechbar, der Puls ist sehr langsam.",
+    "startVitals": { "puls": 34, "sys": 104, "dia": 66, "spo2": 95, "bewusstsein": "bewusstlos" },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Was ist hier die wahrscheinliche Ursache in Sky?",
+        "optionen": [
+          { "id": "a", "text": "Kritischer Pulsabfall durch Durst", "richtig": true, "feedback": "Richtig. Durst lässt in Sky den Puls kritisch fallen." },
+          { "id": "b", "text": "Blutverlust", "richtig": false, "feedback": "Es gibt keine Wunde und der Blutdruck ist nicht abgestürzt.", "delta": { "puls": -3 } },
+          { "id": "c", "text": "Unterzuckerung durch Hunger", "richtig": false, "feedback": "Hunger senkt den Blutzucker. Hier ist der Puls das Problem, und der Patient hatte nichts zu trinken.", "delta": { "puls": -3 } }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten und prüfe den Kreislauf.",
+        "befunde": [{ "part": "torso", "entryRef": "sky-tod-puls" }]
+      },
+      {
+        "kind": "treat",
+        "frage": "Der Puls ist kritisch niedrig. Welche Behandlung wählst du?",
+        "part": "torso",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-kochsalz", "richtig": true, "feedback": "Richtig. Die Kochsalzinfusion stabilisiert den Patienten nach dem Pulsabfall.", "soImScript": "Kochsalzinfusion mit dem Item saline_infusion geben." },
+          { "id": "b", "entryRef": "sky-beh-blutinfusion", "richtig": false, "feedback": "Die Blutinfusion ist für Blutverlust gedacht, nicht für Durst.", "soImScript": "blood_infusion ist für Blutverlust vorgesehen.", "delta": { "puls": -4 } },
+          { "id": "c", "entryRef": "sky-beh-beatmung", "richtig": false, "feedback": "Die Sättigung ist in Ordnung; der Beatmungsbeutel löst das Pulsproblem nicht.", "soImScript": "bag_valve_mask ist für Sauerstoffmangel vorgesehen.", "delta": { "puls": -4 } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Der Patient ist nach der Infusion stabil. Wie geht es weiter?",
+        "optionen": [
+          { "id": "a", "text": "Wiederbelebung ohne CPR", "richtig": true, "feedback": "Richtig. Nach der Stabilisierung mit Kochsalz braucht es keine CPR." },
+          { "id": "b", "text": "CPR beginnen", "richtig": false, "feedback": "CPR ist für die Asystolie nach Blutverlust vorgesehen. Nach dem Pulsabfall durch Durst wird ohne CPR wiederbelebt.", "delta": { "puls": -3 } },
+          { "id": "c", "text": "Zusätzlich Adrenalin geben", "richtig": false, "feedback": "Für diesen Fall ist Adrenalin nicht dokumentiert. Die Doku sieht Kochsalz und danach Wiederbelebung ohne CPR vor.", "delta": { "puls": -3 } }
+        ]
+      }
+    ],
+    "entryRefs": ["sky-tod-puls", "sky-beh-kochsalz", "sky-vital-puls", "sky-beh-cpr"]
+  },
+  {
+    "id": "sky-s-hunger",
+    "script": "sky",
+    "titel": "Kollaps nach tagelangem Hungern",
+    "lage": "Ein Spieler hat seit Langem nichts gegessen und ist vor einem Supermarkt zusammengesackt. Er reagiert nur noch auf Schmerzreize.",
+    "startVitals": { "puls": 92, "sys": 112, "dia": 72, "spo2": 97, "bewusstsein": "schmerz" },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Welcher Vitalwert ist bei Hunger in Sky betroffen?",
+        "optionen": [
+          { "id": "a", "text": "Der Blutzucker", "richtig": true, "feedback": "Richtig. Hunger senkt den Blutzucker." },
+          { "id": "b", "text": "Der Blutdruck", "richtig": false, "feedback": "Der Blutdruck fällt in Sky nur durch Blutverlust.", "delta": { "puls": 4 } },
+          { "id": "c", "text": "Die SpO₂", "richtig": false, "feedback": "Sauerstoffmangel entsteht durch Ertrinken, Gas oder Rauch, nicht durch Hunger.", "delta": { "puls": 4 } }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten und miss die Werte.",
+        "befunde": [{ "part": "arm-links", "entryRef": "sky-vital-blutzucker" }]
+      },
+      {
+        "kind": "treat",
+        "frage": "Der Blutzucker ist kritisch niedrig. Was gibst du?",
+        "part": "arm-links",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-glukose", "richtig": true, "feedback": "Richtig. Glukose ist die Behandlung bei kritisch niedrigem Blutzucker.", "soImScript": "Glukose mit dem Item glucose geben. Wie stark der Wert steigt, ist nicht dokumentiert." },
+          { "id": "b", "entryRef": "sky-med-narcan", "richtig": false, "feedback": "Narcan behandelt Überdosen aus dem Sky Crime System, keine Unterzuckerung.", "soImScript": "narcan gibt ein Medic im Dienst über das Diagnose-Menü bei Überdosen.", "delta": { "puls": 5, "bewusstsein": "bewusstlos" } },
+          { "id": "c", "entryRef": "sky-med-bp-medication", "richtig": false, "feedback": "bp_medication soll zu hohen Blutdruck senken; das Problem ist hier der Blutzucker.", "soImScript": "bp_medication ist gegen zu hohen Blutdruck gedacht.", "delta": { "puls": 5, "bewusstsein": "bewusstlos" } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Wie prüfst du, ob die Glukose gewirkt hat?",
+        "optionen": [
+          { "id": "a", "text": "Blutzucker erneut messen und auf dem Vitals-Tablet verfolgen", "richtig": true, "feedback": "Richtig. Der Wert in mg/dL zeigt dir, ob es aufwärts geht.", "soImScript": "Vitals per Minigame messen, Verlauf auf dem Vitals-Tablet." },
+          { "id": "b", "text": "Röntgenbild machen", "richtig": false, "feedback": "Bildgebung dient der Frakturerkennung, nicht der Blutzuckerkontrolle.", "delta": { "puls": 3 } }
+        ]
+      }
+    ],
+    "entryRefs": ["sky-tod-blutzucker", "sky-vital-blutzucker", "sky-beh-glukose", "sky-beh-vitals-tablet"]
+  },
+  {
+    "id": "sky-s-beinbruch",
+    "script": "sky",
+    "titel": "Motorradsturz mit Beinverletzung",
+    "lage": "Ein Motorradfahrer ist in einer Kurve gestürzt. Er ist wach, klagt über starke Schmerzen im rechten Bein und kann nicht aufstehen. Äußerlich blutet nichts.",
+    "startVitals": { "puls": 108, "sys": 132, "dia": 84, "spo2": 98, "bewusstsein": "wach" },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Du vermutest einen Bruch. Wie sicherst du die Diagnose in Sky?",
+        "optionen": [
+          { "id": "a", "text": "Mit Röntgen, MRT oder CT", "richtig": true, "feedback": "Richtig. Frakturen werden über Bildgebung erkannt.", "soImScript": "Bildgebung nutzen: Röntgen, MRT oder CT." },
+          { "id": "b", "text": "Am Blutzuckerwert", "richtig": false, "feedback": "Der Blutzucker sagt nichts über einen Knochenbruch.", "delta": { "puls": 4 } },
+          { "id": "c", "text": "Gar nicht, einfach einen Gips anlegen", "richtig": false, "feedback": "Ohne Diagnose weißt du nicht, ob und wo ein Bruch vorliegt.", "delta": { "puls": 4 } }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Wo zeigt die Bildgebung den Bruch?",
+        "befunde": [{ "part": "bein-rechts", "entryRef": "sky-verl-fraktur" }]
+      },
+      {
+        "kind": "treat",
+        "frage": "Das rechte Bein ist gebrochen. Wie versorgst du es?",
+        "part": "bein-rechts",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-gips", "richtig": true, "feedback": "Richtig. Ein Gips am rechten Bein stellt den Bruch ruhig.", "soImScript": "Patient diagnostizieren, Behandlungsmenü öffnen, Gips (cast_bandage) für das rechte Bein wählen, Dauer festlegen, Minigame spielen. Danach prüft der Server und ein Item wird verbraucht." },
+          { "id": "b", "entryRef": "sky-beh-schiene", "richtig": false, "feedback": "Schlinge bzw. Schiene ist in Sky für den Arm vorgesehen, nicht fürs Bein.", "soImScript": "splint wird am Arm angelegt.", "delta": { "puls": 5 } },
+          { "id": "c", "entryRef": "sky-beh-kugel", "richtig": false, "feedback": "Es steckt kein Projektil im Bein; die Kugelentfernung passt nicht.", "soImScript": "Die Projektilentfernung ist ein eigenes Minigame für Fremdkörper.", "delta": { "puls": 5 } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Was musst du dem Patienten zum Beingips erklären?",
+        "optionen": [
+          { "id": "a", "text": "Er bewegt sich langsamer und kann weder sprinten noch springen", "richtig": true, "feedback": "Richtig. Beingips: Bewegung 0.75, kein Sprinten, kein Springen." },
+          { "id": "b", "text": "Er darf keine Waffen benutzen", "richtig": false, "feedback": "Die Waffensperre gilt beim Armgips, nicht beim Beingips." },
+          { "id": "c", "text": "Es ändert sich nichts", "richtig": false, "feedback": "Der Beingips schränkt die Bewegung deutlich ein." }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Der Patient soll trotzdem mobil bleiben. Was gibst du ihm?",
+        "optionen": [
+          { "id": "a", "text": "Krücken mit einer festgelegten Dauer", "richtig": true, "feedback": "Richtig. Krücken und Rollstuhl vergibt der Medic mit einer Dauer.", "soImScript": "Krücke (crutch) oder Rollstuhl (wheelchair) mit Dauer vergeben." },
+          { "id": "b", "text": "Einen Admin um /kill bitten, damit er im Bett respawnt", "richtig": false, "kritisch": true, "feedback": "Das ist keine Behandlung, sondern ein Admin-Werkzeug.", "delta": { "puls": 5 } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Wochen später im Rollenspiel: Der Gips soll ab. Was brauchst du?",
+        "optionen": [
+          { "id": "a", "text": "Die Gipssäge (cast_saw)", "richtig": true, "feedback": "Richtig. Die Gipssäge wird dabei nicht verbraucht.", "soImScript": "Mit cast_saw im Inventar den Gips entfernen; das Minigame ist bullet_extraction." },
+          { "id": "b", "text": "Den Befehl /removemobilityaid", "richtig": false, "feedback": "Der Befehl entfernt Mobilitätshilfen wie Krücken, nicht den Gips." }
+        ]
+      }
+    ],
+    "entryRefs": ["sky-verl-fraktur", "sky-beh-bildgebung", "sky-beh-gips", "sky-beh-wearable-ablauf", "sky-beh-mobilitaet", "sky-beh-gips-entfernen"]
+  },
+  {
+    "id": "sky-s-schuss",
+    "script": "sky",
+    "titel": "Schussverletzung mit Herzstillstand",
+    "lage": "Nach einem Schusswechsel liegt ein Mann bewusstlos am Boden. Am linken Oberschenkel blutet eine Schusswunde stark.",
+    "startVitals": { "puls": 140, "sys": 78, "dia": 46, "spo2": 92, "bewusstsein": "bewusstlos" },
+    "schritte": [
+      {
+        "kind": "examine",
+        "frage": "Untersuche den Patienten. Wo ist die Verletzung?",
+        "befunde": [{ "part": "bein-links", "entryRef": "sky-verl-schusswunde" }]
+      },
+      {
+        "kind": "treat",
+        "frage": "Das linke Bein blutet stark. Was hilft sofort als Übergangslösung?",
+        "part": "bein-links",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-item-tourniquet", "richtig": true, "feedback": "Richtig. Das Tourniquet ist in Sky als vorübergehende Lösung bei Blutungen gedacht.", "soImScript": "Item tourniquet am Bein einsetzen." },
+          { "id": "b", "entryRef": "sky-beh-glukose", "richtig": false, "feedback": "Glukose hilft nicht gegen eine Blutung.", "soImScript": "Glukose ist für kritisch niedrigen Blutzucker vorgesehen.", "delta": { "sys": -6, "dia": -4, "puls": 6 } },
+          { "id": "c", "entryRef": "sky-beh-gips", "richtig": false, "feedback": "Ein Gips stellt Brüche ruhig, er stillt keine Blutung.", "soImScript": "Der Gips wird bei Frakturen über das Behandlungsmenü angelegt.", "delta": { "sys": -6, "dia": -4, "puls": 6 } }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Im Bein steckt noch das Projektil. Was tust du?",
+        "part": "bein-links",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-kugel", "richtig": true, "feedback": "Richtig. Fremdkörper mit nötiger Extraktion holst du per Minigame heraus.", "soImScript": "Minigame zur Projektilentfernung durchführen." },
+          { "id": "b", "entryRef": "sky-beh-schiene", "richtig": false, "feedback": "Eine Schiene ist für Armbrüche gedacht, das Projektil bleibt drin.", "soImScript": "splint wird am Arm angelegt.", "delta": { "sys": -4, "dia": -3 } }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Kugel ist raus. Wie versorgst du die offene Wunde?",
+        "part": "bein-links",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-verband", "richtig": true, "feedback": "Richtig. Der Verband stoppt die Blutung dieser Wunde.", "soImScript": "Verband anlegen; das Bandagieren läuft als Minigame (zum Beispiel mit gauze, pressure_bandage oder quickclot)." },
+          { "id": "b", "entryRef": "sky-beh-beatmung", "richtig": false, "feedback": "Der Beatmungsbeutel ist für Sauerstoffmangel, die Wunde blutet weiter.", "soImScript": "bag_valve_mask ist für Sauerstoffmangel vorgesehen.", "delta": { "sys": -4, "dia": -3, "puls": 4 } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Plötzlich zeigt das Tablet 0 bpm und 0/0 mmHg: Herzstillstand nach Blutverlust. Was ist die richtige Reihenfolge?",
+        "optionen": [
+          { "id": "a", "text": "Blutinfusion, danach CPR", "richtig": true, "feedback": "Richtig. Die Blutinfusion stellt den Blutdruck wieder her, danach folgt die CPR." },
+          { "id": "b", "text": "Kochsalzinfusion, danach Wiederbelebung ohne CPR", "richtig": false, "kritisch": true, "feedback": "Das ist der Ablauf beim Pulsabfall durch Durst. Nach Blutverlust braucht es Blut und CPR.", "delta": { "spo2": -5 } },
+          { "id": "c", "text": "Nur Narcan geben", "richtig": false, "kritisch": true, "feedback": "Narcan ist für Überdosen aus dem Crime System, nicht für Blutverlust.", "delta": { "spo2": -5 } }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Erster Schritt: das verlorene Blut ersetzen.",
+        "part": "arm-links",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-blutinfusion", "richtig": true, "feedback": "Richtig. Die Blutinfusion läuft.", "soImScript": "Blutinfusion mit dem Item blood_infusion geben." },
+          { "id": "b", "entryRef": "sky-med-epinephrine", "richtig": false, "feedback": "Wie Adrenalin in Sky auf die Werte wirkt, ist nicht dokumentiert. Dokumentiert ist für diesen Fall die Blutinfusion.", "soImScript": "epinephrine ist laut Item-Beschreibung ein Notfallmedikament; Wirkung und Dosis sind nicht dokumentiert.", "delta": { "spo2": -4 } }
+        ]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Infusion ist gegeben. Jetzt der zweite Schritt.",
+        "part": "torso",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-cpr", "richtig": true, "feedback": "Richtig. Nach der Infusion folgt die CPR.", "soImScript": "CPR starten: Kompressionen im Rhythmus mit Leertaste oder Mausklick, dazwischen Beatmungen. Die Zahl der Zyklen legt der Server fest." },
+          { "id": "b", "entryRef": "sky-beh-kochsalz", "richtig": false, "feedback": "Kochsalz ist für den Pulsabfall durch Durst. Nach Blutverlust und Asystolie kommt die CPR.", "soImScript": "saline_infusion ist für den Pulsabfall durch Durst vorgesehen.", "delta": { "spo2": -4 } }
+        ]
+      }
+    ],
+    "entryRefs": ["sky-verl-schusswunde", "sky-item-tourniquet", "sky-beh-kugel", "sky-beh-verband", "sky-tod-blutverlust", "sky-beh-blutinfusion", "sky-beh-cpr", "sky-verl-herzstillstand"]
+  },
+  {
+    "id": "sky-s-ueberdosis",
+    "script": "sky",
+    "titel": "Überdosis in der Gasse",
+    "lage": "In einer Seitengasse liegt ein Spieler nach Drogenkonsum (Sky Crime System) bewusstlos am Boden. Er atmet flach.",
+    "startVitals": { "puls": 56, "sys": 102, "dia": 64, "spo2": 88, "bewusstsein": "bewusstlos" },
+    "schritte": [
+      {
+        "kind": "decision",
+        "frage": "Was muss gegeben sein, damit du die Überdosis in Sky mit Narcan behandeln kannst?",
+        "optionen": [
+          { "id": "a", "text": "Du bist Medic im Dienst; der Server nutzt Ambulance Job ab 2.40.0 und Crime System ab 0.4.0", "richtig": true, "feedback": "Richtig. Ohne das Sky Crime System in passender Version gibt es keine Narcan-Behandlung." },
+          { "id": "b", "text": "Nichts, jeder Spieler kann Narcan aus dem Inventar geben", "richtig": false, "feedback": "Dokumentiert ist die Gabe durch einen Medic im Dienst über das Diagnose-Menü.", "delta": { "spo2": -3 } }
+        ]
+      },
+      {
+        "kind": "examine",
+        "frage": "Diagnostiziere den Patienten.",
+        "befunde": [{ "part": "kopf", "entryRef": "sky-verl-ueberdosis" }]
+      },
+      {
+        "kind": "treat",
+        "frage": "Die Diagnose zeigt eine Überdosis. Was setzt du ein?",
+        "part": "kopf",
+        "optionen": [
+          { "id": "a", "entryRef": "sky-beh-narcan", "richtig": true, "feedback": "Richtig. Narcan ist die dokumentierte Behandlung bei Überdosen aus dem Crime System.", "soImScript": "Als Medic im Dienst den Patienten diagnostizieren und im Diagnose-Menü Narcan wählen. Pro erfolgreicher Behandlung wird ein Narcan verbraucht." },
+          { "id": "b", "entryRef": "sky-med-morphine", "richtig": false, "kritisch": true, "feedback": "Morphin ist ein sehr starkes Schmerzmittel, keine Behandlung für eine Überdosis.", "soImScript": "morphine ist laut Item-Beschreibung für sehr starke Schmerzen gedacht.", "delta": { "spo2": -5, "puls": -4 } },
+          { "id": "c", "entryRef": "sky-beh-blutinfusion", "richtig": false, "feedback": "Es gibt keinen Blutverlust; die Blutinfusion hilft hier nicht.", "soImScript": "blood_infusion ist für Blutverlust vorgesehen.", "delta": { "spo2": -3 } }
+        ]
+      },
+      {
+        "kind": "decision",
+        "frage": "Wie viel Narcan hat die erfolgreiche Behandlung gekostet?",
+        "optionen": [
+          { "id": "a", "text": "Ein Narcan", "richtig": true, "feedback": "Richtig. Pro erfolgreicher Behandlung wird ein Narcan verbraucht." },
+          { "id": "b", "text": "Keins, Narcan ist wiederverwendbar", "richtig": false, "feedback": "Narcan wird verbraucht. Wiederverwendbar ist zum Beispiel der Beispiel-Defibrillator." }
+        ]
+      }
+    ],
+    "entryRefs": ["sky-verl-ueberdosis", "sky-beh-narcan", "sky-med-narcan"]
+  }
+]

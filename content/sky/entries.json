@@ -1,0 +1,1110 @@
+[
+  {
+    "id": "sky-vital-uebersicht",
+    "script": "sky",
+    "category": "vitalwert",
+    "titel": "Vitalwerte im Überblick",
+    "kurz": "Sky simuliert vier Vitalwerte live: Puls, Blutdruck, SpO₂ und Blutzucker.",
+    "text": "Das Script berechnet laufend vier Vitalwerte pro Spieler: Puls, Blutdruck, Sauerstoffsättigung (SpO₂) und Blutzucker. Der Medic misst sie über ein Minigame; zur laufenden Überwachung gibt es ein Vitals-Tablet. Unbehandelte Verletzungen verschlechtern die Werte bis hin zu Pulszusammenbruch und Herzstillstand. Feste Alarmschwellen (ab welchem Wert ein Wert als kritisch gilt) nennt die Dokumentation nicht.",
+    "sources": [
+      "sky-shop",
+      "sky-vit",
+      "sky-cfx"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-vital-puls",
+    "script": "sky",
+    "category": "vitalwert",
+    "titel": "Puls (heart_rate)",
+    "kurz": "Herzfrequenz in bpm, im System zwischen 0 und 220.",
+    "text": "Der Puls wird intern als heart_rate geführt und in Schlägen pro Minute angezeigt (zum Beispiel „78 bpm“). Das System lässt Werte von 0 bis 220 zu. Bei Herzstillstand fällt der Puls auf 0. Durst kann zu einem kritischen Pulsabfall führen; dieser wird mit einer Kochsalzinfusion behandelt.",
+    "sources": [
+      "sky-pvd",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-vital-blutdruck",
+    "script": "sky",
+    "category": "vitalwert",
+    "titel": "Blutdruck (blood_pressure)",
+    "kurz": "Systolisch 0–260 mmHg, diastolisch 0–160 mmHg; fällt nur durch Blutverlust.",
+    "text": "Der Blutdruck (intern blood_pressure) wird als „systolisch / diastolisch mmHg“ angezeigt. Zulässig sind systolisch 0 bis 260 und diastolisch 0 bis 160. Entweder sind beide Werte 0 (Herzstillstand) oder der systolische Wert liegt über dem diastolischen. Laut FAQ sinkt der Blutdruck in Sky nur durch Blutverlust. Bei Herzstillstand werden Puls und Blutdruck auf 0 gesetzt. Nach Blutverlust bringt eine Blutinfusion den Blutdruck wieder hoch.",
+    "sources": [
+      "sky-pvd",
+      "sky-faq",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-vital-spo2",
+    "script": "sky",
+    "category": "vitalwert",
+    "titel": "Sauerstoffsättigung (oxygen_level)",
+    "kurz": "SpO₂ in Prozent, im System zwischen 0 und 100.",
+    "text": "Die Sauerstoffsättigung heißt intern oxygen_level und wird als „x% SpO2“ angezeigt; der Wertebereich ist 0 bis 100. Kritisch niedriger Sauerstoff ist eine eigene Todesursachen-Gruppe (Ertrinken, Gas, Rauch bei Feuer, Lungenverletzung durch Explosion). Behandelt wird mit dem Beatmungsbeutel.",
+    "sources": [
+      "sky-pvd",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-vital-blutzucker",
+    "script": "sky",
+    "category": "vitalwert",
+    "titel": "Blutzucker (blood_sugar)",
+    "kurz": "Blutzucker in mg/dL, im System zwischen 20 und 600.",
+    "text": "Der Blutzucker (intern blood_sugar) wird in mg/dL angezeigt und bewegt sich im System zwischen 20 und 600. Hunger senkt den Blutzucker; kritisch niedriger Blutzucker ist eine eigene Todesursache und wird mit Glukose behandelt.",
+    "sources": [
+      "sky-pvd",
+      "sky-shop",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-vital-aktivitaet",
+    "script": "sky",
+    "category": "vitalwert",
+    "titel": "Aktivität und Ruhewerte",
+    "kurz": "Was der Spieler gerade tut (Ruhe, Laufen, Sprint …), verändert die Vitalwerte.",
+    "text": "Sky kennt Aktivitätsmodi wie rest, walk, run, sprint, swim, dive, climb und combat, jeweils mit einer Belastung von 0.0 bis 1.0. Sie beeinflussen die Vitalwerte. Das Beispielprofil der Dokumentation liegt in Ruhe bei 78 bpm, 118/76 mmHg, 98 % SpO₂ und 100 mg/dL; beim Laufen steigt es zum Beispiel auf 117 bpm und 135/76 mmHg. Ein erhöhter Puls nach Belastung ist also normal.",
+    "sources": [
+      "sky-pvd"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-wunde",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Offene Wunde",
+    "kurz": "Offene Wunden bluten und werden mit einem Verband versorgt.",
+    "text": "Offene Wunden gehören zu den Grundverletzungen in Sky. Sie können eine Blutung auslösen, die über die Zeit Blut kostet. Je offener Wunde stoppt ein Verband die Blutung. In der Konfiguration einer Verletzung sind als Zonen nur Oberkörper (upper_body) und Unterkörper (lower_body) dokumentiert; eine genaue Liste je Körperteil gibt es nicht.",
+    "sources": [
+      "sky-shop",
+      "sky-ov",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-schusswunde",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Schusswunde mit Projektil",
+    "kurz": "Steckt ein Projektil im Körper, muss es per Minigame entfernt werden.",
+    "text": "Schusswunden sind eine eigene Verletzungsart. Eine Verletzung kann einen Fremdkörper enthalten, der extrahiert werden muss (in der Konfiguration foreignObject bzw. requiresExtraction). Die Kugel wird in einem eigenen Minigame entfernt. Schüsse zählen außerdem zur Todesursachen-Gruppe „starke Blutung / kritischer Blutdruckabfall“.",
+    "sources": [
+      "sky-shop",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-blutung",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Starke Blutung",
+    "kurz": "Blutung in mehreren Stärken: kostet über die Zeit Blut und senkt den Blutdruck.",
+    "text": "Blutungen gibt es in mehreren Intensitäten. Sie führen zu Blutverlust über die Zeit und können den Patienten bewusstlos machen. Blutverlust senkt den Blutdruck; laut FAQ ist er sogar der einzige Weg, wie der Blutdruck fällt. Dokumentiert sind zwei passende Behandlungen: Ein Verband stoppt die Blutung einer offenen Wunde, und eine Blutinfusion stellt den Blutdruck nach Blutverlust wieder her. Die Blutung lässt sich per /jobconfig an- und ausschalten.",
+    "sources": [
+      "sky-shop",
+      "sky-faq",
+      "sky-vit",
+      "sky-cfg"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-fraktur",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Fraktur",
+    "kurz": "Knochenbrüche werden per Röntgen, MRT oder CT erkannt.",
+    "text": "Frakturen sind in Sky nicht einfach sichtbar, sondern werden über Bildgebung (Röntgen, MRT oder CT) festgestellt. Dokumentiert sind Brüche an Arm, Bein, Hand und Fuß. Behandelt wird mit einem Gips (Arm oder Bein, links oder rechts) oder bei Armbrüchen mit Schlinge bzw. Schiene. Frakturen lassen sich per /jobconfig deaktivieren. Frakturtypen sind nicht dokumentiert.",
+    "bodyParts": [
+      "arm-links",
+      "arm-rechts",
+      "bein-links",
+      "bein-rechts"
+    ],
+    "sources": [
+      "sky-shop",
+      "sky-wear",
+      "sky-cfg"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-schmerz",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Schmerz",
+    "kurz": "Schmerz in mehreren Stufen, der Bild und Kamera des Spielers beeinträchtigt.",
+    "text": "Verletzte Spieler haben Schmerz in mehreren Stufen. Er wirkt sich auf die Bilddarstellung und die Kamera aus. Gelindert wird er mit Schmerzmitteln; auch ein korrekt angelegter Gips lindert den Schmerz einer behandelten Fraktur normal. Die einzelnen Stufen sind nicht dokumentiert.",
+    "sources": [
+      "sky-shop",
+      "sky-wear"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-ko",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "K.o. durch Faustkampf",
+    "kurz": "Ein Faustkampf-K.o. klingt von selbst wieder ab.",
+    "text": "Wer im Faustkampf zu Boden geht, ist zeitweise k.o. Dieser Zustand vergeht von alleine und braucht keine eigene Behandlung. Er lässt sich per /jobconfig ein- und ausschalten.",
+    "sources": [
+      "sky-shop",
+      "sky-cfg"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-herzstillstand",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Herzstillstand",
+    "kurz": "Puls und Blutdruck stehen auf 0.",
+    "text": "Bleiben Verletzungen unbehandelt, kann der Puls zusammenbrechen und ein Herzstillstand eintreten. Dabei setzt das System Puls und Blutdruck auf 0 (Anzeige 0/0 mmHg). Wer nach Blutverlust in die Asystolie fällt, bekommt zuerst die Blutinfusion und danach CPR.",
+    "sources": [
+      "sky-vit",
+      "sky-shop",
+      "sky-pvd"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-tod-blutverlust",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Todesursache: Blutung / Blutdruckabfall",
+    "kurz": "Explosion, Überfahren, Sturz, Tier, Messer, Schuss: Blutinfusion, danach ggf. CPR.",
+    "text": "Eine Gruppe der Todesursachen bilden starke Blutung und kritischer Blutdruckabfall. Dazu zählen Explosion, Überfahren oder Rammen, Sturz, Tierangriff, Messer und Schuss. Behandlung: Die Blutinfusion stellt den Blutdruck wieder her. Fällt der Patient vorher in die Asystolie, folgt nach der Infusion die CPR.",
+    "sources": [
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-tod-sauerstoff",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Todesursache: Sauerstoffmangel",
+    "kurz": "Ertrinken, Gas, Rauch, Lungenverletzung durch Explosion: Beatmungsbeutel.",
+    "text": "Kritisch niedriger Sauerstoff entsteht durch Ertrinken, Gas, Rauch bei einem Feuer oder eine Lungenverletzung durch eine Explosion. Behandelt wird mit dem Beatmungsbeutel (bag_valve_mask): Er stellt die Beatmung wieder her und hebt die Atemwerte an.",
+    "sources": [
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-tod-blutzucker",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Todesursache: Unterzuckerung durch Hunger",
+    "kurz": "Hunger senkt den Blutzucker bis in den kritischen Bereich: Glukose.",
+    "text": "Hungert ein Spieler, sinkt sein Blutzucker. Wird er kritisch niedrig, ist das eine eigene Todesursache. Die passende Behandlung ist Glukose.",
+    "sources": [
+      "sky-vit",
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-tod-puls",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Todesursache: Pulsabfall durch Durst",
+    "kurz": "Durst lässt den Puls kritisch fallen: Kochsalzinfusion, danach Wiederbelebung ohne CPR.",
+    "text": "Durst führt in Sky zu einem kritischen Pulsabfall. Behandelt wird mit einer Kochsalzinfusion (saline_infusion). Ist der Patient stabilisiert, wird er ohne CPR wiederbelebt.",
+    "sources": [
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-explosion",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Beispiel: Explosionsverletzung",
+    "kurz": "Dokumentiertes Beispiel: SpO₂ 84, 70/40 mmHg, Puls 170, Herzstillstand möglich.",
+    "text": "Die Dokumentation zeigt die Explosion als Beispiel einer konfigurierten Verletzung: Wunde am Oberkörper mit 60 % Wahrscheinlichkeit, am Unterkörper mit 30 %; Vitalwerte SpO₂ 84 %, Blutdruck 70/40 mmHg und Puls 170, bis hin zum Herzstillstand. Eine Explosion fällt sowohl unter Blutverlust als auch unter Sauerstoffmangel (Lungenverletzung). Die Werte sind ein Konfigurationsbeispiel und können auf deinem Server anders eingestellt sein.",
+    "sources": [
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-verl-ueberdosis",
+    "script": "sky",
+    "category": "verletzung",
+    "titel": "Drogenüberdosis",
+    "kurz": "Überdosen aus dem Sky Crime System werden mit Narcan behandelt.",
+    "text": "Überdosen kommen aus dem separaten Sky Crime System. Behandeln kann sie ein Medic im Dienst mit Narcan über das Diagnose-Menü. Voraussetzung sind Ambulance Job ab Version 2.40.0 und Crime System ab Version 0.4.0.",
+    "sources": [
+      "sky-ins",
+      "sky-cfx"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-verband",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Verband anlegen",
+    "kurz": "Ein Verband stoppt die Blutung einer offenen Wunde; das Anlegen ist ein Minigame.",
+    "text": "Für jede offene Wunde stoppt ein angelegter Verband die Blutung. Das Bandagieren läuft als Minigame ab. Zur Wundversorgung gibt es die Items Gaze (gauze), Druckverband (pressure_bandage), Quick-Clot (quickclot) und das Tourniquet als Übergangslösung.",
+    "sources": [
+      "sky-vit",
+      "sky-shop",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-kugel",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Kugel entfernen",
+    "kurz": "Steckengebliebene Projektile werden in einem eigenen Minigame herausgeholt.",
+    "text": "Hat eine Verletzung einen Fremdkörper, der extrahiert werden muss, entfernt der Medic ihn über das Minigame zur Projektilentfernung.",
+    "sources": [
+      "sky-shop",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-blutinfusion",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Blutinfusion",
+    "kurz": "Item blood_infusion: stellt nach Blutverlust den Blutdruck wieder her.",
+    "text": "Die Blutinfusion (Item blood_infusion) füllt verlorenes Blut auf und bringt den Blutdruck nach einem Blutverlust zurück. Fällt der Patient in die Asystolie, bevor sich der Blutdruck erholt hat, folgt nach der Infusion die CPR.",
+    "sources": [
+      "sky-vit",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-kochsalz",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Kochsalzinfusion",
+    "kurz": "Item saline_infusion: stabilisiert nach Pulsabfall durch Durst.",
+    "text": "Die Kochsalzinfusion (Item saline_infusion) stabilisiert Patienten. Sie ist die Behandlung beim kritischen Pulsabfall durch Durst. Nach der Stabilisierung wird der Patient ohne CPR wiederbelebt.",
+    "sources": [
+      "sky-vit",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-cpr",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "CPR (Herz-Lungen-Wiederbelebung)",
+    "kurz": "Rhythmische Kompressionen per Leertaste oder Mausklick plus Beatmung.",
+    "text": "CPR läuft in Sky rhythmusbasiert: Der Medic drückt im Takt mit der Leertaste oder per Mausklick und gibt dazwischen Beatmungen. Wie viele Zyklen nötig sind, stellt der Server ein. CPR ist vorgesehen, wenn ein Patient nach Blutverlust in die Asystolie fällt, bevor die Blutinfusion den Blutdruck wieder angehoben hat: erst Infusion, dann CPR. Nach einem Pulsabfall durch Durst braucht es dagegen keine CPR.",
+    "sources": [
+      "sky-vit",
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-beatmung",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Beatmungsbeutel",
+    "kurz": "bag_valve_mask: stellt die Beatmung wieder her und hebt die Atemwerte.",
+    "text": "Der Beatmungsbeutel (bag_valve_mask) ist die Behandlung bei Sauerstoffmangel, etwa nach Ertrinken, Gas oder Rauch. Er stellt die Beatmung wieder her und hebt die Atemwerte an. Dasselbe Minigame wird auch beim Anlegen der Sauerstoffmaske genutzt.",
+    "sources": [
+      "sky-vit",
+      "sky-wear"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-glukose",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Glukose geben",
+    "kurz": "Behandlung bei kritisch niedrigem Blutzucker durch Hunger.",
+    "text": "Ist der Blutzucker durch Hunger kritisch niedrig, gibt der Medic Glukose (Item glucose). Wie stark der Wert dadurch steigt, ist nicht dokumentiert.",
+    "sources": [
+      "sky-vit",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-vitals-tablet",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Vitals messen und überwachen",
+    "kurz": "Messung per Minigame, Überwachung mit dem Vitals-Tablet.",
+    "text": "Die Vitalwerte eines Patienten misst der Medic über ein Minigame. Zur laufenden Überwachung dient das Vitals-Tablet. So siehst du, ob Blutdruck, Puls, SpO₂ und Blutzucker nach einer Behandlung wieder steigen.",
+    "sources": [
+      "sky-shop",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-bildgebung",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Röntgen, MRT und CT",
+    "kurz": "Bildgebung deckt Frakturen auf.",
+    "text": "Sky bringt Röntgen, MRT und CT mit. Damit erkennt der Medic Frakturen. Versorgt wird ein Bruch anschließend mit Gips oder (am Arm) mit Schlinge bzw. Schiene.",
+    "sources": [
+      "sky-shop",
+      "sky-cfx"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-wearable-ablauf",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Ablauf: Wearable anlegen",
+    "kurz": "Diagnose → Behandlungsmenü → Wearable wählen → Minigame → Item wird verbraucht.",
+    "text": "Medizinische Wearables (Gips, Schiene, Kopfverband, Halskrause, Torsoverband, Sauerstoffmaske) legt der Medic so an: Patient in der Nähe diagnostizieren, Behandlungsmenü öffnen, Wearable auswählen (beim Gips zusätzlich die Dauer), Minigame spielen. Danach prüft der Server die Aktion und ein Item wird verbraucht. Für Gips, Schiene, Kopf-, Hals- und Torsoverband ist das Minigame bandage_wrap, für die Sauerstoffmaske das Beatmungsbeutel-Minigame.",
+    "sources": [
+      "sky-wear"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-gips",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Gips anlegen",
+    "kurz": "Gips an Arm oder Bein, links oder rechts, mit wählbarer Dauer.",
+    "text": "Der Gips (Item cast_bandage) wird an Arm oder Bein, jeweils links oder rechts, angelegt. Als Dauer stehen 30, 60, 120, 240, 480, 1440, 4320 oder 10080 Minuten zur Wahl; Standard ist „bis zur Entfernung“. Mit einem Beingips bewegt sich der Spieler nur mit Faktor 0.75 und kann weder sprinten noch springen. Mit einem Armgips sind Waffen und Nahkampf gesperrt. Ist autoFromFractures aktiv, gilt eine passende Arm-, Bein-, Hand- oder Fußfraktur beim Anlegen als behandelt und der Schmerz wird normal gelindert.",
+    "bodyParts": [
+      "arm-links",
+      "arm-rechts",
+      "bein-links",
+      "bein-rechts"
+    ],
+    "sources": [
+      "sky-wear"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-schiene",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Schlinge / Schiene am Arm",
+    "kurz": "Alternative zum Gips bei Armbrüchen (Item splint).",
+    "text": "Bei einem gebrochenen Arm kann statt eines Gipses eine Schlinge bzw. Schiene (Item splint) angelegt werden. Das Anlegen läuft wie bei allen Wearables über Behandlungsmenü und Minigame.",
+    "bodyParts": [
+      "arm-links",
+      "arm-rechts"
+    ],
+    "sources": [
+      "sky-wear",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-gips-entfernen",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Gips entfernen",
+    "kurz": "Mit der Gipssäge (cast_saw), die dabei nicht verbraucht wird.",
+    "text": "Um einen Gips abzunehmen, braucht der Medic die Gipssäge (cast_saw). Sie wird dabei nicht verbraucht. Das Entfernen nutzt das Minigame bullet_extraction.",
+    "sources": [
+      "sky-wear"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-ersthilfe",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Öffentliche Ersthilfe",
+    "kurz": "Auch Nicht-Medics können den Bleedout-Timer einmal pro Patient verlängern.",
+    "text": "Normale Spieler können einem Verletzten Erste Hilfe leisten. Das verlängert den Bleedout-Timer (Standard: 5 Minuten) und ist einmal pro Patient möglich. Der Server kann dafür ein Erste-Hilfe-Lizenz-Item verlangen.",
+    "sources": [
+      "sky-shop",
+      "sky-cfx"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-narcan",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Überdosis mit Narcan behandeln",
+    "kurz": "On-Duty-Medic, Diagnose-Menü, ein Narcan pro erfolgreicher Behandlung.",
+    "text": "Eine Überdosis aus dem Sky Crime System behandelt ein Medic im Dienst über das Diagnose-Menü mit Narcan. Pro erfolgreicher Behandlung wird ein Narcan verbraucht. Die Funktion gibt es erst ab Ambulance Job 2.40.0 zusammen mit Crime System 0.4.0.",
+    "sources": [
+      "sky-ins",
+      "sky-cfx"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-mobilitaet",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Krücken und Rollstuhl vergeben",
+    "kurz": "Der Medic vergibt Mobilitätshilfen mit einer Dauer.",
+    "text": "Krücken (crutch) und Rollstuhl (wheelchair) teilt der Medic dem Patienten für eine festgelegte Dauer zu. Admins können eine Mobilitätshilfe mit /removemobilityaid wieder entfernen.",
+    "sources": [
+      "sky-shop",
+      "sky-inv",
+      "sky-cmd"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-transport",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Transport, Trage und Leichensack",
+    "kurz": "Trage aus dem Kofferraum oder als Item; Verstorbene per Leichensack zur Morgue.",
+    "text": "Die Trage holt der Medic aus dem Kofferraum des Einsatzfahrzeugs oder nutzt sie als Inventar-Item (stretcher). Verstorbene kommen in einen Leichensack und werden zur Morgue gebracht. Im Krankenhaus gibt es Betten, in denen Spieler auch respawnen.",
+    "sources": [
+      "sky-shop",
+      "sky-cfx",
+      "sky-ov"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-npc",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "NPC-Arzt und KI-Sanitäter",
+    "kurz": "Springen ein, wenn keine Medics im Dienst sind.",
+    "text": "Sind keine Spieler-Medics verfügbar, können ein NPC-Arzt und KI-Sanitäter die Versorgung übernehmen.",
+    "sources": [
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-beh-patient-einfrieren",
+    "script": "sky",
+    "category": "behandlung",
+    "titel": "Patient während der Behandlung einfrieren",
+    "kurz": "Nur im Release-Thread erwähnt, nicht in der Doku bestätigt.",
+    "text": "Laut Release-Thread des Herstellers kann der Patient während der Behandlung eingefroren oder beweglich gelassen werden, bis die Behandlungsdistanz überschritten wird (zugeschrieben Version 2.40.0). Die offizielle Dokumentation und der Changelog bestätigen das nicht. Deshalb nicht als gesichert behandeln.",
+    "sources": [
+      "sky-cfx"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-ibuprofen",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Ibuprofen",
+    "kurz": "Schmerzmittel mit entzündungshemmender Wirkung.",
+    "text": "Ibuprofen ist ein Standard-Item des Scripts. Laut Item-Beschreibung lindert es Schmerzen und hemmt Entzündungen. Die genauen Werte stehen im geschützten Spielcode und sind nicht dokumentiert. Schmerzmittel gibt es in verschiedenen Stärken; sie sollen zur Situation passen.",
+    "medikament": {
+      "wirkung": "Lindert Schmerzen und wirkt entzündungshemmend (laut Item-Beschreibung).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "noch nicht abgedeckt",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "ibuprofen",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "sky-inv",
+      "sky-ins",
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-oxycodon",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Oxycodon",
+    "kurz": "Starkes Opioid-Schmerzmittel.",
+    "text": "Oxycodon ist laut Item-Beschreibung ein starkes Schmerzmittel aus der Gruppe der Opioide. Weitere Angaben macht die Dokumentation nicht.",
+    "medikament": {
+      "wirkung": "Starke Schmerzlinderung (Opioid, laut Item-Beschreibung).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "noch nicht abgedeckt",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "oxycodon",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "sky-inv",
+      "sky-ins"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-morphine",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Morphin",
+    "kurz": "Sehr starkes Schmerzmittel.",
+    "text": "Morphin (Item morphine) ist laut Item-Beschreibung das Mittel für sehr starke Schmerzen. Weitere Angaben macht die Dokumentation nicht.",
+    "medikament": {
+      "wirkung": "Sehr starke Schmerzlinderung (laut Item-Beschreibung).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "noch nicht abgedeckt",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "morphine",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "sky-inv",
+      "sky-ins"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-bp-medication",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Blutdruckmedikament",
+    "kurz": "Senkt einen zu hohen Blutdruck.",
+    "text": "Das Blutdruckmedikament (Item bp_medication) dient laut Item-Beschreibung dazu, einen zu hohen Blutdruck zu senken. Um wie viel, ist nicht dokumentiert. Nicht verwechseln: Ein zu niedriger Blutdruck nach Blutverlust braucht eine Blutinfusion, kein Blutdruckmedikament.",
+    "medikament": {
+      "wirkung": "Senkt einen zu hohen Blutdruck (laut Item-Beschreibung).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "Zu hoher Blutdruck.",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "bp_medication",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "sky-inv",
+      "sky-ins"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-epinephrine",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Adrenalin (Epinephrin)",
+    "kurz": "Notfallmedikament für kritische Patienten.",
+    "text": "Adrenalin (Item epinephrine) ist laut Item-Beschreibung ein Notfallmedikament für kritische Patienten. Wie es auf die Vitalwerte wirkt und wann genau es gegeben wird, ist nicht dokumentiert.",
+    "medikament": {
+      "wirkung": "Notfallmedikament (laut Item-Beschreibung).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "Kritische Patienten.",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "epinephrine",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "sky-inv",
+      "sky-ins"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-narcan",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Narcan",
+    "kurz": "Gegen Drogenüberdosen aus dem Sky Crime System.",
+    "text": "Narcan behandelt Überdosen, funktioniert aber nur zusammen mit dem Sky Crime System. Ein Medic im Dienst setzt es über das Diagnose-Menü ein; pro erfolgreicher Behandlung wird ein Narcan verbraucht. Nötig sind Ambulance Job ab 2.40.0 und Crime System ab 0.4.0.",
+    "medikament": {
+      "wirkung": "Behandelt Drogenüberdosen (nur mit dem Sky Crime System).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "Drogenüberdosis.",
+      "dosierung": "Ein Narcan wird pro erfolgreicher Behandlung verbraucht.",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "narcan",
+      "anwendung": "Medic im Dienst über das Diagnose-Menü am Patienten; erfordert Ambulance Job ab 2.40.0 und Crime System ab 0.4.0."
+    },
+    "sources": [
+      "sky-inv",
+      "sky-ins",
+      "sky-cfx"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-glucose",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Glukose",
+    "kurz": "Schnelle Energie bei kritisch niedrigem Blutzucker.",
+    "text": "Glukose (Item glucose) liefert laut Item-Beschreibung schnelle Energie. Sie ist die dokumentierte Behandlung für kritisch niedrigen Blutzucker durch Hunger. Um wie viel der Wert steigt, ist nicht dokumentiert.",
+    "medikament": {
+      "wirkung": "Schnelle Energie (laut Item-Beschreibung).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "Kritisch niedriger Blutzucker (Hunger).",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "glucose",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "sky-inv",
+      "sky-vit"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-custom",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Custom-Medikamente (Grundlagen)",
+    "kurz": "Server können eigene Medikamente konfigurieren: Typ medication, infusion oder custom.",
+    "text": "Über config/custom_medications.lua kann ein Server eigene Medikamente anlegen. Die Dokumentation zeigt drei Typen: medication (einmalige Gabe), infusion (läuft über Zeit in Ticks) und custom (zum Beispiel der Defibrillator). Mit lockAccess wird festgelegt, ob nur Medics im Dienst das Item nutzen dürfen. Im Beispiel wird vomex aus dem Inventar an sich selbst angewendet, fentanyl über das Behandlungsmenü am Patienten. Die Beispiele vomex, fentanyl, defibrillator und kuehlpack existieren nur, solange sie in dieser Datei konfiguriert sind; Werte können auf jedem Server anders sein.",
+    "sources": [
+      "sky-med",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-vomex",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Vomex (Beispiel-Custom-Medikament)",
+    "kurz": "Einmalgabe, Schmerz −2, jeder darf es an sich selbst nutzen.",
+    "text": "Vomex ist ein Beispiel aus der Doku vom Typ medication: Es senkt den Schmerz um 2, die Anwendung dauert 2 Sekunden und das Item wird verbraucht. Da lockAccess aus ist, darf jeder es benutzen; man wendet es aus dem Inventar an sich selbst an.",
+    "medikament": {
+      "wirkung": "Senkt den Schmerz um 2 (Beispielkonfiguration).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "noch nicht abgedeckt",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "vomex",
+      "anwendung": "Aus dem Inventar an sich selbst, Dauer 2 Sekunden, Item wird verbraucht; jeder darf es nutzen (lockAccess aus)."
+    },
+    "sources": [
+      "sky-med",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-fentanyl",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Fentanyl (Beispiel-Custom-Infusion)",
+    "kurz": "Infusion über 5 Minuten, Schmerz −8, nur für Medics im Dienst.",
+    "text": "Fentanyl ist in der Doku ein Beispiel vom Typ infusion: Schmerz −8, Wirkdauer 300 Sekunden, die Infusion läuft 5 Minuten mit einem Tick pro Sekunde; das angegebene Volumen von 20 ist nur informativ. Nur Medics im Dienst dürfen es nutzen (lockAccess an), angewendet wird es über das Behandlungsmenü am Patienten. Die Beispiel-Callbacks lassen den Bildschirm über 15 Sekunden aus- und wieder einblenden und den Patienten alle 5 Sekunden zu Boden gehen; serverseitig gibt es +0,1 Blut, solange das Blutvolumen unter 60 liegt, und der Schmerz sinkt pro Tick um ein Fünftel.",
+    "medikament": {
+      "wirkung": "Senkt den Schmerz um 8, Wirkdauer 300 Sekunden (Beispielkonfiguration).",
+      "vitalEffekte": "Beispiel-Callback: +0,1 Blut pro Tick, solange das Blutvolumen unter 60 liegt; Schmerz sinkt pro Tick um ein Fünftel. Bildschirm blendet über 15 Sekunden aus und ein, Patient geht alle 5 Sekunden zu Boden.",
+      "einsatz": "noch nicht abgedeckt",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "fentanyl",
+      "anwendung": "Nur Medics im Dienst (lockAccess an), über das Behandlungsmenü am Patienten; Infusion läuft 5 Minuten mit einem Tick pro Sekunde."
+    },
+    "sources": [
+      "sky-med",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-defibrillator",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Defibrillator (Beispiel-Custom-Item)",
+    "kurz": "Wiederverwendbar, nur für Medics, belebt das Ziel nach 6 Sekunden wieder.",
+    "text": "Der Defibrillator ist in der Doku ein Beispiel vom Typ custom. Die Anwendung dauert 8 Sekunden, nach 6 Sekunden wird das Ziel wiederbelebt. Das Item wird nicht verbraucht und darf nur von Medics genutzt werden.",
+    "medikament": {
+      "wirkung": "Belebt das Ziel nach 6 Sekunden wieder (Beispielkonfiguration).",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "noch nicht abgedeckt",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "defibrillator",
+      "anwendung": "Nur Medics; Anwendung dauert 8 Sekunden, das Item wird nicht verbraucht und ist wiederverwendbar."
+    },
+    "sources": [
+      "sky-med",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-med-kuehlpack",
+    "script": "sky",
+    "category": "medikament",
+    "titel": "Kühlpack (Beispiel-Custom-Item)",
+    "kurz": "Als Kühl-Item konfiguriert; Wirkung nicht dokumentiert.",
+    "text": "Das Kühlpack (kuehlpack) taucht in der Item-Liste als konfiguriertes Custom-Item zum Kühlen auf. Was es im Spiel bewirkt, ist nicht dokumentiert.",
+    "medikament": {
+      "wirkung": "noch nicht abgedeckt",
+      "vitalEffekte": "noch nicht abgedeckt",
+      "einsatz": "noch nicht abgedeckt",
+      "dosierung": "noch nicht abgedeckt",
+      "ueberdosis": "noch nicht abgedeckt",
+      "itemName": "kuehlpack",
+      "anwendung": "noch nicht abgedeckt"
+    },
+    "sources": [
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-uebersicht",
+    "script": "sky",
+    "category": "item",
+    "titel": "Item-Übersicht",
+    "kurz": "28 Items in sechs Gruppen: Wundversorgung, Infusionen, Medikamente, Wearables, Mobilität, Custom.",
+    "text": "Die Item-Referenz listet 28 Items. Wundversorgung: gauze, pressure_bandage, quickclot, tourniquet. Infusionen: blood_infusion, saline_infusion. Medikamente: glucose, ibuprofen, oxycodon, morphine, bp_medication, epinephrine, narcan. Wearables: cast_bandage, splint, head_bandage, neck_brace, torso_bandage, oxygen_mask sowie das Werkzeug cast_saw. Mobilität und Transport: crutch, wheelchair, stretcher, rescue_backpack. Custom: vomex, kuehlpack, fentanyl, defibrillator.",
+    "sources": [
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-gauze",
+    "script": "sky",
+    "category": "item",
+    "titel": "Gaze (gauze)",
+    "kurz": "Wundversorgungs-Item.",
+    "text": "Gaze (gauze) gehört zu den vier Wundversorgungs-Items. Der Shop nennt Gaze-Verbände ausdrücklich als Teil der Blutungsversorgung.",
+    "sources": [
+      "sky-inv",
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-druckverband",
+    "script": "sky",
+    "category": "item",
+    "titel": "Druckverband (pressure_bandage)",
+    "kurz": "Druckverband-Item zur Wundversorgung.",
+    "text": "pressure_bandage ist das Druckverband-Item des Scripts und gehört zur Gruppe Wundversorgung.",
+    "sources": [
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-quickclot",
+    "script": "sky",
+    "category": "item",
+    "titel": "Quick-Clot (quickclot)",
+    "kurz": "Blutstillender Verband zur Wundversorgung.",
+    "text": "quickclot ist ein Wundversorgungs-Item; der Shop führt Quick-Clot-Verbände neben Gaze und Tourniquet als Mittel gegen Blutungen auf.",
+    "sources": [
+      "sky-inv",
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-tourniquet",
+    "script": "sky",
+    "category": "item",
+    "titel": "Tourniquet (tourniquet)",
+    "kurz": "Vorübergehende Lösung gegen starke Blutung.",
+    "text": "Das Tourniquet ist laut Hersteller eine vorübergehende Lösung bei Blutungen. Item-Name: tourniquet.",
+    "sources": [
+      "sky-shop",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-cast-bandage",
+    "script": "sky",
+    "category": "item",
+    "titel": "Gips (cast_bandage)",
+    "kurz": "Wearable für Brüche an Arm oder Bein; früher gipsverband.",
+    "text": "cast_bandage ist der Gips als Wearable. Er wird beim Anlegen verbraucht. Bis Version 2.34.x hieß das Item gipsverband.",
+    "sources": [
+      "sky-wear",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-splint",
+    "script": "sky",
+    "category": "item",
+    "titel": "Schlinge / Schiene (splint)",
+    "kurz": "Wearable für den Arm; früher schiene.",
+    "text": "splint ist die Schlinge bzw. Schiene für den Arm. Bis 2.34.x hieß das Item schiene.",
+    "sources": [
+      "sky-wear",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-verbaende-wearable",
+    "script": "sky",
+    "category": "item",
+    "titel": "Kopfverband, Halskrause, Torsoverband",
+    "kurz": "head_bandage, neck_brace, torso_bandage: Wearables mit dem Minigame bandage_wrap.",
+    "text": "Weitere Wearables sind der Kopfverband (head_bandage, früher kopfverband), die Halskrause (neck_brace, früher halskrause) und der Torsoverband (torso_bandage, früher torsobandage). Angelegt werden sie über das Behandlungsmenü mit dem Minigame bandage_wrap; dabei wird ein Item verbraucht.",
+    "bodyParts": [
+      "kopf",
+      "torso"
+    ],
+    "sources": [
+      "sky-wear",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-oxygen-mask",
+    "script": "sky",
+    "category": "item",
+    "titel": "Sauerstoffmaske (oxygen_mask)",
+    "kurz": "Wearable; das Anlegen nutzt das Beatmungsbeutel-Minigame.",
+    "text": "Die Sauerstoffmaske (oxygen_mask, früher sauerstoffmaske) ist ein Wearable. Beim Anlegen wird das Minigame des Beatmungsbeutels verwendet.",
+    "bodyParts": [
+      "kopf"
+    ],
+    "sources": [
+      "sky-wear",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-cast-saw",
+    "script": "sky",
+    "category": "item",
+    "titel": "Gipssäge (cast_saw)",
+    "kurz": "Werkzeug zum Entfernen eines Gipses, wird nicht verbraucht.",
+    "text": "Die Gipssäge (cast_saw, früher gipssaege) braucht der Medic, um einen Gips abzunehmen. Sie ist ein Werkzeug und wird nicht verbraucht.",
+    "sources": [
+      "sky-wear",
+      "sky-inv"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-mobilitaet",
+    "script": "sky",
+    "category": "item",
+    "titel": "Krücke, Rollstuhl, Trage, Rettungsrucksack",
+    "kurz": "crutch, wheelchair, stretcher, rescue_backpack.",
+    "text": "Zur Gruppe Mobilität und Transport gehören die Krücke (crutch), der Rollstuhl (wheelchair), die Trage (stretcher) und der Rettungsrucksack (rescue_backpack). Krücken und Rollstuhl vergibt der Medic mit einer Dauer; die Trage gibt es auch aus dem Kofferraum. Was der Rettungsrucksack genau kann, ist nicht dokumentiert.",
+    "sources": [
+      "sky-inv",
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-alte-namen",
+    "script": "sky",
+    "category": "item",
+    "titel": "Umbenannte Items (seit 2.34.x)",
+    "kurz": "Deutsche Item-Namen wurden auf englische umgestellt.",
+    "text": "Ältere Versionen (2.34.x) nutzten deutsche Item-Namen. Zuordnung: gipsverband → cast_bandage, schiene → splint, kopfverband → head_bandage, halskrause → neck_brace, torsobandage → torso_bandage, sauerstoffmaske → oxygen_mask, gipssaege → cast_saw. Wer alte Anleitungen liest, muss die neuen Namen verwenden.",
+    "sources": [
+      "sky-wear"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-heilitems",
+    "script": "sky",
+    "category": "item",
+    "titel": "Framework-Heilitems",
+    "kurz": "bandage, firstaid, medkit über Config.HealingItems.",
+    "text": "In der Installation werden zusätzlich die Framework-Heilitems bandage, firstaid und medkit genannt (Config.HealingItems). Was sie genau bewirken, ist nicht dokumentiert.",
+    "sources": [
+      "sky-ins"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-item-sonstige",
+    "script": "sky",
+    "category": "item",
+    "titel": "Erste-Hilfe-Lizenz, Dienstausweis, Leichensack",
+    "kurz": "Weitere im Shop genannte Items.",
+    "text": "Der Shop nennt noch weitere Items: eine optionale Erste-Hilfe-Lizenz (wenn der Server Ersthilfe nur mit Lizenz erlaubt), einen Mitarbeiterausweis für das Duty-Terminal und Leichensäcke für Verstorbene.",
+    "sources": [
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-cmd-behandlungsmenue",
+    "script": "sky",
+    "category": "befehl",
+    "titel": "Behandlungsmenü und Inventar",
+    "kurz": "Das Behandlungsmenü öffnet sich nach der Diagnose eines nahen Patienten.",
+    "text": "Das Behandlungsmenü öffnet der Medic, nachdem er einen Patienten in der Nähe diagnostiziert hat. Darüber werden Wearables angelegt und Medikamente am Patienten angewendet. In den Custom-Medikament-Beispielen der Doku wird vomex aus dem Inventar an sich selbst angewendet, fentanyl dagegen über das Behandlungsmenü am Patienten. Eine allgemeine Regel dazu ist nicht dokumentiert.",
+    "sources": [
+      "sky-wear",
+      "sky-med"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-cmd-cpr-taste",
+    "script": "sky",
+    "category": "befehl",
+    "titel": "CPR-Tasten",
+    "kurz": "Kompressionen per Leertaste oder Mausklick.",
+    "text": "Bei der CPR drückt der Medic die Kompressionen im Rhythmus mit der Leertaste oder der Maus. Weitere Tastenbelegungen sind nicht dokumentiert.",
+    "sources": [
+      "sky-shop"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-cmd-jobconfig",
+    "script": "sky",
+    "category": "befehl",
+    "titel": "/jobconfig und /jobconfigimport",
+    "kurz": "Admin-Konfigurator (Bereich „Ambulance Jobs“) und Import der Standardkonfiguration.",
+    "text": "/jobconfig öffnet den Konfigurator; dort den Bereich „Ambulance Jobs“ wählen. Hier lassen sich unter anderem Blutung, Schmerz, Frakturen, K.o., Todes-Timeout und der bewusste Blutdruck an- und ausschalten. /jobconfigimport sky_ambulancejob importiert die Konfiguration. Beide Befehle sind Admin-Befehle.",
+    "sources": [
+      "sky-cmd",
+      "sky-cfg"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-cmd-revive",
+    "script": "sky",
+    "category": "befehl",
+    "titel": "/revive, /kill, /stopdeathtimeout",
+    "kurz": "Admin-Befehle für Wiederbelebung, Töten und das Anhalten des Todes-Timeouts.",
+    "text": "/revive [id] belebt einen Spieler wieder, /kill [id] tötet ihn, /stopdeathtimeout [id] hält den Todes-Timeout an. Das sind Admin-Werkzeuge, keine Medic-Behandlung im Rollenspiel. Berechtigt sind standardmäßig die Gruppen god, superadmin und admin (Config.CommandPermissions).",
+    "sources": [
+      "sky-cmd"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-cmd-props",
+    "script": "sky",
+    "category": "befehl",
+    "titel": "/removemobilityaid, /removemedicalprop, /stretchereditor",
+    "kurz": "Admin-Befehle für Mobilitätshilfen, medizinische Props und Tragen.",
+    "text": "/removemobilityaid id entfernt eine Mobilitätshilfe (Krücke, Rollstuhl). /removemedicalprop id [typ|all] entfernt medizinische Props eines Spielers, wahlweise nach Typ oder alle. /stretchereditor [modell] ist der Admin-Befehl für die Trage, optional mit Modellangabe.",
+    "sources": [
+      "sky-cmd"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-cmd-sonstige",
+    "script": "sky",
+    "category": "befehl",
+    "titel": "/insurance, /refunds, /setboss und Legacy-Befehle",
+    "kurz": "/insurance ist ein Spielerbefehl; der Rest ist Admin.",
+    "text": "/insurance ist der einzige dokumentierte Spielerbefehl. Admin-Befehle sind /refunds und /setboss [job] [grade]. Aus älteren Versionen stammen /hospitalcreator und /hospitalbeds (Legacy).",
+    "sources": [
+      "sky-cmd"
+    ],
+    "status": "verifiziert",
+    "scriptVersion": "2.56.0"
+  },
+  {
+    "id": "sky-cmd-deathdebug",
+    "script": "sky",
+    "category": "befehl",
+    "titel": "sky_deathdebug",
+    "kurz": "Diagnose-Befehl für Deathscreen und Charakter, nur im Release-Thread erwähnt.",
+    "text": "Laut Release-Thread (Version 2.42.0) gibt es den Diagnose-Befehl sky_deathdebug für Probleme mit Deathscreen und Charakter. In der offiziellen Befehlsliste und auf der Shop-Seite fehlt er. Deshalb nicht als gesichert behandeln.",
+    "sources": [
+      "sky-cfx"
+    ],
+    "status": "nicht-verifiziert",
+    "scriptVersion": "2.56.0"
+  }
+]

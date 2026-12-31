@@ -1,0 +1,15 @@
+[
+  { "id": "sky-cl", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Changelog", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/changelog" },
+  { "id": "sky-ov", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Übersicht", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/overview" },
+  { "id": "sky-vit", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Vitals", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/features/vitals" },
+  { "id": "sky-med", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Custom Medications", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/features/custom-medications" },
+  { "id": "sky-wear", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Medical Wearables", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/features/medical-wearables" },
+  { "id": "sky-inv", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Inventories (Item-Referenz)", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/reference/inventories" },
+  { "id": "sky-cmd", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Commands", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/reference/commands" },
+  { "id": "sky-faq", "typ": "doku", "titel": "Sky-Systems Ambulance Job – FAQ", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/reference/faq" },
+  { "id": "sky-pvd", "typ": "doku", "titel": "Sky-Systems Ambulance Job – API: Patient and Vital Data", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/api/patient-and-vital-data" },
+  { "id": "sky-cfg", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Configuration", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/setup/configuration" },
+  { "id": "sky-ins", "typ": "doku", "titel": "Sky-Systems Ambulance Job – Installation", "url": "https://www.sky-systems.net/docs/jobs/ambulancejob/setup/installation" },
+  { "id": "sky-shop", "typ": "doku", "titel": "Sky-Systems Store – Ambulance System (Herstellerseite)", "url": "https://www.sky-systems.net/en/shop/ambulance-system" },
+  { "id": "sky-cfx", "typ": "forum", "titel": "cfx.re – Release-Thread Sky-Systems Ambulance Job (Hersteller)", "url": "https://forum.cfx.re/t/sky-systems-ambulance-job-the-most-advanced-ems-system-for-fivem/5391392" }
+]

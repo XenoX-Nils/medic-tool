@@ -1,0 +1,101 @@
+[
+  {
+    "id": "sky-g-bleedout",
+    "begriff": "Bleedout-Timer",
+    "aliase": ["Bleedout", "Todes-Timeout", "Death Timeout"],
+    "script": "sky",
+    "erklaerung": "Zeit, die einem schwer verletzten Spieler bleibt, bevor er stirbt. Öffentliche Ersthilfe verlängert ihn einmal pro Patient (Standard: 5 Minuten). Der Todes-Timeout lässt sich per /jobconfig schalten; Admins können ihn mit /stopdeathtimeout anhalten.",
+    "sources": ["sky-shop", "sky-cfg", "sky-cmd"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-behandlungsmenue",
+    "begriff": "Behandlungsmenü",
+    "aliase": ["Treatment-Menü", "Diagnose-Menü"],
+    "script": "sky",
+    "erklaerung": "Menü, das der Medic nach der Diagnose eines Patienten in seiner Nähe öffnet. Darüber werden Wearables angelegt und Medikamente am Patienten angewendet; Narcan wird über das Diagnose-Menü gegeben.",
+    "sources": ["sky-wear", "sky-ins"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-wearable",
+    "begriff": "Wearable",
+    "aliase": ["Medical Wearable", "medizinisches Wearable"],
+    "script": "sky",
+    "erklaerung": "Sichtbares medizinisches Hilfsmittel am Patienten: Gips, Schlinge/Schiene, Kopfverband, Halskrause, Torsoverband oder Sauerstoffmaske. Wird über Behandlungsmenü und Minigame angelegt; ein Item wird verbraucht.",
+    "sources": ["sky-wear"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-minigame",
+    "begriff": "Minigame",
+    "aliase": ["bandage_wrap", "bullet_extraction"],
+    "script": "sky",
+    "erklaerung": "Kleines Geschicklichkeitsspiel, mit dem eine Behandlung ausgeführt wird, etwa Vitals messen, Bandagieren, Kugel entfernen oder CPR. Bekannte Minigame-IDs sind bandage_wrap (Wearable-Verbände und Gips) und bullet_extraction (auch beim Gips entfernen).",
+    "sources": ["sky-shop", "sky-wear"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-vitals-tablet",
+    "begriff": "Vitals-Tablet",
+    "aliase": ["Tablet", "Monitor"],
+    "script": "sky",
+    "erklaerung": "Tablet, mit dem der Medic die Vitalwerte eines Patienten überwacht.",
+    "sources": ["sky-vit"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-quickclot",
+    "begriff": "Quick-Clot",
+    "aliase": ["quickclot", "QuickClot"],
+    "script": "sky",
+    "erklaerung": "Blutstillender Verband, im Script als Item quickclot neben Gaze, Druckverband und Tourniquet.",
+    "sources": ["sky-shop", "sky-inv"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-custom-medication",
+    "begriff": "Custom-Medikament",
+    "aliase": ["Custom Medication", "custom_medications.lua", "lockAccess"],
+    "script": "sky",
+    "erklaerung": "Vom Server selbst definiertes Medikament in config/custom_medications.lua, vom Typ medication, infusion oder custom. lockAccess legt fest, ob nur Medics im Dienst es nutzen dürfen.",
+    "sources": ["sky-med", "sky-inv"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-aktivitaet",
+    "begriff": "Aktivitätsmodus",
+    "aliase": ["Activity", "rest", "sprint"],
+    "script": "sky",
+    "erklaerung": "Was der Spieler gerade tut (zum Beispiel Ruhe, Gehen, Rennen, Sprinten, Schwimmen, Tauchen, Klettern, Kampf), mit einer Belastung von 0.0 bis 1.0. Beeinflusst die Vitalwerte.",
+    "sources": ["sky-pvd"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-crime-system",
+    "begriff": "Sky Crime System",
+    "aliase": ["Crimesystem", "Crime System"],
+    "script": "sky",
+    "erklaerung": "Separates Script desselben Herstellers. Daraus stammen Drogenüberdosen, die ab Ambulance Job 2.40.0 und Crime System 0.4.0 mit Narcan behandelt werden können.",
+    "sources": ["sky-ins"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-ersthilfe",
+    "begriff": "Öffentliche Ersthilfe",
+    "aliase": ["Public First Aid", "Erste-Hilfe-Lizenz"],
+    "script": "sky",
+    "erklaerung": "Erste Hilfe durch normale Spieler, die den Bleedout-Timer einmal pro Patient verlängert. Der Server kann dafür eine Erste-Hilfe-Lizenz verlangen.",
+    "sources": ["sky-shop"],
+    "status": "verifiziert"
+  },
+  {
+    "id": "sky-g-jobconfig",
+    "begriff": "/jobconfig",
+    "aliase": ["Konfigurator", "Jobconfig"],
+    "script": "sky",
+    "erklaerung": "Admin-Befehl, der den Konfigurator öffnet; dort den Bereich „Ambulance Jobs“ wählen.",
+    "sources": ["sky-cmd", "sky-cfg"],
+    "status": "verifiziert"
+  }
+]
