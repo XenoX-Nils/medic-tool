@@ -36,7 +36,9 @@ Quellen-Abkürzungen (alle `doku` = offizielle Doku des Herstellers, sofern nich
 - Letzte im Thread genannte Aktualisierung: 25.07.2022, Hinweis "Now standalone" (forum, [CFX]) [unverifiziert].
 - Die Installationsdoku nennt keine Script-Version, nur unterstützte Frameworks: ESX (1.1 oder älter, 1.2, Legacy oder neuer) und qb-ambulancejob 1.0.0 (doku, [INST]) [verifiziert].
 - Die LDoc-Referenz wurde zuletzt am 2022-10-08 generiert und nennt keine Version (doku, [REF]) [verifiziert].
-- Keine Abhängigkeiten, läuft standalone, mit eingebauter Integration für ESX und QBCore (doku, [INST]; forum, [CFX]) [verifiziert].
+- Keine Abhängigkeiten, läuft standalone (doku, [INST]) [verifiziert].
+- Eingebaute Integration für ESX und QBCore (doku, [INST]) [verifiziert].
+- Derselbe Sachverhalt (standalone, Integration für ESX und QBCore) steht auch im Release-Thread (forum, [CFX]) [unverifiziert]; Hersteller-Quelle, keine unabhängige Bestätigung.
 - Aktuelle Script-Version: **Lücke** (nicht belegbar, siehe Lücken).
 
 ## 2. Vitalwerte und Grenzwerte
@@ -97,7 +99,7 @@ Quellen-Abkürzungen (alle `doku` = offizielle Doku des Herstellers, sofern nich
 - Herzstillstand (kein Puls), Reihenfolge laut Guide (doku, [CPR]) [verifiziert]: 1. Tourniquets an verletzten Gliedmaßen, 2. Kopf und Torso verbinden, 3. CPR bis Puls zurückkehrt oder ein Medic übernimmt. Puls nach je 2 CPR-Runden prüfen; nicht während der CPR prüfen, da das ein falsch positives Ergebnis liefert (doku, [CPR]) [verifiziert].
 - CPR kann die Todeszeit verlängern (forum, [CFX]) [unverifiziert]. Aktionen Puls prüfen, Blutdruck prüfen, CPR sind konfigurierbar (forum, [CFX]) [unverifiziert].
 - Nicht-Medics können Bewusstlose mit bestimmten Behandlungen wiederbeleben; manche Verletzungen brauchen Spezial-Items (forum, [CFX]) [unverifiziert].
-- Massenanfall und Triage (doku, [MCI]) [verifiziert, außer den als widersprüchlich markierten Teilen]: Zuerst sichten, wer welche Versorgung wann braucht. Kategorien: Immediate (rot, sofortige qualifizierte Versorgung), Delayed (gelb) [widersprüchlich – nicht verwenden: die Seite wiederholt dort die Beschreibung von Immediate, vermutlich Kopierfehler], Minor (grün, kaum Versorgung, kann sich bei Bewusstsein oft selbst helfen), Expectant (schwarz, Behandlung ginge auf Kosten anderer; Beispiel der Seite "Class 5 blood loss", obwohl dort nur vier Klassen aufgeführt sind [widersprüchlich – nicht verwenden]). Medics haben immer Vorrang. Die Seite nennt keine Zahlenkriterien.
+- Massenanfall und Triage (doku, [MCI]) [verifiziert, außer den als widersprüchlich markierten Teilen]: Zuerst sichten, wer welche Versorgung wann braucht. Kategorien: Immediate (rot, sofortige qualifizierte Versorgung), Delayed (gelb) [widersprüchlich – nicht verwenden: die Seite wiederholt dort die Beschreibung von Immediate, vermutlich Kopierfehler], Minor (grün, kaum Versorgung, kann sich bei Bewusstsein oft selbst helfen), Expectant (schwarz, Behandlung ginge auf Kosten anderer; Beispiel der Seite "Class 5 blood loss", obwohl [MCI] selbst nur vier Triage-Kategorien aufführt; die fünf Blutverlust-Klassen stehen auf [BL] [widersprüchlich – nicht verwenden]). Medics haben immer Vorrang. Die Seite nennt keine Zahlenkriterien.
 - Triage-System serverseitig schaltbar (`m_triageSystem`); 3D-Triage-Marker standardmäßig an, sichtbar bis 7 GTA-Einheiten, Aktualisierung alle 1000 ms (doku, [SC], [CC]) [verifiziert].
 - Tragen: Bewusstlose können getragen und in Fahrzeuge gesetzt oder herausgeholt werden; Leichensäcke (Bodybags) sind möglich (forum, [CFX]) [unverifiziert]. Nach dem Einpacken beträgt die Bewusstlosigkeitsdauer standardmäßig 300 Sekunden (doku, [CC]) [verifiziert].
 - Notruf-Funktion: Knopfdruck im toten Zustand, Cooldown 120 s, Empfänger ambulance, Standard-Telefon gcphone (forum, [CFX]) [unverifiziert].
@@ -113,26 +115,30 @@ Die Doku nennt in [MED] drei Medikamente. Item-Namen (`itemName`) sind für kein
 | wirkung | Schmerzmittel (doku, [MED]) [verifiziert] | Adrenalin; erhöht Chance auf spontanes Aufwachen (doku, [MED]) [verifiziert] | Schmerzmittel (doku, [MED]) [verifiziert] | Narkose bis die Infusion endet (doku, [BL]) [verifiziert] |
 | vitalEffekte | senkt Puls um bis zu 35 bpm; Wirkung hält ca. 30 min; Maximum ca. 30 s nach Gabe (doku, [MED]) [verifiziert] | steigert Puls um bis zu 50 bpm innerhalb von ca. 10 s; wirkt ca. 2 min (doku, [MED]) [verifiziert] | Wirkdauer ca. 30 min, Maximum ca. 30 s nach Gabe; Puls-Effekt nicht angegeben (doku, [MED]) [verifiziert] | Lücke |
 | einsatz | nur wenn der Patient den Schmerz nicht mehr selbst durchstehen kann, da es Komplikationen bei späteren Verletzungen verursachen kann (doku, [MED]) [verifiziert] | oft als Gegenmittel bei Morphin-Überdosis (doku, [MED]) [verifiziert] | nur wenn der Patient den Schmerz nicht mehr selbst durchstehen kann (doku, [MED]) [verifiziert] | Narkose (doku, [BL]) [verifiziert] |
-| dosierung | Lücke | Lücke | Lücke | Lücke (Mengen per Infusion wählbar, konkrete Werte nicht lesbar) |
-| ueberdosis | Überdosis existiert implizit, da Epinephrin dagegen eingesetzt wird (doku, [MED]) [verifiziert]; Schwelle Lücke | Lücke | Lücke | Lücke |
+| dosierung | Lücke | Lücke | Lücke | Lücke (Infusionsmengen sind im Menü wählbar, `availableVolumes`, doku, [AI] [verifiziert]; konkrete Propofol-Werte nicht lesbar) |
+| ueberdosis | Doku sagt nur, Epinephrin werde oft gegen Morphin-Überdosen eingesetzt (doku, [MED]) [verifiziert]; Schwelle und Ablauf: Lücke | Lücke | Lücke | Lücke |
 | itemName | Lücke | Lücke | Lücke | Lücke |
 | anwendung | Lücke (Spritze als Prop belegt, forum, [CFX]); Medic-Menü (forum, [CFX4]) [unverifiziert] | Lücke | Lücke | Infusion (doku, [BL]) [verifiziert] |
 
-Hinweis: Im Release-Thread sind nur Morphin und Epinephrin als Beispiele genannt, Propofol als Narkose-Medikament (forum, [CFX]) [unverifiziert]; Fentanyl steht nur in der Doku [MED].
+Hinweis: Im Release-Thread sind nur Morphin und Epinephrin als Beispiele genannt, Propofol als Narkose-Medikament (forum, [CFX]) [unverifiziert]; Fentanyl steht nur in der Doku (doku, [MED]) [verifiziert], nicht im Thread.
 
-Allgemeines Medikamenten-Modell (Konfiguration, kein Medikament im engen Sinn, doku, [AM]):
-- `painReduce`: Schmerzreduktion pro Sekunde mal Wirkungsfaktor.
-- `hrIncreaseLow` (Puls unter 55), `hrIncreaseNormal` (55-110), `hrIncreaseHigh` (über 110): Pulsänderung als Bereich min/max, je nach aktuellem Puls.
-- `timeInSystem` (Sekunden im Körper), `timeTillMaxEffect` (Sekunden bis voller Wirkung).
-- `maxDose`: Anzahl gleicher Medikamente im Körper, ab der `onOverDose` ausgelöst wird (Beispielwert 5).
-- `viscosityChange`: prozentuale Änderung der Blutviskosität (max 100).
+Allgemeines Medikamenten-Modell (Konfiguration, kein Medikament im engen Sinn; die Seite nennt keine Standardmedikamente) (doku, [AM]) [verifiziert]:
+- `painReduce`: Schmerzreduktion pro Sekunde mal Wirkungsfaktor (doku, [AM]) [verifiziert].
+- `hrIncreaseLow` (Puls unter 55), `hrIncreaseNormal` (55-110), `hrIncreaseHigh` (über 110): Pulsänderung als Bereich min/max, je nach aktuellem Puls (doku, [AM]) [verifiziert].
+- `timeInSystem` (Sekunden im Körper), `timeTillMaxEffect` (Sekunden bis voller Wirkung) (doku, [AM]) [verifiziert].
+- `maxDose`: Anzahl gleicher Medikamente im Körper, ab der `onOverDose` ausgelöst wird (Beispielwert 5) (doku, [AM]) [verifiziert].
+- `viscosityChange`: prozentuale Änderung der Blutviskosität (max 100) (doku, [AM]) [verifiziert].
 - Wirkungsfaktor: steigt quadratisch bis 1 bis zum Zeitpunkt des Maximums und fällt dann linear bis zum Ende der Verweildauer (doku, [AM]) [verifiziert].
-- Die Beispielwerte stammen aus einer Beispielkonfiguration, nicht aus echten Medikamenten.
+- Die Beispielwerte stammen aus einer Beispielkonfiguration, nicht aus echten Medikamenten (doku, [AM]) [verifiziert].
 
 ## 6. Items
 
-- Standardmäßig müssen Spieler für Aktionen keine Items besitzen (`m_itemsNeeded = false`); der Job ambulance ist ausgenommen (doku, [SC]; forum, [CFX]) [verifiziert].
-- Aktionen werden nur angezeigt, wenn die nötigen Items vorhanden sind (`m_onlyShowActionsIfPlayerHasRequiredItems`, Standard an) (forum, [CFX]; doku, [CC]) [unverifiziert].
+- Die Option `m_itemsNeeded` verlangt für Aktionen Items; sie ist ein Server-Config-Schalter (doku, [SC]) [verifiziert].
+- Der Job ambulance ist standardmäßig von der Item-Pflicht ausgenommen (`m_ignoreItemsNeededJobs`) (doku, [SC]) [verifiziert].
+- Standardwert `m_itemsNeeded = false`, also standardmäßig keine Items nötig (doku, [SC]) [verifiziert].
+- Dass der Thread denselben Standardwert nennt, ist keine unabhängige Bestätigung (forum, [CFX]) [unverifiziert].
+- Aktionen werden nur angezeigt, wenn die nötigen Items vorhanden sind (`m_onlyShowActionsIfPlayerHasRequiredItems`, Option in der Client-Config) (doku, [CC]) [verifiziert].
+- Standardwert dieser Option: an (forum, [CFX]) [unverifiziert].
 - Bei Tod gehen Geld, Items und Waffen verloren (Standard) (forum, [CFX]) [unverifiziert].
 - Prop-Objekte (Verbände, Spritzen) können am Boden erscheinen: Lebensdauer 5 Minuten, maximal 50 Objekte (forum, [CFX]) [unverifiziert].
 - Konkrete Item-Namen (Verbände, Tourniquet, Spritzen, Kits): **Lücke**.
@@ -141,22 +147,23 @@ Allgemeines Medikamenten-Modell (Konfiguration, kein Medikament im engen Sinn, d
 
 - Standardtasten (forum, [CFX]) [unverifiziert]: G Notruf, Y Selbst-Menü, H Menü für andere Spieler, X Interaktion abbrechen, K manueller Respawn. Die Tasten sind laut Doku konfigurierbar (doku, [CC]) [verifiziert].
 - Befehl `revive`: im Script enthalten, in der Server-Config aktivierbar (`m_reviveCommand`), standardmäßig nur Admin, optionales Argument Spieler-ID (doku, [INST], [SC]) [verifiziert].
-- Menüzugriff und medizinische Aktionen können auf den Job ambulance beschränkt werden, standardmäßig aus (forum, [CFX]; doku, [SC]) [unverifiziert].
+- Das Menü lässt sich auf bestimmte Jobs beschränken (`m_limitMenuToJobs`; ob das auch die medizinischen Aktionen betrifft, nennt die Seite nicht) (doku, [SC]) [verifiziert].
+- Menüzugriff und medizinische Aktionen können auf den Job ambulance beschränkt werden, beides standardmäßig aus (forum, [CFX]) [unverifiziert].
 - Manueller Respawn bei Bewusstlosigkeit ist standardmäßig deaktiviert (doku, [CC]) [verifiziert].
 - Das Menü zeigt Spielerübersicht, verfügbare Aktionen und ein Aktionsprotokoll (forum, [CFX]) [unverifiziert].
 - Weitere Menüpfade und Aktionen (`actions`-Datei): Lücke.
 
 ## 8. Fachbegriffe
 
-Abrasion, Avulsion, Kontusion, Crush, Cut, Laceration, Velocity Wound, Puncture Wound (doku, [WB]) [verifiziert]; Field Dressing, Packing Bandage, Elastic Bandage, QuikClot (doku, [WB]) [verifiziert]; Surgical Kit, Emergency Revive Kit (doku, [SK]) [verifiziert]; Blutverlust-Klassen 1-5, Stabilisierung (doku, [BL]) [verifiziert]; Immediate/Delayed/Minor/Expectant, Triage, Massenanfall (doku, [MCI]) [verifiziert]; Herzfrequenz, systolisch/diastolisch, hypertensive Krise (doku, [HR]) [verifiziert]; Infusion, Propofol, Anästhesie (doku, [BL]) [verifiziert]; Tourniquet, CPR (doku, [CPR]) [verifiziert]; Non-Recovery-Modus, Bleedout (doku, [CC]; forum, [CFX]) [verifiziert].
+Abrasion, Avulsion, Kontusion, Crush, Cut, Laceration, Velocity Wound, Puncture Wound (doku, [WB]) [verifiziert]; Field Dressing, Packing Bandage, Elastic Bandage, QuikClot (doku, [WB]) [verifiziert]; Surgical Kit, Emergency Revive Kit (doku, [SK]) [verifiziert]; Blutverlust-Klassen 1-5, Stabilisierung (doku, [BL]) [verifiziert]; Immediate/Minor/Expectant, Triage, Massenanfall (doku, [MCI]) [verifiziert]; Delayed (doku, [MCI]) [widersprüchlich – nicht verwenden: Definition ist auf der Seite eine Kopie von Immediate]; Herzfrequenz, systolisch/diastolisch, hypertensive Krise (doku, [HR]) [verifiziert]; Infusion, Propofol, Anästhesie (doku, [BL]) [verifiziert]; Tourniquet, CPR (doku, [CPR]) [verifiziert]; Non-Recovery-Modus (doku, [CC]) [verifiziert]; Bleedout/Todeszeit (forum, [CFX]) [unverifiziert].
 
 ## Unabhängige Bestätigung
 
-Es wurde keine Quelle gefunden, die nicht vom Hersteller stammt (Spieler-Guide, Server-Wiki, Video). Die Doku-Seiten und der Release-Thread sind alle vom Hersteller. Ein Teil der Release-Thread-Aussagen entspricht der Doku (Morphin und Epinephrin ändern den Puls, Propofol als Narkose, Blut-Infusionen, Bandagen, CPR); das ist keine unabhängige Bestätigung. Fakten mit Quelle `doku` sind inline als [verifiziert] markiert, Fakten nur aus dem Thread (`forum`) als [unverifiziert]; Fakten, bei denen sich die Doku selbst widerspricht, sind als [widersprüchlich – nicht verwenden] markiert und zählen nicht als verifiziert (z. B. Tastenbelegung, Standardwerte der Config, Todeszeit 900 s, Notruf).
+Es wurde keine Quelle gefunden, die nicht vom Hersteller stammt (Spieler-Guide, Server-Wiki, Video). Die Doku-Seiten und der Release-Thread sind alle vom Hersteller. Ein Teil der Release-Thread-Aussagen entspricht der Doku (Morphin und Epinephrin ändern den Puls, Propofol als Narkose, Blut-Infusionen, Bandagen, CPR); das ist keine unabhängige Bestätigung. Fakten mit Quelle `doku` sind inline als [verifiziert] markiert, Fakten nur aus dem Thread (`forum`) als [unverifiziert]; Fakten, bei denen sich die Doku selbst widerspricht, sind als [widersprüchlich – nicht verwenden] markiert und zählen nicht als verifiziert. Beispiele für [unverifiziert]: Tastenbelegung, Standardwerte der Config, Todeszeit 900 s, Notruf.
 
 ## Lücken
 
-- Zwei im Suchergebnis erwähnte YouTube-Links der fivemx-Listing konnten nicht geprüft werden (fivemx.com liefert 410); sie sind ungeprüft und vermutlich Hersteller-Promo.
+- Zwei YouTube-Links der fivemx-Listing wurden nicht geprüft (fivemx.com liefert 410) und sind nicht ausgewertet; vermutlich Reseller- oder Hersteller-Promo. Sie sind keine bestätigten unabhängigen Tutorials und ändern die Aussage im letzten Lücken-Punkt nicht, dass keine geprüften YouTube-Tutorials gefunden wurden.
 - Aktuelle Script-Version und Changelog: nicht belegbar. Der Store (store.veryinsanee.space) lieferte 403, die Projektseite veryinsanee.space/page/visn-are 404. Versionsangaben von Resellern (z. B. "2025 Newest Version") stammen nur aus Suchsnippets und wurden nicht übernommen.
 - Item-Namen aller Medikamente, Verbände und Kits.
 - Dosierung und Überdosis-Schwellen für Morphin, Epinephrin, Fentanyl, Propofol; Wirkung von Fentanyl auf den Puls; Vitaleffekte von Propofol.
@@ -164,6 +171,6 @@ Es wurde keine Quelle gefunden, die nicht vom Hersteller stammt (Spieler-Guide, 
 - Verletzungen je Körperteil (Liste der Körperteile, Zuordnung zu Wundarten, Frakturen: laut Doku nicht implementiert).
 - Behandlung von Überdosis außer dem Hinweis auf Epinephrin; Bedienung von Surgical Kit und ERK (Ablauf, Zahlen).
 - Zahlenkriterien für die Triage; Pulsbereich 1-44 bpm; Einordnung von Blutdruck-Zwischenwerten.
-- Die Doku-Triage-Tabelle enthält mutmaßlich Copy-Fehler (Delayed = Immediate); die Seite [BL] nennt 5 Klassen, [MCI] verweist auf Klassen, die dort nicht definiert sind.
-- Unabhängige Spieler-Guides, Server-Wikis, YouTube-Tutorials (deutsch/englisch): trotz mehrerer Suchläufe (u. a. "visn_are", "ARE Medic Guide", "Advanced Roleplay Environment Anleitung", YouTube) nichts gefunden. Eine Aussage aus einem Reseller-Snippet (Preis, Verkäufer, "633 Server") wurde nicht übernommen.
+- Die Doku-Triage-Tabelle enthält mutmaßlich Copy-Fehler (Delayed = Immediate); die Seite [BL] definiert 5 Blutverlust-Klassen, die Seite [MCI] nennt 4 Triage-Kategorien und verweist auf Blutverlust-Klassen (Beispiel "Class 5", Zahlen 3 und 5), die sie selbst nicht definiert; die Definition steht nur auf [BL].
+- Unabhängige Spieler-Guides, Server-Wikis, YouTube-Tutorials (deutsch/englisch), die geprüft werden konnten: trotz mehrerer Suchläufe (u. a. "visn_are", "ARE Medic Guide", "Advanced Roleplay Environment Anleitung", YouTube) nichts gefunden. Eine Aussage aus einem Reseller-Snippet (Preis, Verkäufer, "633 Server") wurde nicht übernommen.
 - Seite 2 des Release-Threads wurde nicht ausgewertet; Seite 1, 3 und 4 ja.
