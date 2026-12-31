@@ -22,13 +22,13 @@ Hinweis: docs.sky-systems.net leitet auf www.sky-systems.net um; die Inhalte sin
 ## 1. Script-Version
 
 - Aktuell laut Changelog: **2.56.0**, Datum 25.12.2026 (doku, [CL]).
-- Der cfx.re-Thread nennt nur 2.42.0 als neuesten Stand, ist also veraltet (forum, [CFX]). Maßgeblich ist der Changelog.
+- Der cfx.re-Thread (erneut abgerufen) listet 2.42.0 als neueste Version, ist also veraltet (forum, [CFX]). Maßgeblich ist der Changelog. Dieser nennt für 2.42.0 "24 Sept", 2.40.0 "19 Sept", 2.19.0 "1 Jun" (Jahr nicht ablesbar), jeweils ohne Änderungstexte (doku, [CL]).
 - Voraussetzungen: `sky_base` und `sky_jobs_base`; Frameworks ESX Legacy, QBCore, Qbox (doku, [CFX], [INS]).
 - Narcan-Überdosis-Behandlung erst ab Ambulance 2.40.0 und Crime System 0.4.0 (doku, [INS]).
 
 ## 2. Vitalwerte und Grenzwerte
 
-Vier Vitalwerte werden live simuliert und per Minigame vom Medic gemessen: Puls, Blutdruck, SpO2, Blutzucker (doku, [SHOP]; forum, [CFX] -> zwei unabhängige Quellen).
+Vier Vitalwerte werden live simuliert und vom Medic gemessen: Puls, Blutdruck, SpO2, Blutzucker (doku, [SHOP]; ebenso forum, [CFX], beide vom Hersteller, daher keine unabhängige Zweitquelle). Messung per Minigame: doku, [SHOP].
 
 | Wert | Einheit | Zulässiger Wertebereich im System | Anzeige |
 |---|---|---|---|
@@ -63,24 +63,23 @@ Todesursachen-Gruppen (doku, [VIT]):
 
 ## 4. Behandlungen und Abläufe
 
-(doku, [VIT], [SHOP], [OV], [WEAR] soweit nicht anders angegeben)
-- **Verband anlegen** (Minigame `bandage_wrap`): stoppt Blutung je offener Wunde.
-- **Kugel entfernen** (Minigame `bullet_extraction`) bei Fremdkörper-Verletzungen.
-- **Tourniquet** als vorübergehende Lösung; Gaze und Quick-Clot-Verbände; Druckverband.
-- **Bluttransfusion**: stellt Blutdruck nach Blutverlust wieder her. Geht der Patient vorher in Asystolie, danach **CPR**.
-- **CPR**: rhythmusbasierte Kompressionen (Leertaste oder Mausklick, doku, [SHOP]) plus Beatmung; Zyklenzahl konfigurierbar.
-- **Beatmungsbeutel** (`bag_valve_mask`): stellt Beatmung wieder her und hebt Atemwerte nach Sauerstoffmangel.
-- **Glukose** bei kritisch niedrigem Blutzucker (Hunger).
-- **Kochsalzinfusion** nach Pulsabfall (Durst); nach Stabilisierung Wiederbelebung ohne CPR.
-- **Vitals-Tablet** zur Überwachung.
-- **Frakturen**: Diagnose per Röntgen/MRT/CT; Behandlung durch Gips (Arm/Bein, links/rechts) oder Schlinge/Schiene (Arm). Mit `autoFromFractures` werden passende Arm-/Bein-/Hand-/Fußfrakturen beim Anlegen als behandelt markiert und Schmerz normal gelindert (doku, [WEAR]).
+Jede Aussage nennt ihre eigene Quelle.
+- **Verband anlegen**: stoppt die Blutung je offener Wunde (doku, [VIT]); Bandagieren läuft als Minigame (doku, [SHOP]). Für Wundverbände ist die Minigame-ID nicht belegt; `bandage_wrap` ist nur für Gips, Schiene, Kopf-, Hals- und Torsoverband belegt (doku, [WEAR]).
+- **Kugel entfernen**: Minigame zur Projektilentfernung (doku, [SHOP]); Verletzungen können einen Fremdkörper mit nötiger Extraktion haben (doku, [VIT]).
+- **Tourniquet** als vorübergehende Lösung sowie Gaze und Quick-Clot-Verbände (doku, [SHOP]); `pressure_bandage` als Druckverband-Item (doku, [INV]).
+- **Blutinfusion** (Item `blood_infusion`): stellt den Blutdruck nach Blutverlust wieder her; geht der Patient vorher in Asystolie, danach CPR (doku, [VIT]; Item doku, [INV]).
+- **CPR**: nach der Blutinfusion, wenn der Patient vor der Blutdruck-Erholung flatlined (doku, [VIT]); rhythmusbasierte Kompressionen per Leertaste oder Mausklick plus Beatmung, Zyklenzahl konfigurierbar (doku, [SHOP]).
+- **Beatmungsbeutel** (`bag_valve_mask`): stellt Beatmung wieder her und hebt Atemwerte nach Sauerstoffmangel (doku, [VIT]); als Minigame für die Sauerstoffmaske (doku, [WEAR]).
+- **Glukose** bei kritisch niedrigem Blutzucker (Hunger) (doku, [VIT]).
+- **Kochsalzinfusion** (`saline_infusion`) nach Pulsabfall (Durst); nach Stabilisierung Wiederbelebung ohne CPR (doku, [VIT]; Item doku, [INV]).
+- **Vitals-Tablet** zur Überwachung (doku, [VIT]).
+- **Frakturen**: Erkennung per Röntgen, MRT oder CT (doku, [SHOP]); Behandlung durch Gips (Arm/Bein, links/rechts) oder Schlinge/Schiene (Arm). Mit `autoFromFractures` werden passende Arm-/Bein-/Hand-/Fußfrakturen beim Anlegen als behandelt markiert und Schmerz normal gelindert (doku, [WEAR]).
 - **Ablauf Wearables**: Medic diagnostiziert Patient, öffnet Behandlungsmenü, wählt Wearable (bei Gips Dauer), Minigame läuft, Server prüft, ein Item wird verbraucht (doku, [WEAR]).
 - **Gips entfernen**: Medic braucht `cast_saw` (nicht verbraucht), Minigame `bullet_extraction` (doku, [WEAR]).
-- **Öffentliche Ersthilfe**: verlängert den Bleedout-Timer (Standard 5 Min), einmal pro Patient; kann an Erste-Hilfe-Lizenz bzw. Items gebunden sein (doku, [SHOP], [CL]).
-- **Behandlung während Patient eingefroren oder beweglich** wählbar seit 2.40.0 (doku, [CL]).
-- Weitere: Krücken/Rollstuhl (Medic vergibt, mit Dauer), Trage, Leichensack/Morgue, KI-Sanitäter und NPC-Ärzte bei fehlenden Medics, Bildgebung, Krankenhausbetten/Respawn im Bett (doku, [OV], [SHOP]).
+- **Öffentliche Ersthilfe**: verlängert den Bleedout-Timer (Standard 5 Min), einmal pro Patient (doku, [SHOP]); optional Erste-Hilfe-Lizenz-Item erforderlich (doku, [SHOP], Abschnitt "License-Gated Training"; ebenso forum, [CFX]).
+- **Patient während der Behandlung einfrieren oder beweglich lassen** (bis die Behandlungsdistanz überschritten wird): im Release-Thread der Version 2.40.0 zugeschrieben (forum, [CFX]). Der Changelog [CL] nennt für 2.40.0 nur Datum 19. Sept, keine Inhalte.
+- Krücken/Rollstuhl, vom Medic mit Dauer vergeben (doku, [SHOP]); Trage aus Fahrzeug-Kofferraum oder Inventar-Item (doku, [SHOP], forum, [CFX]); Leichensack und Morgue-Lieferung (doku, [SHOP]); NPC-Arzt und KI-Sanitäter bei fehlenden Medics (doku, [SHOP]); Bildgebung Röntgen/MRT/CT (doku, [SHOP]); Krankenhausbetten und Respawn im Bett (doku, [OV]).
 - Gips-Dauern (Minuten): 30, 60, 120, 240, 480, 1440, 4320, 10080, oder bis zur Entfernung (Standard) (doku, [WEAR]). Gips am Bein: Bewegung 0.75, kein Sprinten/Springen; Gips am Arm: keine Waffen/Nahkampf (doku, [WEAR]).
-- Seit 2.19.0: Item-Nutzung aus dem Inventar wirkt auf den Nutzer, Nutzung im Behandlungsmenü auf den Patienten (doku, über Suchsnippet des Changelogs, https://docs.sky-systems.net/docs/jobs/ambulancejob/changelog).
 
 ## 5. Medikamente
 
@@ -95,7 +94,7 @@ Die Doku beschreibt für die Standard-Medikamente **keine** Details zu Wirkung, 
 | `morphine` | sehr starke Schmerzlinderung | Lücke | Lücke | Lücke | Lücke | Lücke |
 | `bp_medication` | senkt hohen Blutdruck | Blutdruck sinkt (aus Zweck) | zu hoher Blutdruck | Lücke | Lücke | Lücke |
 | `epinephrine` | Notfallmedikament für kritische Patienten | Lücke | kritischer Patient | Lücke | Lücke | Lücke |
-| `narcan` | behandelt Überdosen (nur Sky Crimesystem) | Lücke | Drogenüberdosis | ein Item pro erfolgreicher Behandlung | Gegenmittel, daher nicht anwendbar | On-Duty-Medic über Diagnose-Menü; ab Ambulance 2.40.0 + Crime System 0.4.0 (doku, [INS], [CL]) |
+| `narcan` | behandelt Überdosen (nur Sky Crimesystem) | Lücke | Drogenüberdosis | ein Item pro erfolgreicher Behandlung | Lücke (Ableitung "Gegenmittel, keine Überdosis" nicht belegt) | On-Duty-Medic über Diagnose-Menü; ab Ambulance 2.40.0 + Crime System 0.4.0 (doku, [INS]; Narcan im Release-Thread bestätigt, forum, [CFX]) |
 | `glucose` | schnelle Energie | hebt Blutzucker (aus Behandlung "Glukose bei Unterzuckerung", [VIT]) | kritisch niedriger Blutzucker | Lücke | Lücke | Lücke |
 
 Verwandte Verbrauchsitems (keine Medikamente im engen Sinn, [INV]): `blood_infusion` (Blut auffüllen), `saline_infusion` (Patienten stabilisieren), `gauze`, `pressure_bandage`, `quickclot`, `tourniquet`.
@@ -120,7 +119,7 @@ Weitere erwähnte Items: Erste-Hilfe-Lizenz (optional), Mitarbeiterausweis fürs
 ## 7. Befehle, Tasten, Menüpfade
 
 Befehle (Admin, sofern nicht anders; Berechtigungen in `Config.CommandPermissions`, Standardgruppen god/superadmin/admin) (doku, [CMD]):
-`/jobconfig` (Konfigurator, dann "Ambulance Jobs"), `/jobconfigimport sky_ambulancejob`, `/revive [id]`, `/stopdeathtimeout [id]`, `/removemobilityaid id`, `/removemedicalprop id [typ|all]`, `/kill [id]`, `/stretchereditor [modell]`, `/refunds`, `/insurance` (Spieler), `/setboss [job] [grade]`. Legacy: `/hospitalcreator`, `/hospitalbeds`. Diagnose-Befehl `sky_deathdebug` seit 2.42.0 (doku, [SHOP]).
+`/jobconfig` (Konfigurator, dann "Ambulance Jobs"), `/jobconfigimport sky_ambulancejob`, `/revive [id]`, `/stopdeathtimeout [id]`, `/removemobilityaid id`, `/removemedicalprop id [typ|all]`, `/kill [id]`, `/stretchereditor [modell]`, `/refunds`, `/insurance` (Spieler), `/setboss [job] [grade]`. Legacy: `/hospitalcreator`, `/hospitalbeds`. Diagnose-Befehl `sky_deathdebug` (Deathscreen-/Charakter-Diagnose), im Release-Thread der Version 2.42.0 zugeschrieben (forum, [CFX]); in Doku-Befehlsliste [CMD] und Shop-Seite nicht enthalten.
 
 Tasten: CPR-Kompression per Leertaste oder Mausklick (doku, [SHOP]). Weitere Tastenbelegungen nicht dokumentiert. Menüpfade: Behandlungsmenü nach Diagnose eines nahen Patienten (doku, [WEAR]); Medikament per Inventar (Selbstnutzung) oder Behandlungsmenü (Patient).
 
@@ -135,6 +134,6 @@ Puls/Herzfrequenz, Blutdruck (systolisch/diastolisch), SpO2, Blutzucker, Herzsti
 - Verletzungen je Körperteil (nur upper_body/lower_body belegt), Frakturtypen, Schmerz- und Blutungsstufen.
 - CPR: konkrete Zyklenzahl und Rhythmus-Tasten außer Leertaste/Klick.
 - Weitere Tastenbelegungen im Spiel.
-- Changelog-Details älterer Versionen (nur 2.56.0 abrufbar). Einzelseite zum Dosis/Überdosis-Verhalten von `narcan` fehlt.
+- Changelog-Details: nur 2.56.0 hat Texte, alle anderen Versionen nur Datum. Die Aussage "seit 2.19.0 wirkt Inventar-Nutzung auf den Nutzer, Behandlungsmenü-Nutzung auf den Patienten" stammt nur aus einem Suchsnippet und ist nicht belegt (entfernt). Einzelseite zum Dosis/Überdosis-Verhalten von `narcan` fehlt.
 - Die Seiten `features/insurance`, `setup/permissions`, `setup/hospital-setup` und Hooks-API wurden nicht ausgewertet (nicht medizinisch relevant).
-- Zweite unabhängige Quellen: Nur Vitalwerte-Überblick ([SHOP] + [CFX]) sind doppelt belegt; alles andere hat nur `doku` (zählt als verifiziert nur durch die doku-Regel).
+- Unabhängige Quellen (Spieler-Guides, Server-Wikis, nicht vom Hersteller stammende Videos) wurden in zwei Suchläufen nicht gefunden. [CFX] und [SHOP] stammen beide vom Hersteller. Gefundene YouTube-Showcases (https://www.youtube.com/@sky-systems/videos, https://www.youtube.com/watch?v=CcEv0hevGRU) sind Hersteller-Videos und wurden nicht inhaltlich ausgewertet. Verifizierung hängt daher an der `doku`-Regel.
