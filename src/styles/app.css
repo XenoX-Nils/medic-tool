@@ -68,3 +68,4 @@ p{margin:0;line-height:1.55;color:var(--text-body)}
 .hk-err svg{flex:none;margin-top:2px}
 .input[aria-invalid="true"]{border-color:var(--crit);background:var(--crit-bg)}
 .hk-off{color:var(--warn)}.hk-off s{color:var(--text-muted)}
+.update-hint{position:fixed;right:var(--space-4);bottom:var(--space-4);z-index:50;display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);background:var(--bg-panel);border:1px solid var(--line-accent);border-radius:var(--radius-md);color:var(--text);font-size:var(--fs-small)}

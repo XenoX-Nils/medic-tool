@@ -50,8 +50,8 @@ describe('Fortschritt', () => {
   })
   it('Settings: Roundtrip und Teil-Daten werden mit Defaults aufgefüllt', async () => {
     expect(await loadSettings(st)).toEqual(DEFAULT_SETTINGS)
-    await saveSettings(st, { script: 'sky', hotkey: 'Alt+X', alwaysOnTop: true })
-    expect(await loadSettings(st)).toEqual({ script: 'sky', hotkey: 'Alt+X', alwaysOnTop: true })
+    await saveSettings(st, { script: 'sky', hotkey: 'Alt+X', alwaysOnTop: true, autoUpdate: false })
+    expect(await loadSettings(st)).toEqual({ script: 'sky', hotkey: 'Alt+X', alwaysOnTop: true, autoUpdate: false })
     await st.set('settings', { script: 'sky' })
     expect(await loadSettings(st)).toEqual({ ...DEFAULT_SETTINGS, script: 'sky' })
     await st.set('settings', { script: 'xyz' })
@@ -62,5 +62,18 @@ describe('Fortschritt', () => {
 describe('Standard-Hotkey', () => {
   it('ist Strg+Alt+M (Strg+Umschalt+M ist oft von Teams belegt)', () => {
     expect(DEFAULT_SETTINGS.hotkey).toBe('CommandOrControl+Alt+M')
+  })
+})
+
+describe('Settings.autoUpdate', () => {
+  it('alte Einstellungen ohne autoUpdate laden mit Standard true', async () => {
+    const st = memoryStore()
+    await st.set('settings', { script: 'sky', hotkey: 'Alt+X', alwaysOnTop: true })
+    expect(await loadSettings(st)).toEqual({ script: 'sky', hotkey: 'Alt+X', alwaysOnTop: true, autoUpdate: true })
+  })
+  it('gespeichertes autoUpdate:false bleibt erhalten', async () => {
+    const st = memoryStore()
+    await saveSettings(st, { script: null, hotkey: 'Alt+X', alwaysOnTop: false, autoUpdate: false })
+    expect((await loadSettings(st)).autoUpdate).toBe(false)
   })
 })

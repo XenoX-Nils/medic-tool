@@ -6,9 +6,11 @@ export const SettingsSchema = z.object({
   script: ScriptIdSchema.nullable(),
   hotkey: z.string().min(1),
   alwaysOnTop: z.boolean(),
+  // Neu in 0.1.x: ältere gespeicherte Einstellungen ohne Feld erhalten über den Merge in loadSettings den Standard.
+  autoUpdate: z.boolean(),
 })
 export type Settings = z.infer<typeof SettingsSchema>
-export const DEFAULT_SETTINGS: Settings = { script: null, hotkey: 'CommandOrControl+Alt+M', alwaysOnTop: false }
+export const DEFAULT_SETTINGS: Settings = { script: null, hotkey: 'CommandOrControl+Alt+M', alwaysOnTop: false, autoUpdate: true }
 
 export const TestResultSchema = z.object({
   datum: z.string(),

@@ -7,6 +7,7 @@ import { useDesktop, useHotkeyStatus } from '../../desktop/context'
 import { captureAccelerator, changeHotkey } from '../../desktop/shortcut'
 import { useLocation } from 'react-router'
 import { useCompact } from '../../desktop/useCompact'
+import { appVersion } from '../../desktop/updater'
 
 const cap = (t: string) => t[0] + t.slice(1).toLowerCase()
 
@@ -22,6 +23,8 @@ export function SettingsPage() {
   const pause = useRef<Promise<void> | null>(null) // gesetzt, solange der eigene Hotkey für die Aufnahme abgemeldet ist
   const { pathname } = useLocation()
   const [confirm, setConfirm] = useState(false)
+  const [version, setVersion] = useState('')
+  useEffect(() => { void appVersion().then(setVersion, () => {}) }, [])
   const other = ScriptIdSchema.options.find(s => s !== script)!
 
   // Aufnahme: nächste Kombination mit Modifikator + Taste; Escape, Fokusverlust oder Verlassen brechen ab.
@@ -126,6 +129,11 @@ export function SettingsPage() {
           <div className="row">
             <div className="stack-sm"><span>Kompaktmodus</span><span className="small muted">Schmales Fenster 420 × 640 neben dem Spiel</span></div>
             <button className="sw" role="switch" aria-checked={pathname === '/kompakt'} aria-label="Kompaktmodus" onClick={() => setCompact(pathname !== '/kompakt')}><span /></button>
+          </div>
+          <div className="row">
+            <div className="stack-sm"><span>Automatisch nach Updates suchen</span>{version && <span className="small muted mono">Version {version}</span>}</div>
+            <button className={`sw${settings.autoUpdate ? ' on' : ''}`} role="switch" aria-checked={settings.autoUpdate}
+              aria-label="Automatisch nach Updates suchen" onClick={() => update({ autoUpdate: !settings.autoUpdate })}><span /></button>
           </div>
         </section>
 

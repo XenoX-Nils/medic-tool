@@ -123,6 +123,17 @@ describe('App-Rahmen', () => {
     expect(s.hotkey).toBe('CommandOrControl+Shift+M')
     expect(s.alwaysOnTop).toBe(true)
   })
+  it('„Automatisch nach Updates suchen“ ist ein Schalter (Standard an), zeigt die Version und speichert', async () => {
+    const user = userEvent.setup()
+    const { store, utils } = setup({ script: 'sky', path: '/einstellungen' })
+    await utils
+    const sw = await screen.findByRole('switch', { name: 'Automatisch nach Updates suchen' })
+    expect(sw).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByText(/^Version \d+\.\d+\.\d+/)).toBeInTheDocument()
+    await user.click(sw)
+    expect(sw).toHaveAttribute('aria-checked', 'false')
+    expect((await loadSettings(store)).autoUpdate).toBe(false)
+  })
 })
 
 describe('Script-Wechsel im Training', () => {
