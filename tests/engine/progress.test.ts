@@ -58,3 +58,9 @@ describe('Fortschritt', () => {
     expect(await loadSettings(st)).toEqual(DEFAULT_SETTINGS)
   })
 })
+
+describe('Standard-Hotkey', () => {
+  it('ist Strg+Alt+M (Strg+Umschalt+M ist oft von Teams belegt)', () => {
+    expect(DEFAULT_SETTINGS.hotkey).toBe('CommandOrControl+Alt+M')
+  })
+})

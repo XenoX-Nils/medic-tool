@@ -8,7 +8,7 @@ export const SettingsSchema = z.object({
   alwaysOnTop: z.boolean(),
 })
 export type Settings = z.infer<typeof SettingsSchema>
-export const DEFAULT_SETTINGS: Settings = { script: null, hotkey: 'CommandOrControl+Shift+M', alwaysOnTop: false }
+export const DEFAULT_SETTINGS: Settings = { script: null, hotkey: 'CommandOrControl+Alt+M', alwaysOnTop: false }
 
 export const TestResultSchema = z.object({
   datum: z.string(),

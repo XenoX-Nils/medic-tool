@@ -33,3 +33,4 @@ https://claude.ai/artifact/PPEAmezicG8xwEaS9XvFVC
 ## Änderungen nach Freigabe
 
 - 31.12.2026: Logo des Nutzers übernommen (`docs/assets/logo.png`; Kreuz-Marke als App-Icon `src-tauri/icons/*` und Seitenleiste `src/assets/logo-mark.png`). Akzentfarbe auf Logo-Mint `#01F4B9` umgestellt (vorher Cyan `#22D3EE`), auf Wunsch des Nutzers.
+- 31.12.2026: Standard-Hotkey von „Strg + Umschalt + M“ auf „Strg + Alt + M“ geändert: Strg + Umschalt + M ist auf vielen PCs schon belegt (z. B. Microsoft Teams: Stummschalten), beim manuellen Test bestätigt.
