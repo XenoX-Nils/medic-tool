@@ -1,3 +1,4 @@
+import logoMark from '../assets/logo-mark.png'
 import { useEffect, useRef } from 'react'
 import { NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { useContent, useSettings } from './settings'
@@ -39,7 +40,7 @@ function Shell() {
     <div className="app">
       <nav className="side" aria-label="Hauptnavigation">
         <div className="logo">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" stroke="var(--line-accent)" /><path d="M4 15h5l2-5 3 9 3-11 2 7h5" /></svg>
+          <img src={logoMark} width={28} height={28} alt="" />
           MEDIC TOOL
         </div>
         {NAV.map(n => (

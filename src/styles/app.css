@@ -57,7 +57,7 @@ p{margin:0;line-height:1.55;color:var(--text-body)}
 .firstrun-foot .btn{min-height:48px;padding:0 28px;font-size:15px}
 .cards{display:flex;gap:var(--space-5);width:min(760px,100%)}
 .card{flex:1;text-align:left;background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-3);color:var(--text);font:inherit;cursor:pointer;min-height:var(--touch)}
-.card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 32px rgba(34,211,238,.12)}
+.card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 32px var(--accent-glow)}
 .card-top{display:flex;justify-content:space-between;align-items:center;width:100%}
 .card-name{font-size:var(--fs-h2);font-weight:600}
 .link-btn{min-height:var(--touch);background:none;border:0;padding:0;color:var(--accent);font:inherit;text-align:left;cursor:pointer;text-decoration:underline}

@@ -29,3 +29,7 @@ https://claude.ai/artifact/PPEAmezicG8xwEaS9XvFVC
 - „noch nicht abgedeckt“: gestrichelter Rahmen, kursiv, `--text-muted`.
 - Klickflächen mindestens 44 px; echte `<button>`/`<a>`/`<input>` mit Label.
 - Tokens: `src/styles/tokens.css`.
+
+## Änderungen nach Freigabe
+
+- 31.12.2026: Logo des Nutzers übernommen (`docs/assets/logo.png`; Kreuz-Marke als App-Icon `src-tauri/icons/*` und Seitenleiste `src/assets/logo-mark.png`). Akzentfarbe auf Logo-Mint `#01F4B9` umgestellt (vorher Cyan `#22D3EE`), auf Wunsch des Nutzers.
