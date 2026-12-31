@@ -428,7 +428,8 @@
       "sys": 112,
       "dia": 72,
       "spo2": 97,
-      "bewusstsein": "schmerz"
+      "bewusstsein": "schmerz",
+      "blutzucker": 35
     },
     "schritte": [
       {
@@ -445,18 +446,20 @@
             "id": "b",
             "text": "Der Blutdruck",
             "richtig": false,
-            "feedback": "Durch Verletzungen fällt der Blutdruck in Sky nur über Blutverlust, und hier gibt es keine blutende Wunde. Hunger betrifft einen anderen Wert.",
+            "feedback": "Durch Verletzungen fällt der Blutdruck in Sky nur über Blutverlust, und hier gibt es keine blutende Wunde. Schau auf den Blutzucker in mg/dL.",
             "delta": {
-              "puls": 4
+              "puls": 4,
+              "blutzucker": -2
             }
           },
           {
             "id": "c",
             "text": "Die SpO₂",
             "richtig": false,
-            "feedback": "Sauerstoffmangel entsteht durch Ertrinken, Gas oder Rauch, nicht durch Hunger.",
+            "feedback": "Sauerstoffmangel entsteht durch Ertrinken, Gas oder Rauch, nicht durch Hunger. Schau auf den Blutzucker in mg/dL.",
             "delta": {
-              "puls": 4
+              "puls": 4,
+              "blutzucker": -2
             }
           }
         ]
@@ -473,7 +476,7 @@
       },
       {
         "kind": "treat",
-        "frage": "Der Blutzucker ist kritisch niedrig. Was gibst du?",
+        "frage": "Der Monitor zeigt einen sehr niedrigen Blutzucker in mg/dL (Sky lässt Werte von 20 bis 600 zu). Was gibst du?",
         "part": "arm-links",
         "optionen": [
           {
@@ -487,10 +490,11 @@
             "id": "b",
             "entryRef": "sky-med-narcan",
             "richtig": false,
-            "feedback": "Narcan behandelt Überdosen aus dem Sky Crime System, keine Unterzuckerung.",
+            "feedback": "Narcan behandelt Überdosen aus dem Sky Crime System, keine Unterzuckerung. Der Blutzucker fällt weiter.",
             "soImScript": "narcan gibt ein Medic im Dienst über das Diagnose-Menü bei Überdosen.",
             "delta": {
               "puls": 5,
+              "blutzucker": -2,
               "bewusstsein": "bewusstlos"
             }
           },
@@ -498,10 +502,11 @@
             "id": "c",
             "entryRef": "sky-med-bp-medication",
             "richtig": false,
-            "feedback": "bp_medication soll zu hohen Blutdruck senken; das Problem ist hier der Blutzucker.",
+            "feedback": "bp_medication soll zu hohen Blutdruck senken; das Problem ist hier der Blutzucker, und der fällt weiter.",
             "soImScript": "bp_medication ist gegen zu hohen Blutdruck gedacht.",
             "delta": {
               "puls": 5,
+              "blutzucker": -2,
               "bewusstsein": "bewusstlos"
             }
           }
@@ -515,7 +520,7 @@
             "id": "a",
             "text": "Blutzucker erneut messen und auf dem Vitals-Tablet verfolgen",
             "richtig": true,
-            "feedback": "Richtig. Der Wert in mg/dL zeigt dir, ob es aufwärts geht.",
+            "feedback": "Richtig. Im weiteren Verlauf zeigt dir der Wert in mg/dL, ob es aufwärts geht. Wie schnell Glukose wirkt, ist nicht dokumentiert.",
             "soImScript": "Vitals per Minigame messen, Verlauf auf dem Vitals-Tablet."
           },
           {
@@ -524,7 +529,8 @@
             "richtig": false,
             "feedback": "Bildgebung dient der Frakturerkennung, nicht der Blutzuckerkontrolle.",
             "delta": {
-              "puls": 3
+              "puls": 3,
+              "blutzucker": -2
             }
           }
         ]

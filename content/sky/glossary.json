@@ -79,8 +79,7 @@
     "id": "sky-g-quickclot",
     "begriff": "Quick-Clot",
     "aliase": [
-      "quickclot",
-      "QuickClot"
+      "quickclot"
     ],
     "script": "sky",
     "erklaerung": "Blutstillender Verband, im Script als Item quickclot neben Gaze, Druckverband und Tourniquet.",

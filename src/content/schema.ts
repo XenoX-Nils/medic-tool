@@ -74,6 +74,8 @@ export const VitalsSchema = z.object({
   dia: z.number(),
   spo2: z.number(),
   bewusstsein: z.enum(['wach', 'ansprechbar', 'schmerz', 'bewusstlos']),
+  /** Blutzucker in mg/dL (optional, z. B. Sky: 20–600) */
+  blutzucker: z.number().optional(),
 })
 export type Vitals = z.infer<typeof VitalsSchema>
 
