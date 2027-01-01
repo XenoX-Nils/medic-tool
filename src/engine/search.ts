@@ -80,10 +80,25 @@ export function searchEntries(entries: Entry[], terms: GlossaryTerm[], query: st
   if (!q) return pool
   const ix = indexFor(entries)
   const allowed = category ? new Set(pool) : null
-  const words = [...new Set(q.split(/\s+/).filter(w => w.length >= 2))]
-  if (words.length <= 1) {
-    return [...searchOne(ix, terms, words[0] ?? q, allowed).entries()].sort((a, b) => a[1] - b[1]).map(([e]) => e)
+  const sorted = (m: Map<Entry, number>) => [...m.entries()].sort((x, y) => x[1] - y[1]).map(([e]) => e)
+  const all = [...new Set(q.split(/\s+/).filter(w => w.length >= 2))]
+  if (all.length <= 1) return sorted(searchOne(ix, terms, all[0] ?? q, allowed))
+  // Ganze Wendung zuerst (Glossar-Aliase aus mehreren Wörtern, exakte Themen), dann die Einzelwörter ohne Stoppwörter.
+  const phrase = sorted(searchOne(ix, terms, q, allowed))
+  const words = all.filter(w => !STOP.has(w))
+  const seen = new Set(phrase)
+  const rest = (): Entry[] => {
+    if (words.length === 0) return []
+    if (words.length === 1) return sorted(searchOne(ix, terms, words[0], allowed))
+    return rankWords(ix, terms, words, allowed, pool.length)
   }
+  return [...phrase, ...rest().filter(e => !seen.has(e))]
+}
+
+const STOP = new Set(['der', 'die', 'das', 'ein', 'eine', 'einen', 'einer', 'einem', 'ist', 'sind', 'was', 'wie', 'und', 'oder', 'mit', 'bei', 'im', 'in', 'am', 'an', 'zu', 'zum', 'zur', 'von', 'vom', 'fuer', 'den', 'dem', 'des', 'nicht', 'auf', 'aus', 'ich', 'man', 'wenn', 'wer', 'wo', 'es', 'so', 'ob'])
+
+/** Mehrere Wörter: UND-Treffer zuerst, sonst ODER nach Trefferzahl, Wortlänge, Score. */
+function rankWords(ix: Index, terms: GlossaryTerm[], words: string[], allowed: Set<Entry> | null, _poolSize: number): Entry[] {
   const per = words.map(w => {
     const m = searchOne(ix, terms, w, allowed)
     if (m.size) return m

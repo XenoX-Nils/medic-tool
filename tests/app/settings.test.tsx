@@ -130,7 +130,7 @@ describe('App-Rahmen', () => {
     await utils
     const sw = await screen.findByRole('switch', { name: 'Automatisch nach Updates suchen' })
     expect(sw).toHaveAttribute('aria-checked', 'true')
-    expect(screen.getByText(/^Version \d+\.\d+\.\d+/)).toBeInTheDocument()
+    expect(await screen.findByText(/^Version \d+\.\d+\.\d+/)).toBeInTheDocument()
     await user.click(sw)
     expect(sw).toHaveAttribute('aria-checked', 'false')
     expect((await loadSettings(store)).autoUpdate).toBe(false)
@@ -175,6 +175,19 @@ describe('Script wechseln in der Seitenleiste', () => {
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /^Frage 1 von/ })).toBeInTheDocument()
     expect((await loadSettings(store)).script).toBe('are')
+  })
+  it('Dialog: Escape bricht ab, Fokus kehrt zu „Script wechseln“ zurück, Text ist verknüpft', async () => {
+    const user = userEvent.setup()
+    const { utils } = setup({ script: 'are', path: '/test' })
+    await utils
+    await user.click(await screen.findByRole('button', { name: 'Test starten' }))
+    const btn = within(screen.getByRole('navigation', { name: 'Hauptnavigation' })).getByRole('button', { name: 'Script wechseln' })
+    await user.click(btn)
+    expect(screen.getByRole('alertdialog')).toHaveAccessibleDescription(/Laufender Test\/Fall wird verworfen/)
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+    expect(btn).toHaveFocus()
+    expect(screen.getByRole('heading', { name: /^Frage 1 von/ })).toBeInTheDocument()
   })
   it('bei laufendem Fall fragt der Dialog ebenfalls nach', async () => {
     const user = userEvent.setup()

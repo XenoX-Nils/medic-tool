@@ -55,6 +55,8 @@ function Shell() {
   const busy = useRef(false)
   const [confirmSwitch, setConfirmSwitch] = useState(false)
   const confirmRef = useRef<HTMLHeadingElement>(null)
+  const switchBtn = useRef<HTMLButtonElement>(null)
+  const closeConfirm = () => { setConfirmSwitch(false); switchBtn.current?.focus() }
   useEffect(() => { if (confirmSwitch) confirmRef.current?.focus() }, [confirmSwitch])
   const other = script === 'are' ? 'sky' : 'are'
   // Script-Wechsel: laufende Zustände verwerfen (Outlet wird per key neu gemountet) und zur Startseite.
@@ -77,7 +79,7 @@ function Shell() {
         <div style={{ flex: 1 }} />
         <div className="scriptbox">
           <div className="row-between"><ScriptTag script={script} /><span className="mono muted tiny">{bundleVersion(bundle)}</span></div>
-          <button className="link-btn small" onClick={() => (busy.current ? setConfirmSwitch(true) : setScript(other))}>Script wechseln</button>
+          <button ref={switchBtn} className="link-btn small" onClick={() => (busy.current ? setConfirmSwitch(true) : setScript(other))}>Script wechseln</button>
         </div>
         {hkStatus === 'belegt' || hkStatus === 'ungueltig'
           ? <div className="mono muted tiny hk hk-off"><s>{formatHotkey(settings.hotkey)}</s> nicht aktiv</div>
@@ -85,7 +87,7 @@ function Shell() {
       </nav>
       <main className="main">
         <header className="top">
-          <span className="crumb" aria-live="polite">{crumbFor(pathname, bundle)}</span>
+          <span className="crumb">{crumbFor(pathname, bundle)}</span>
           <div className="row-gap">
             <button className={`ibtn${settings.alwaysOnTop ? ' on' : ''}`} aria-label="Immer im Vordergrund" aria-pressed={settings.alwaysOnTop}
               onClick={() => update({ alwaysOnTop: !settings.alwaysOnTop })}>
@@ -97,12 +99,12 @@ function Shell() {
           </div>
         </header>
         {confirmSwitch && (
-          <div className="panel danger stack switch-confirm" role="alertdialog" aria-labelledby="switch-h">
+          <div className="panel danger stack switch-confirm" role="alertdialog" aria-labelledby="switch-h" aria-describedby="switch-d" onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); closeConfirm() } }}>
             <h2 id="switch-h" ref={confirmRef} tabIndex={-1}>Script wechseln?</h2>
-            <p>Laufender Test/Fall wird verworfen. Script trotzdem wechseln?</p>
+            <p id="switch-d">Laufender Test/Fall wird verworfen. Script trotzdem wechseln?</p>
             <div className="row-gap">
               <button type="button" className="btn danger-btn" onClick={() => { setConfirmSwitch(false); setScript(other) }}>Ja, Script wechseln</button>
-              <button type="button" className="btn" onClick={() => setConfirmSwitch(false)}>Abbrechen</button>
+              <button type="button" className="btn" onClick={closeConfirm}>Abbrechen</button>
             </div>
           </div>
         )}

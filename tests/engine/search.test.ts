@@ -112,3 +112,24 @@ describe('Mehrwort-Suche (synthetisch): UND zuerst, dann ODER nach Anzahl Treffe
     expect(r).toEqual(['m'])
   })
 })
+
+describe('Phrasensuche zuerst und Stoppwörter (echte Inhalte)', () => {
+  const sky = loadBundle('sky')
+  const are = loadBundle('are')
+  const ids = (b: typeof sky, s: string) => searchEntries(b.entries, b.glossary, s).map(x => x.id)
+  it('Sky „niedriger blutdruck“ behält die Alias-Treffer (mind. 4)', () => { expect(ids(sky, 'niedriger blutdruck').length).toBeGreaterThanOrEqual(4) })
+  it('Sky „bag valve mask“ (mind. 5)', () => { expect(ids(sky, 'bag valve mask').length).toBeGreaterThanOrEqual(5) })
+  it('Sky „neck brace“ (mind. 4)', () => { expect(ids(sky, 'neck brace').length).toBeGreaterThanOrEqual(4) })
+  it('Sky „erste hilfe“: sky-beh-ersthilfe steht an erster Stelle', () => { expect(ids(sky, 'erste hilfe')[0]).toBe('sky-beh-ersthilfe') })
+  for (const [n, b] of [['ARE', are], ['Sky', sky]] as const) {
+    it(`${n}: „was ist ein schock“ liefert Schock-Treffer zuerst, nicht dutzende Zufallstreffer`, () => {
+      const r = searchEntries(b.entries, b.glossary, 'was ist ein schock')
+      const single = searchEntries(b.entries, b.glossary, 'schock')
+      expect(r.map(x => x.id)).toEqual(single.map(x => x.id))
+      expect(r.length).toBeLessThan(25)
+    })
+    it(`${n}: nur Stoppwörter ergeben keine Fuzzy-Flut`, () => {
+      expect(searchEntries(b.entries, b.glossary, 'der die das').length).toBeLessThan(5)
+    })
+  }
+})
